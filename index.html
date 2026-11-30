@@ -348,6 +348,8 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .chip button{border:0;background:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
 .chip button:hover{background:var(--zone2)}
 .prev{display:grid;gap:4px;margin:6px 0 4px}
+.npref{margin-top:14px;display:grid;gap:0}.npref>b{font-size:13px;color:var(--mut);font-weight:600;margin-bottom:2px}
+.pushbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-radius:14px;background:var(--zone);min-height:56px}
 .prev div{display:flex;gap:10px;align-items:center;font-size:14px}
 .prev div span:first-child{width:120px;color:var(--mut);flex:none}
 
@@ -553,7 +555,8 @@ const hm=t=>{const[h,m]=String(t||'0:0').split(':').map(Number);return (h||0)+(m
 const tm=x=>{const h=Math.floor(x),m=Math.round((x-h)*60);return `${pad(h)}:${pad(m)}`};
 const okDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid=()=>Math.random().toString(36).slice(2,10);
+const rid=()=>Math.random().toString(36).slice(2,10);let uidTape=null;
+const uid=()=>{if(!uidTape)return rid();if(uidTape.r&&uidTape.i<uidTape.ids.length)return uidTape.ids[uidTape.i++];const v=rid();if(!uidTape.r)uidTape.ids.push(v);return v};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const $=s=>document.querySelector(s);
 const nf=n=>(Math.round(n*10)/10).toLocaleString('cs-CZ');
@@ -582,7 +585,7 @@ function norm(d){
   {const L=s.settings.lead||{};s.settings.lead={name:String(L.name||''),phone:String(L.phone||''),email:String(L.email||'')}}
   if(!s.overrides||typeof s.overrides!=='object'||Array.isArray(s.overrides))s.overrides={};
   for(const k of['holOff','holExtra'])if(!Array.isArray(s.settings[k]))s.settings[k]=[];
-  s.people=s.people.filter(p=>p&&p.id).map((p,i)=>({id:String(p.id),name:String(p.name||'Pracovník'),no:String(p.no||''),email:String(p.email||''),phone:String(p.phone||''),color:/^#[0-9a-f]{6}$/i.test(p.color||'')?p.color:PAL[i%PAL.length]}));
+  s.people=s.people.filter(p=>p&&p.id).map((p,i)=>({id:String(p.id),name:String(p.name||'Pracovník'),no:String(p.no||''),email:String(p.email||''),phone:String(p.phone||''),color:/^#[0-9a-f]{6}$/i.test(p.color||'')?p.color:PAL[i%PAL.length],notif:{req:!(p.notif&&p.notif.req===false),chg:!(p.notif&&p.notif.chg===false),rem:!(p.notif&&p.notif.rem===false),hol:!(p.notif&&p.notif.hol===false)}}));
   s.rotations=s.rotations.filter(r=>r&&okDate(r.from)).map(r=>Object.assign({id:String(r.id||uid()),from:r.from,order:Array.isArray(r.order)?r.order.map(String):[]},r.auto?{auto:String(r.auto)}:{}));
   const autos=s.rotations.filter(r=>r.auto==='vanoce');
   if(autos.length){if(!s.settings.xmas){const so=[...autos].sort((a,b)=>a.from.localeCompare(b.from)),seq=[];for(const r of so)if(r.order[0]&&!seq.includes(r.order[0]))seq.push(r.order[0]);for(const id of so[0].order)if(!seq.includes(id))seq.push(id);s.settings.xmas={on:true,from:+so[0].from.slice(0,4),seq}}s.rotations=s.rotations.filter(r=>r.auto!=='vanoce')}
@@ -712,29 +715,156 @@ function reqText(r){
 const intl=ph=>{let d=String(ph||'').replace(/[^\d+]/g,'');if(d.startsWith('+'))return d.slice(1);if(d.startsWith('00'))return d.slice(2);if(d.length===9)return '420'+d;return d};
 
 /* ================= ukládání ================= */
-let saving=false,again=false,readOnly=false,FB=null,lastSaved='';
+/* Každá změna je funkce. Při uložení se v transakci přehraje nad tím, co je zrovna na serveru,
+   takže dvě současné změny od dvou lidí se nepřepíšou. */
+let saving=false,again=false,readOnly=false,FB=null,lastSaved='',pend=[],retryT=null,retryMs=2000;
 const LS='pohotovost-state-v2';
 function setSync(t,off){const e=$('#sync');e.textContent=t;e.classList.toggle('off',!!off)}
 function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function replay(base,ops){const sv=S,hc=holCache,st=norm(clone(base||null));try{S=st;holCache={};for(const o of ops){uidTape={ids:o.ids,i:0,r:true};o.run(st)}}finally{uidTape=null;S=sv;holCache=hc}return st}
+function softRender(){const a=document.activeElement;if(!$('#modal').innerHTML&&!(a&&a.closest&&a.closest('#view')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render();else render.pending=true}
 async function persist(){
   lsSave();
-  if(!FB){setSync('Ukázkový režim – jen v tomto zařízení',true);return}
+  if(!FB){pend=[];setSync('Ukázkový režim – jen v tomto zařízení',true);return}
   if(!user||readOnly){setSync(readOnly?'Bez oprávnění k úpravám':'Nepřihlášeno',true);return}
+  if(!pend.length)return;
   if(saving){again=true;return}
-  saving=true;setSync(navigator.onLine===false?'Offline – uloží se po připojení':'Ukládám…',true);
-  try{const data=clone(S);lastSaved=stable(data);await FB.setDoc(FB.ref,data);setSync('Uloženo')}
-  catch(e){if(e&&e.code==='permission-denied'){readOnly=true;setSync('Bez oprávnění k úpravám',true);toast('Tento účet nemá oprávnění upravovat.')}else{setSync('Neuloženo – zkouším znovu…',true);again=true;await new Promise(r=>setTimeout(r,3000))}}
+  clearTimeout(retryT);saving=true;setSync(navigator.onLine===false?'Offline – uloží se po připojení':'Ukládám…',true);
+  const ops=pend.slice();
+  try{
+    const res=await FB.tx((remote,write)=>{const st=replay(remote,ops);st.rev=((remote&&+remote.rev)||0)+1;const data=clone(st);write(data);return data});
+    pend=pend.slice(ops.length);lastSaved=stable(norm(res));retryMs=2000;
+    if(!pend.length){const was=stable(S);S=norm(res);holCache={};lsSave();if(stable(S)!==was)softRender()}
+    setSync('Uloženo');afterCommit(ops);
+  }catch(e){
+    if(e&&e.code==='permission-denied'){readOnly=true;pend=[];setSync('Bez oprávnění k úpravám',true);toast('Tento účet nemá oprávnění upravovat.')}
+    else{console.warn(e);setSync(navigator.onLine===false?'Offline – uloží se po připojení':'Neuloženo – zkouším znovu…',true);retryT=setTimeout(persist,retryMs);retryMs=Math.min(retryMs*2,30000)}
+  }
   saving=false;if(again){again=false;persist()}
 }
-function change(text,fn){
+addEventListener('online',()=>{retryMs=2000;persist()});
+function change(text,fn,notes){
   if(readOnly){toast('Jen ke čtení – změny nejde uložit.');return false}
-  undoStack.push(JSON.stringify(S));if(undoStack.length>30)undoStack.shift();
-  fn(S);holCache={};
-  if(text){S.log.unshift({at:new Date().toISOString(),t:text,by:user?user.email:(meId()||'')});S.log=S.log.slice(0,200)}
-  if(S.requests.length>300)S.requests=S.requests.slice(-300);
+  const before=FB?dutyWin():null,by=user?user.email:(meId()||''),at=new Date().toISOString();
+  const run=st=>{fn(st);if(text){st.log.unshift({at,t:text,by});st.log=st.log.slice(0,200)}if(st.requests.length>300)st.requests=st.requests.slice(-300)};
+  const op={run,ids:[],notes:[],out:[]};
+  undoStack.push({s:JSON.stringify(S),op});if(undoStack.length>30)undoStack.shift();
+  uidTape={ids:op.ids,i:0,r:false};try{run(S)}finally{uidTape=null}
+  holCache={};
+  if(FB){const ex=notes||[];op.notes=ex.concat(diffNotes(before,dutyWin(),ex))}
+  pend.push(op);
   $('#undo').disabled=false;persist();render();return true;
 }
-$('#undo').onclick=()=>{if(!undoStack.length)return;S=norm(JSON.parse(undoStack.pop()));holCache={};$('#undo').disabled=!undoStack.length;persist();render();toast('Vráceno zpět')};
+$('#undo').onclick=()=>{if(!undoStack.length)return;const u=undoStack.pop(),snap=u.s;u.op.cancel=true;if(FB)for(const id of u.op.out)FB.del('outbox/'+id).catch(()=>{});
+  const run=st=>{const o=norm(JSON.parse(snap));for(const k of Object.keys(st))delete st[k];Object.assign(st,o)};
+  run(S);holCache={};pend.push({run,ids:[],notes:[],out:[]});$('#undo').disabled=!undoStack.length;persist();render();toast('Vráceno zpět')};
+
+/* ================= upozornění: co komu poslat ================= */
+const prefOk=(p,k)=>{const x=P(p);return !!x&&(!k||!x.notif||x.notif[k]!==false)};
+function dutyWin(){const o={};for(let i=0,s=today();i<400;i++,s=addDays(s,1))o[s]=duty(s);return o}
+function dayRanges(days){const out=[];for(const d of days.sort()){const l=out[out.length-1];if(l&&addDays(l[1],1)===d)l[1]=d;else out.push([d,d])}const t=out.slice(0,3).map(([a,b])=>fmtR(a,addDays(b,1))).join(', ');return out.length>3?t+' a další':t}
+function diffNotes(b,a,explicit){
+  if(!b||!a)return[];const me=meId(),skip=new Set(explicit.flatMap(n=>n.to));if(me)skip.add(me);
+  const gain={},lose={};for(const d in a){if(a[d]===b[d])continue;if(a[d])(gain[a[d]]=gain[a[d]]||[]).push(d);if(b[d])(lose[b[d]]=lose[b[d]]||[]).push(d)}
+  const out=[];for(const p of new Set([...Object.keys(gain),...Object.keys(lose)])){if(skip.has(p)||!P(p))continue;
+    const parts=[];if(gain[p])parts.push('nově máte pohotovost '+dayRanges(gain[p]));if(lose[p])parts.push('už nemáte pohotovost '+dayRanges(lose[p]));
+    out.push({to:[p],kind:'chg',title:'Změna ve vašich službách',body:(me?short(me)+' upravil rozpis: ':'Rozpis byl upraven: ')+parts.join('; ')+'.',url:'#prehled'})}
+  return out;
+}
+function reqNotes(r){const to=r.to?[r.to]:S.people.filter(p=>p.id!==r.from).map(p=>p.id);
+  return[{to,kind:'req',title:r.type==='vymena'?'Žádost o výměnu služby':'Žádost o zástup',body:`${short(r.from)} ${r.type==='vymena'?'chce vyměnit službu':'potřebuje zástup'} ${fmtR(r.a,r.b)}${r.type==='vymena'&&r.c?' za vaši '+fmtR(r.c,r.d):''} (${REASON[r.reason]||'—'}). Potvrďte v aplikaci.`,url:'#zadosti',tag:'rq'+r.id}]}
+function decNotes(r,m){if(!r||r.status!=='ceka')return[];
+  if(r.to)return[{to:[r.from],kind:'req',title:'Žádost odmítnuta',body:`${short(m)} nemůže vzít vaši službu ${fmtR(r.a,r.b)}.`,url:'#zadosti',tag:'rq'+r.id}];
+  const no=new Set([...(r.no||[]),m]);return S.people.filter(p=>p.id!==r.from).every(p=>no.has(p.id))?[{to:[r.from],kind:'req',title:'Nikdo nemůže vzít vaši službu',body:`Na žádost ${fmtR(r.a,r.b)} odpověděli všichni, že nemůžou.`,url:'#zadosti',tag:'rq'+r.id}]:[]}
+function queueNote(n){if(!FB||!user)return null;const id=Date.now().toString(36)+rid();FB.set('outbox/'+id,{j:JSON.stringify({to:n.to,title:n.title,body:n.body,url:n.url||'',tag:n.tag||''}),at:Date.now(),by:user.email}).catch(()=>{});return id}
+function afterCommit(ops){
+  if(!FB||!user)return;const me=meId();
+  for(const o of ops){if(o.cancel)continue;for(const n of o.notes){const to=[...new Set(n.to)].filter(p=>p&&p!==me&&prefOk(p,n.kind));if(!to.length)continue;const id=queueNote({...n,to});if(id)o.out.push(id)}}
+  schedPlan();dailyBackup();
+}
+/* připomínky dopředu – odešle je server (GitHub), když přijde jejich čas */
+function buildPlan(){
+  const items=[],now=Date.now(),t=today(),end=addDays(t,60),key=s=>s.replace(/-/g,'');
+  for(let s=t;s<=end;s=addDays(s,1)){
+    const a=duty(addDays(s,-1)),b=duty(s);if(!b||a===b)continue;
+    const h=hoAt(s),st=stint(s),until=st?`${WD[wday(st.end)]} ${fmtS(st.end)} ${tm(hoAt(st.end))}`:'';
+    if(prefOk(b,'rem'))items.push({id:`in1_${key(s)}_${b}`,to:[b],at:+dt(addDays(s,-1),18),title:'Zítra přebíráte pohotovost',body:`${WD[wday(s)]} ${fmtS(s)} v ${tm(h)}${a?' od '+short(a):''}. Služba do ${until}.`,url:'#prehled'});
+    if(h>=10){
+      if(prefOk(b,'rem'))items.push({id:`in0_${key(s)}_${b}`,to:[b],at:+dt(s,7),title:`Dnes v ${tm(h)} přebíráte pohotovost`,body:`${a?'Od '+short(a)+'. ':''}Služba do ${until}.`,url:'#prehled'});
+      if(a&&prefOk(a,'rem'))items.push({id:`out0_${key(s)}_${a}`,to:[a],at:+dt(s,7),title:`Dnes v ${tm(h)} předáváte pohotovost`,body:`Službu přebírá ${short(b)}. Nezapomeňte na předávací poznámku.`,url:'#prehled'});
+    }
+  }
+  for(const x of holBlocks(t,addDays(t,60)))for(const p of x.who)if(prefOk(p,'hol'))items.push({id:`hol_${key(x.a)}_${p}`,to:[p],at:+dt(addDays(x.a,-7),9),title:'Za týden máte pohotovost o svátcích',body:`${x.name} ${fmtR(x.a,x.b)} – vychází na vás ${x.cnt[p]} ${plural(x.cnt[p],'den','dny','dní')}.`,url:'#prehled'});
+  return items.filter(i=>i.at>now-3*36e5).sort((a,b)=>a.at-b.at);
+}
+let planT=null,lastPlan='';
+function schedPlan(){clearTimeout(planT);planT=setTimeout(writePlan,1500)}
+async function writePlan(){if(!FB||!user||readOnly||!S.people.length)return;try{const j=JSON.stringify(buildPlan());if(j===lastPlan)return;await FB.set('app/plan',{j,gen:Date.now(),by:user.email});lastPlan=j}catch(e){}}
+setInterval(()=>{if(FB&&user)writePlan()},3*36e5);
+
+/* ================= automatické zálohy ================= */
+async function dailyBackup(){
+  if(!FB||!user||readOnly||!S.people.length)return;const k=today();
+  try{if(localStorage.getItem('pohotovost-bk')===k)return}catch(e){}
+  try{if(!(await FB.get('backups/'+k)))await FB.set('backups/'+k,{j:JSON.stringify(S),at:Date.now(),by:user.email});
+    const lim=addDays(k,-31);for(const b of await FB.list('backups'))if(b.id<lim)await FB.del('backups/'+b.id);
+    try{localStorage.setItem('pohotovost-bk',k)}catch(e){}}catch(e){}
+}
+let bkCache={};
+async function backupsDlg(){
+  if(!FB||!user)return toast('Automatické zálohy fungují po přihlášení.');
+  openDlg(`<div class="hd"><h3>Automatické zálohy</h3><p class="mut" style="margin:4px 0 0">Každý den se uloží jedna záloha a drží se 30 dní. Obnovením se celý rozpis vrátí do stavu toho dne – i to jde vrátit tlačítkem Zpět.</p></div><div class="bd"><div class="list" id="bkL"><div class="empty">Načítám…</div></div><div class="act"><button class="btn" data-close>Zavřít</button></div></div>`);
+  try{const L=(await FB.list('backups')).sort((a,b)=>b.id.localeCompare(a.id)),el=$('#bkL');if(!el)return;bkCache=Object.fromEntries(L.map(b=>[b.id,b.j]));
+    el.innerHTML=L.length?L.map(b=>`<div class="li"><span class="g"><b>${fmt(b.id)}</b> · ${WDL[wday(b.id)]}<br><span class="mut">${esc(byName(b.by))}${b.at?' · '+new Date(b.at).toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'}):''}</span></span><button class="btn sm" data-restore="${b.id}">${ic('undo','s')}Obnovit</button></div>`).join(''):'<div class="empty">Zatím žádná záloha – první se uloží dnes.</div>'}
+  catch(e){const el=$('#bkL');if(el)el.innerHTML='<div class="empty">Zálohy se nepodařilo načíst.</div>'}
+}
+function restoreDlg(id){const j=bkCache[id];if(!j)return;
+  openDlg(`<div class="hd"><h3>Obnovit zálohu z ${fmt(id)}?</h3></div><div class="bd"><p class="mut" style="margin-top:0">Rozpis, žádosti, nepřítomnosti i nastavení se vrátí do stavu z ${fmt(id)}. Všem se to hned projeví. Když se spletete, dejte Zpět.</p><div class="act"><button class="btn" data-close>Ne</button><button class="btn pri" id="yes">Obnovit</button></div></div>`,ov=>{ov.querySelector('#yes').onclick=()=>{closeDlg();change(`Obnoveno z automatické zálohy ${fmt(id)}`,st=>{const o=norm(JSON.parse(j));for(const k of Object.keys(st))delete st[k];Object.assign(st,o)});toast('Záloha obnovena')}})}
+
+/* ================= upozornění na tomto zařízení ================= */
+const VAPID_PUBLIC='BFO_a3Zk-tZ1o0ta5Eclyos8plzkBrHnSCnZ5BhBFAFSbMMBE4PP2KT5uJjQ4SwiNIkH_AcV6J-UDi6XNv8zSHs';
+const b64u=x=>{const b=atob((x+'='.repeat((4-x.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+const hashS=x=>{let h1=0x811c9dc5,h2=0x1b873593;for(let i=0;i<x.length;i++){const c=x.charCodeAt(i);h1=Math.imul(h1^c,16777619);h2=Math.imul(h2^c,2246822507)}return(h1>>>0).toString(16)+(h2>>>0).toString(16)};
+const devName=()=>{const u=navigator.userAgent;return/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Macintosh/.test(u)?'Mac':/Linux/.test(u)?'počítač':'zařízení'};
+const pushOkHere=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const isIos=()=>/iPhone|iPad|iPod/.test(navigator.userAgent),isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+async function swReg(){if(!('serviceWorker' in navigator))return null;try{const r=await navigator.serviceWorker.getRegistration();if(!r)await navigator.serviceWorker.register('sw.js');return await Promise.race([navigator.serviceWorker.ready,new Promise(z=>setTimeout(()=>z(null),6000))])}catch(e){return null}}
+async function curSub(){if(!pushOkHere())return null;const r=await swReg();try{return r?await r.pushManager.getSubscription():null}catch(e){return null}}
+async function saveSub(sub){const me=meId();if(!FB||!user||!me||!sub)return;const js=sub.toJSON?sub.toJSON():sub,id='s'+hashS(js.endpoint);await FB.set('push/'+id,{p:me,j:JSON.stringify(js),ua:devName(),at:Date.now(),by:user.email});try{localStorage.setItem('pohotovost-push',id)}catch(e){}}
+async function pushOn(){
+  try{const perm=await Notification.requestPermission();if(perm!=='granted'){toast('Upozornění nejsou povolená.');return pushUI()}
+    const r=await swReg();if(!r)throw new Error('sw');let sub=await r.pushManager.getSubscription();if(!sub)sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUBLIC)});
+    await saveSub(sub);toast('Upozornění jsou zapnutá');}
+  catch(e){console.warn(e);toast('Upozornění se nepodařilo zapnout.')}
+  pushUI();
+}
+async function pushOff(){try{const sub=await curSub();if(sub){const id='s'+hashS(sub.endpoint);await sub.unsubscribe();if(FB)await FB.del('push/'+id)}toast('Upozornění na tomto zařízení vypnuta')}catch(e){toast('Nepodařilo se vypnout.')}pushUI()}
+async function pushTest(){const me=meId();try{const r=await swReg();if(r)await r.showNotification('Pohotovost',{body:'Upozornění na tomto zařízení fungují. Do pár minut přijde ještě jedno přes server.',icon:'icon-192.png',badge:'icon-192.png',tag:'test'})}catch(e){}
+  if(me)queueNote({to:[me],title:'Zkušební upozornění',body:'Tohle přišlo přes server – upozornění fungují.',url:'#nastaveni',tag:'test2'});toast('Odesláno – jedno hned, druhé do pár minut')}
+async function pushSync(){try{const sub=await curSub();if(sub&&Notification.permission==='granted')await saveSub(sub)}catch(e){}}
+async function pushUI(){
+  const el=$('#pushBox');if(!el)return;const me=meId();let h;
+  if(!FB)h='<span class="mut">Upozornění fungují jen v ostré verzi aplikace po přihlášení.</span>';
+  else if(!me)h='<span class="mut">Nejdřív v Pracovnících vyplňte u svého jména e-mail, kterým se přihlašujete.</span>';
+  else if(isIos()&&!isStandalone())h='<span class="mut">Na iPhonu otevřete aplikaci v Safari → <b>Sdílet</b> → <b>Přidat na plochu</b>. Pak ji spusťte z plochy a upozornění zapněte tady.</span>';
+  else if(!pushOkHere())h='<span class="mut">Tento prohlížeč upozornění neumí. Zkuste Chrome (Android, počítač) nebo Safari z plochy (iPhone).</span>';
+  else if(Notification.permission==='denied')h='<span class="mut">Upozornění jsou pro tuto stránku zablokovaná. Povolte je v nastavení prohlížeče nebo telefonu a vraťte se sem.</span>';
+  else{const sub=await curSub();h=sub?`<span class="tag ok">${ic('check','s')}Zapnuto na tomto zařízení</span><button class="btn sm" data-push="test">${ic('bell','s')}Vyzkoušet</button><button class="btn sm" data-push="off">Vypnout</button>`:`<button class="btn pri" data-push="on">${ic('bell','s')}Zapnout upozornění na tomto zařízení</button>`}
+  if($('#pushBox'))$('#pushBox').innerHTML=h;
+  const inf=$('#pushInfo');if(!inf||!FB||!user)return;
+  try{const[bot,subs]=await Promise.all([FB.get('app/bot'),FB.list('push')]);const b=bot&&bot.j?JSON.parse(bot.j):null,who={};
+    for(const x of subs){(who[x.p]=who[x.p]||[]).push(x.ua||'zařízení')}
+    const list=Object.keys(who).filter(P).map(p=>`${esc(short(p))} (${esc([...new Set(who[p])].join(', '))})`).join(', ');
+    const srv=b?(Date.now()-b.at<36e5?`${ic('check','s')}Server upozornění běží (naposledy ${ago(new Date(b.at).toISOString())}).`:`Server upozornění naposledy běžel ${ago(new Date(b.at).toISOString())} – zkontrolujte GitHub → Actions.`):'Server upozornění zatím neběžel – dokončete nastavení na GitHubu.';
+    if($('#pushInfo'))$('#pushInfo').innerHTML=`${srv}<br>${list?'Zapnuto mají: '+list+'.':'Zatím je nikdo nemá zapnutá.'}`}catch(e){}
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-push],[data-backups],[data-restore]');if(!t)return;const d=t.dataset;
+  if(d.push==='on')pushOn();else if(d.push==='off')pushOff();else if(d.push==='test')pushTest();else if(d.backups!==undefined)backupsDlg();else if(d.restore)restoreDlg(d.restore)});
+document.addEventListener('change',e=>{const t=e.target.closest('[data-np]');if(!t)return;const me=meId(),k=t.dataset.np,v=t.checked;if(!me)return;change('',st=>{const p=st.people.find(x=>x.id===me);if(p){p.notif=Object.assign({req:true,chg:true,rem:true,hol:true},p.notif);p.notif[k]=v}})});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const g=e.data&&e.data.go;if(g&&VIEWS.includes(g))go(g)});
+function onReady(){dailyBackup();writePlan();pushSync();if(pend.length)persist()}
+
 
 /* ================= vykreslení ================= */
 function render(){
@@ -870,7 +1000,7 @@ function noteDlg(d){
    <div class="bd"><form id="nF"><div class="f"><label for="nP">Kdo píše</label><select id="nP">${S.people.map(p=>`<option value="${p.id}" ${p.id===(me||n?.p)?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
    <div class="f"><label for="nT">Poznámka</label><textarea id="nT" maxlength="500" required placeholder="např. Kompresor 2 hlásí chybu, objednán servis na středu."></textarea></div>
    <div class="act"><button type="button" class="btn" data-close>Zrušit</button><button class="btn pri">Uložit poznámku</button></div></form></div>`,ov=>{
-    ov.querySelector('#nF').onsubmit=e=>{e.preventDefault();const t=ov.querySelector('#nT').value.trim(),from=ov.querySelector('#nP').value;if(!t)return;closeDlg();change(`Poznámka k předávce ${fmt(d)} (${short(from)})`,st=>{st.notes.push({id:uid(),d,from,text:t,at:new Date().toISOString()});if(st.notes.length>200)st.notes=st.notes.slice(-200)});toast('Poznámka uložena')};
+    ov.querySelector('#nF').onsubmit=e=>{e.preventDefault();const t=ov.querySelector('#nT').value.trim(),from=ov.querySelector('#nP').value;if(!t)return;closeDlg();change(`Poznámka k předávce ${fmt(d)} (${short(from)})`,st=>{st.notes.push({id:uid(),d,from,text:t,at:new Date().toISOString()});if(st.notes.length>200)st.notes=st.notes.slice(-200)},duty(d)&&duty(d)!==from?[{to:[duty(d)],kind:'req',title:`Předávací poznámka od ${short(from)}`,body:t,url:'#prehled'}]:[]);toast('Poznámka uložena')};
   });
 }
 function yearStats(y){
@@ -935,6 +1065,7 @@ function vReq(){
   </div></div></section>`;
 }
 function vSet(){
+  setTimeout(pushUI,0);
   const st=S.settings,me=meId();
   const ppl=S.people.map(p=>`<div class="person" data-pid="${p.id}"><div class="ph"><input type="color" value="${p.color}" data-pf="color" aria-label="Barva"><b style="flex:1">${esc(p.name)}${p.id===me?' <span class="tag me">vy</span>':''}</b><button class="btn sm dang" data-delp="${p.id}">Odebrat</button></div>
    <div class="grid"><input value="${esc(p.name)}" data-pf="name" aria-label="Jméno" placeholder="Jméno"><input value="${esc(p.no)}" data-pf="no" aria-label="Osobní číslo" placeholder="Osobní číslo"><input type="email" value="${esc(p.email)}" data-pf="email" aria-label="E-mail" placeholder="E-mail (přihlašovací)"><input type="tel" value="${esc(p.phone)}" data-pf="phone" aria-label="Telefon" placeholder="Telefon"></div></div>`).join('');
@@ -956,8 +1087,12 @@ function vSet(){
    <div class="card"><h3>${ic('shield')}Vedoucí a eskalace</h3><p class="mut" style="margin:-4px 0 12px">Komu volat, když pohotovost nezvedá nebo je problém větší. Ukáže se v přehledu i v PDF. Zálohou je vždy ten, kdo slouží další týden.</p>
     <div class="row2"><div class="f"><label for="ldN">Jméno</label><input id="ldN" data-lead="name" value="${esc(st.lead.name)}"></div><div class="f"><label for="ldP">Telefon</label><input id="ldP" type="tel" data-lead="phone" value="${esc(st.lead.phone)}"></div></div>
     <div class="f"><label for="ldE">E-mail</label><input id="ldE" type="email" data-lead="email" value="${esc(st.lead.email)}"></div></div>
-   <div class="card"><h3>${ic('down')}Záloha</h3><p class="mut" style="margin-top:-4px">Stáhne celý rozpis do souboru, nebo ho ze souboru obnoví.</p><div class="inl"><button class="btn" id="exp">${ic('down','s')}Stáhnout zálohu</button><label class="btn" style="cursor:pointer">Obnovit ze souboru<input type="file" id="imp" accept=".json" hidden></label></div></div>
+   <div class="card"><h3>${ic('down')}Zálohy</h3><p class="mut" style="margin-top:-4px">Aplikace si každý den sama uloží zálohu a drží posledních 30 dní. Rozpis můžete také stáhnout do souboru nebo ho ze souboru obnovit.</p><div class="inl"><button class="btn" data-backups>${ic('hist','s')}Automatické zálohy</button><button class="btn" id="exp">${ic('down','s')}Stáhnout zálohu</button><label class="btn" style="cursor:pointer">Obnovit ze souboru<input type="file" id="imp" accept=".json" hidden></label></div></div>
   </div><div>
+   <div class="card"><h3>${ic('bell')}Upozornění do telefonu</h3><p class="mut" style="margin-top:-4px">Přijdou jako běžná upozornění v telefonu nebo počítači: nová žádost, odpověď na vaši žádost, změna ve vašich službách, předávací poznámka, připomínka den předem a ráno v den předávky a svátky týden předem.</p>
+    <div class="pushbox" id="pushBox"><span class="mut">Zjišťuji stav…</span></div>
+    ${me&&P(me)?`<div class="npref"><b>Co posílat – ${esc(short(me))}</b>${[['req','Žádosti a předávací poznámky'],['chg','Změny v mých službách'],['rem','Připomínky služby (den předem a ráno)'],['hol','Svátky ve službě (týden předem)']].map(([k,l])=>`<label class="chk"><input type="checkbox" data-np="${k}" ${(P(me).notif||{})[k]!==false?'checked':''}>${l}</label>`).join('')}</div>`:''}
+    <p class="mut" id="pushInfo" style="font-size:13px;margin:12px 0 0"></p></div>
    <div class="card"><h3>${ic('swap')}Rotace</h3><p class="mut" style="margin-top:-4px">Pravidlo platí od zvoleného dne až do dalšího pravidla a služba se střídá po týdnech v daném pořadí. Nové pravidlo nejsnáz přidáte v záložce Rok → „Naplánovat rok“.</p><div class="list">${rot}</div><p style="margin:12px 0 0"><button class="btn" data-plan="${y}">${ic('plus','s')}Nové pravidlo</button></p></div>
    <div class="card"><h3>${ic('sun')}Svátky ${y}</h3><div class="inl"><button class="btn sm" data-yv="-1">← ${y-1}</button><button class="btn sm" data-yv="1">${y+1} →</button></div><p class="mut">Velikonoce se dopočítávají samy. Odškrtnutý svátek se počítá jako běžný den.</p><div class="list">${ah}${eh}</div>
     <form id="holF" class="inl" style="margin-top:12px"><input type="date" id="hD" required style="flex:1 1 150px"><input id="hN" placeholder="Název (např. celozávodní volno)" style="flex:2 1 180px"><button class="btn">Přidat den</button></form></div>
@@ -1035,7 +1170,7 @@ function reqDlg(day){
     q('#rF').onsubmit=e=>{e.preventDefault();const c=calc();if(!c.ok)return;
       const r={id:uid(),type:c.t,from:c.f,to:c.to||'',a:q('#rA').value,b:q('#rB').value,c:c.t==='vymena'?q('#rC').value:'',d:c.t==='vymena'?q('#rD').value:'',reason:q('#rR').value,note:q('#rN').value.trim(),status:'ceka',at:new Date().toISOString()};
       closeDlg();
-      if(change(`Žádost o ${r.type==='vymena'?'výměnu':'zástup'}: ${pname(r.from)} ${fmtR(r.a,r.b)}${r.to?' → '+pname(r.to):' → komukoli'} (${REASON[r.reason]})`,st=>{st.requests.push(r)}))shareDlg(r.id,true);
+      if(change(`Žádost o ${r.type==='vymena'?'výměnu':'zástup'}: ${pname(r.from)} ${fmtR(r.a,r.b)}${r.to?' → '+pname(r.to):' → komukoli'} (${REASON[r.reason]})`,st=>{st.requests.push(clone(r))},reqNotes(r)))shareDlg(r.id,true);
     };
   });
 }
@@ -1239,9 +1374,9 @@ document.addEventListener('click',e=>{
   if(d.delcall){const c=S.calls.find(x=>x.id===d.delcall);return change(c?`Smazán výjezd ${short(c.p)} ${fmt(c.d)}`:'',st=>{st.calls=st.calls.filter(x=>x.id!==d.delcall)})}
   if(d.setme!==undefined){const v=$('#meSel')?.value;if(!v)return toast('Vyberte se ze seznamu.');if(user&&user.email){const em=user.email.toLowerCase();return change(`Účet ${user.email} propojen s ${pname(v)}`,st=>{for(const p of st.people)if(p.email.toLowerCase()===em)p.email='';P(v).email=user.email})}try{localStorage.setItem(LSME,v)}catch(_){}return render()}
   if(d.myics!==undefined){const m=meId();if(!m)return;const t0=today(),a=t0.slice(0,7),e2=new Date(+t0.slice(0,4),+t0.slice(5,7)-1+11,1),b=`${e2.getFullYear()}-${pad(e2.getMonth()+1)}`;const x=makeIcs(a,b,m);if(!x.n)return toast('Žádné služby v příštích 12 měsících.');saveFile(x.name,x.blob);return toast('Staženo – otevřete soubor a přidejte do kalendáře.')}
-  if(d.acc){const r=S.requests.find(x=>x.id===d.acc),m=meId();if(!r||!m||r.status!=='ceka')return;let n=0;change(`${pname(m)} přijal žádost od ${pname(r.from)} (${fmtR(r.a,r.b)})`,st=>{const rr=st.requests.find(x=>x.id===r.id);n=applyReq(st,rr,m)});return toast(`Přijato – rozpis upraven (${n} d)`)}
-  if(d.dec){const m=meId();return change(`${pname(m)} nemůže vzít žádost`,st=>{const r=st.requests.find(x=>x.id===d.dec);if(!r)return;if(!r.to){r.no=[...new Set([...(r.no||[]),m])];if(st.people.filter(p=>p.id!==r.from).every(p=>r.no.includes(p.id))){r.status='zamitnuto';r.done=new Date().toISOString()}}else{r.status='zamitnuto';r.by=m;r.done=new Date().toISOString()}})}
-  if(d.cancel)return change('Žádost zrušena',st=>{const r=st.requests.find(x=>x.id===d.cancel);if(r)r.status='zruseno'});
+  if(d.acc){const r=S.requests.find(x=>x.id===d.acc),m=meId();if(!r||!m||r.status!=='ceka')return;let n=0;change(`${pname(m)} přijal žádost od ${pname(r.from)} (${fmtR(r.a,r.b)})`,st=>{const rr=st.requests.find(x=>x.id===r.id);if(!rr||rr.status!=='ceka')return;n=applyReq(st,rr,m)},[{to:[r.from],kind:'req',title:'Žádost přijata',body:r.type==='vymena'?`${short(m)} souhlasí s výměnou: ${fmtR(r.a,r.b)} ↔ ${fmtR(r.c,r.d)}. Rozpis je upravený.`:`${short(m)} vezme vaši službu ${fmtR(r.a,r.b)}. Rozpis je upravený.`,url:'#zadosti',tag:'rq'+r.id}]);return toast(`Přijato – rozpis upraven (${n} d)`)}
+  if(d.dec){const m=meId(),r0=S.requests.find(x=>x.id===d.dec);return change(`${pname(m)} nemůže vzít žádost`,st=>{const r=st.requests.find(x=>x.id===d.dec);if(!r||r.status!=='ceka')return;if(!r.to){r.no=[...new Set([...(r.no||[]),m])];if(st.people.filter(p=>p.id!==r.from).every(p=>r.no.includes(p.id))){r.status='zamitnuto';r.done=new Date().toISOString()}}else{r.status='zamitnuto';r.by=m;r.done=new Date().toISOString()}},decNotes(r0,m))}
+  if(d.cancel){const r0=S.requests.find(x=>x.id===d.cancel);return change('Žádost zrušena',st=>{const r=st.requests.find(x=>x.id===d.cancel);if(r)r.status='zruseno'},r0&&r0.status==='ceka'?[{to:r0.to?[r0.to]:S.people.filter(p=>p.id!==r0.from).map(p=>p.id),kind:'req',title:'Žádost zrušena',body:`${short(r0.from)} zrušil žádost o ${r0.type==='vymena'?'výměnu':'zástup'} ${fmtR(r0.a,r0.b)}.`,url:'#zadosti',tag:'rq'+r0.id}]:[])}
   if(d.share)return shareDlg(d.share,false);
   if(d.delabs){const a=S.absences.find(x=>x.id===d.delabs);return change(a?`Smazána nepřítomnost: ${pname(a.p)} ${fmtR(a.from,a.to)}`:'',st=>{st.absences=st.absences.filter(x=>x.id!==d.delabs)})}
   if(d.delov){const[a,b]=d.delov.split('|');return change(`Zrušen zástup ${fmtR(a,b)}`,st=>{for(const k of Object.keys(st.overrides))if(k>=a&&k<=b)delete st.overrides[k]})}
@@ -1279,31 +1414,39 @@ async function saveJson(){try{await saveFile(`pohotovost-zaloha-${today()}.json`
 /* ================= start a přihlášení ================= */
 const authMsg=e=>({'auth/invalid-credential':'Špatný e-mail nebo heslo.','auth/wrong-password':'Špatný e-mail nebo heslo.','auth/user-not-found':'Takový uživatel neexistuje.','auth/invalid-email':'Neplatný e-mail.','auth/too-many-requests':'Příliš mnoho pokusů, zkuste to za chvíli.','auth/network-request-failed':'Chybí připojení k internetu.','auth/user-disabled':'Účet je zablokovaný.'}[e&&e.code]||'Přihlášení se nepovedlo.');
 function showLogin(){$('#login').hidden=false;$('#logout').hidden=true;setTimeout(()=>$('#lE').focus(),50)}
-$('#loginF').onsubmit=async e=>{e.preventDefault();if(!FB)return;$('#lMsg').textContent='Přihlašuji…';try{await FB.auth.signInWithEmailAndPassword(FB.au,$('#lE').value.trim(),$('#lP').value);$('#lMsg').textContent='';$('#lP').value=''}catch(err){$('#lMsg').textContent=authMsg(err)}};
-$('#lForgot').onclick=async()=>{if(!FB)return;const em=$('#lE').value.trim();if(!em){$('#lMsg').textContent='Napište nejdřív svůj e-mail.';return}try{await FB.auth.sendPasswordResetEmail(FB.au,em);$('#lMsg').textContent='Poslali jsme vám e-mail s odkazem na nové heslo (zkontrolujte i spam).'}catch(err){$('#lMsg').textContent=authMsg(err)}};
-$('#logout').onclick=()=>{try{localStorage.removeItem(LS)}catch(e){}S=norm(null);holCache={};undoStack=[];$('#undo').disabled=true;if(FB)FB.auth.signOut(FB.au)};
+$('#loginF').onsubmit=async e=>{e.preventDefault();if(!FB)return;$('#lMsg').textContent='Přihlašuji…';try{await FB.signIn($('#lE').value.trim(),$('#lP').value);$('#lMsg').textContent='';$('#lP').value=''}catch(err){$('#lMsg').textContent=authMsg(err)}};
+$('#lForgot').onclick=async()=>{if(!FB)return;const em=$('#lE').value.trim();if(!em){$('#lMsg').textContent='Napište nejdřív svůj e-mail.';return}try{await FB.reset(em);$('#lMsg').textContent='Poslali jsme vám e-mail s odkazem na nové heslo (zkontrolujte i spam).'}catch(err){$('#lMsg').textContent=authMsg(err)}};
+$('#logout').onclick=()=>{try{localStorage.removeItem(LS)}catch(e){}S=norm(null);holCache={};undoStack=[];pend=[];$('#undo').disabled=true;if(FB)FB.signOut()};
 try{const l=localStorage.getItem(LS);if(l)S=norm(JSON.parse(l))}catch(e){}
 render();
-const CFG=window.FIREBASE_CONFIG;
-if(!CFG||!CFG.apiKey||/VLOZTE/.test(CFG.apiKey))setSync('Ukázkový režim – jen v tomto zařízení',true);
+const CFG=window.FIREBASE_CONFIG,MOCK=window.__FBMOCK;
+if(!MOCK&&(!CFG||!CFG.apiKey||/VLOZTE/.test(CFG.apiKey)))setSync('Ukázkový režim – jen v tomto zařízení',true);
 else(async()=>{
   setSync('Připojuji…',true);
   try{
-    const B='https://www.gstatic.com/firebasejs/10.14.1/';
-    const[app,auth,fs]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
-    const fa=app.initializeApp(CFG),au=auth.getAuth(fa),db=fs.getFirestore(fa);
-    FB={ref:fs.doc(db,'app','state'),setDoc:fs.setDoc,au,auth};let unsub=null;
-    auth.onAuthStateChanged(au,u=>{
+    if(MOCK)FB=MOCK;
+    else{
+      const B='https://www.gstatic.com/firebasejs/10.14.1/';
+      const[app,auth,fs]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+      const fa=app.initializeApp(CFG),au=auth.getAuth(fa),db=fs.getFirestore(fa),ref=fs.doc(db,'app','state'),D=p=>fs.doc(db,...p.split('/'));
+      FB={signIn:(e,p)=>auth.signInWithEmailAndPassword(au,e,p),reset:e=>auth.sendPasswordResetEmail(au,e),signOut:()=>auth.signOut(au),onAuth:cb=>auth.onAuthStateChanged(au,cb),
+        watch:(cb,err)=>fs.onSnapshot(ref,x=>{if(!x.metadata.hasPendingWrites)cb(x.exists()?x.data():null,x.exists())},err),
+        tx:f=>fs.runTransaction(db,async t=>{const x=await t.get(ref);return f(x.exists()?x.data():null,d=>t.set(ref,d))}),
+        get:async p=>{const x=await fs.getDoc(D(p));return x.exists()?x.data():null},
+        set:(p,d)=>fs.setDoc(D(p),d),del:p=>fs.deleteDoc(D(p)),
+        list:async c=>(await fs.getDocs(fs.collection(db,c))).docs.map(x=>({id:x.id,...x.data()}))};
+    }
+    let unsub=null,first=true;
+    FB.onAuth(u=>{
       user=u;readOnly=false;if(unsub){unsub();unsub=null}
       if(!u){showLogin();setSync('Nepřihlášeno',true);render();return}
-      $('#login').hidden=true;$('#logout').hidden=false;setSync('Načítám…',true);
-      unsub=fs.onSnapshot(FB.ref,snap=>{
-        if(snap.metadata.hasPendingWrites)return;
-        const data=snap.exists()?snap.data():null,js=stable(norm(data));
-        if(js===stable(S)){setSync('Uloženo');return}
-        if(js!==lastSaved)undoStack=[],$('#undo').disabled=true;
-        S=norm(data);holCache={};lsSave();setSync(snap.exists()?'Uloženo':'Prázdný rozpis');
-        const a=document.activeElement;if(!$('#modal').innerHTML&&!(a&&a.closest&&a.closest('#view')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render();else render.pending=true;
+      $('#login').hidden=true;$('#logout').hidden=false;setSync('Načítám…',true);first=true;
+      unsub=FB.watch((data,exists)=>{
+        const raw=stable(norm(data)),st=pend.length?replay(data,pend):norm(data),js=stable(st);
+        if(first){first=false;setTimeout(onReady,400)}
+        if(js===stable(S)){if(!pend.length&&!saving)setSync(exists?'Uloženo':'Prázdný rozpis');return}
+        if(raw!==lastSaved){undoStack=[];$('#undo').disabled=true}
+        S=st;holCache={};lsSave();if(!pend.length&&!saving)setSync(exists?'Uloženo':'Prázdný rozpis');softRender();
       },err=>{if(err&&err.code==='permission-denied'){readOnly=true;setSync('Účet nemá přístup',true);toast('Váš účet nemá v aplikaci povolený přístup – ozvěte se správci.')}else setSync('Nelze načíst data – zkontrolujte připojení',true)});
     });
   }catch(e){console.error(e);setSync('Nepodařilo se připojit k Firebase',true)}
@@ -1311,7 +1454,7 @@ else(async()=>{
 document.addEventListener('focusout',()=>{if(render.pending)setTimeout(()=>{const a=document.activeElement;if(render.pending&&!$('#modal').innerHTML&&!(a&&a.closest&&a.closest('#view')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))){render.pending=false;render()}},150)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='prehled'&&!$('#modal').innerHTML)render()});
 setInterval(()=>{if(view==='prehled'&&!$('#modal').innerHTML&&S.people.length)$('#hero').innerHTML=vHero()},60000);
-window.__sl={get S(){return S},set S(v){S=norm(v);holCache={};render()},hoursFor,monthDays,duty,makeIcs,forMe,meId};
+window.__sl={get S(){return S},set S(v){S=norm(v);holCache={};render()},hoursFor,monthDays,duty,makeIcs,forMe,meId,change,buildPlan,get pend(){return pend}};
 }
 </script>
 </body>
