@@ -139,7 +139,8 @@ a{color:var(--co2)}
 .nc-when{margin-top:auto;display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;font-size:14px;opacity:.92;position:relative;z-index:1}
 .nc-when span{display:inline-flex;align-items:center;gap:6px}
 .meta{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
-.meta>span{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.18);border-radius:30px;padding:6px 12px;font-size:13.5px}
+.meta>span{display:block;background:rgba(0,0,0,.18);border-radius:16px;padding:7px 12px;font-size:13.5px;line-height:1.45}
+.meta>span>.i{margin-right:6px}
 .meta a{color:#fff}
 .hnote{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.14);border-radius:14px;padding:11px 13px;font-size:14px;position:relative;z-index:1}
 .side{display:grid;gap:18px;align-content:start}
@@ -194,7 +195,7 @@ main{padding-bottom:48px}
 .banner>span{display:grid}.banner b{font-size:16px}
 .banner.hol{background:linear-gradient(100deg,var(--amberbg),var(--surface));color:var(--holi);border:1px solid rgba(245,159,0,.35)}
 .banner .i{width:42px;height:42px;padding:9px;border-radius:14px;background:var(--amber);color:#fff}
-.card.reqs{border-color:rgba(245,159,0,.6);box-shadow:0 0 0 4px var(--amberbg),var(--sh);margin-bottom:18px}
+.card.reqs{border-color:rgba(245,159,0,.55);box-shadow:var(--sh);margin-bottom:18px}
 
 /* ---------- kalendář ---------- */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-radius:var(--r);overflow:hidden;background:var(--surface);box-shadow:var(--sh);border:1px solid var(--line)}
@@ -216,6 +217,7 @@ main{padding-bottom:48px}
 .bnd i.rl{border-top-left-radius:11px;border-bottom-left-radius:11px}.bnd i.rr{border-top-right-radius:11px;border-bottom-right-radius:11px}
 .bnd i.me{box-shadow:inset 0 -3px 0 rgba(255,255,255,.45)}
 .cf{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.6) 0 3px,transparent 3px 7px)!important}
+.lb.cont{overflow:hidden;text-overflow:ellipsis}
 .lb{position:absolute;top:84px;font-size:13px;font-weight:700;white-space:nowrap;z-index:2;line-height:1.3;pointer-events:none;color:var(--pc);color:color-mix(in srgb,var(--pc) 75%,var(--ink))}
 .fl{position:absolute;top:12px;right:10px;display:flex;gap:4px}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
@@ -228,7 +230,7 @@ main{padding-bottom:48px}
 .agenda{display:grid;gap:12px}
 .wk{display:grid;gap:12px;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:var(--sh);position:relative;overflow:hidden}
 .wk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--pc)}
-.wk.wpast{opacity:.6}
+.wk.wpast{opacity:.72}
 .wk.wcur{box-shadow:0 0 0 3px var(--cobg),var(--sh);border-color:var(--co2)}
 .wk-h{display:flex;align-items:center;gap:12px}
 .wk-t{display:grid;flex:1}.wk-t b{font:600 17px "Space Grotesk",sans-serif}.wk-t span{font-size:14px;color:var(--mut)}
@@ -292,7 +294,7 @@ main{padding-bottom:48px}
 .years{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;align-items:start}
 .mini{display:block;background:var(--surface);border-radius:18px;padding:14px;border:1px solid var(--line);box-shadow:var(--sh);text-align:left;width:100%}
 .mini:hover{border-color:var(--co2)}
-.mini.cur{box-shadow:0 0 0 3px var(--cobg),var(--sh);border-color:var(--co2)}
+.mini.cur{border-color:var(--co2)}
 .mini h3{font-size:18px;margin-bottom:8px;text-transform:capitalize}
 .mini .c{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
 .mini .c span{aspect-ratio:1;border-radius:6px;font-size:11px;display:grid;place-items:center;color:#fff;font-variant-numeric:tabular-nums;position:relative;font-weight:500}
@@ -310,7 +312,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 /* ---------- žádosti ---------- */
 .rq{border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--surface);display:grid;gap:10px}
 .rq+.rq{margin-top:10px}
-.rq.hl{border-color:var(--co2);box-shadow:0 0 0 3px var(--cobg)}
+.rq.hl{border-color:var(--co2);background:linear-gradient(180deg,var(--cobg),var(--surface) 70%)}
 .rq-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .rq-h b{font-weight:600}
 .rq-h .arr{color:var(--mut)}
@@ -336,12 +338,13 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .chk input{width:20px;height:20px;accent-color:var(--co)}
 .list{display:grid;gap:8px}
 .li{background:var(--surface);border-radius:16px;padding:11px 13px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid var(--line)}
-.li .g{margin-right:auto;font-size:14px}.li .g b{font-weight:600}
+.li .g{margin-right:auto;font-size:14px;flex:1 1 0;min-width:0;overflow-wrap:anywhere}.li .g b{font-weight:600}
 .person{border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px;background:var(--surface)}
 .person .ph{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .person .ph input[type=color]{width:42px;height:42px;border:0;padding:0;background:none;border-radius:50%;cursor:pointer}
 .person .ph input[type=color]::-webkit-color-swatch-wrapper{padding:0}.person .ph input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}.person .ph input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
 .person .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.person .pf{display:grid;gap:4px}.person .pf>span{font-size:12px;color:var(--mut);font-weight:600;padding-left:2px}
 .person .grid input{min-height:44px;padding:8px 11px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:15px;width:100%}
 .ord{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--zone);border-radius:24px;padding:3px 4px;font-size:14px;font-weight:500}
@@ -349,6 +352,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .chip button:hover{background:var(--zone2)}
 .prev{display:grid;gap:4px;margin:6px 0 4px}
 .npref{margin-top:14px;display:grid;gap:0}.npref>b{font-size:13px;color:var(--mut);font-weight:600;margin-bottom:2px}
+.pushbox .btn{white-space:normal;text-align:left}
 .pushbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-radius:14px;background:var(--zone);min-height:56px}
 .prev div{display:flex;gap:10px;align-items:center;font-size:14px}
 .prev div span:first-child{width:120px;color:var(--mut);flex:none}
@@ -420,9 +424,26 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 @media (max-width:700px){#themeBtn{display:none}}
 @media (max-width:420px){.appbar .who{display:none}.brand svg{width:30px;height:30px}.brand{gap:8px}.side-foot{gap:6px}.side-acts{gap:6px}}
 @media (max-width:600px){
- .cell{min-height:70px;padding:5px}
+ .wrap{padding-inline:12px}
+ .band{padding-block:16px}
+ .card>h3{font-size:17px;margin-bottom:12px}
+ .card>h3 .i{width:30px;height:30px;padding:6px}
+ .rq{padding:12px;border-radius:16px}
+ .rq-a .btn{flex:1 1 auto}
+ .card.reqs{padding:14px}
+ .years{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .mini{padding:10px 8px;border-radius:14px}.mini h3{font-size:15px;margin-bottom:6px}
+ .mini .c{gap:2px}.mini .c span{font-size:10px;border-radius:4px}.mini .c span.hd{font-size:9px}
+ .mnav{gap:8px;margin-bottom:14px}.mnav h2{font-size:22px;line-height:1.15}
+ .person{padding:12px}
+ .li{padding:10px 12px;gap:10px}
+ .meta>span{font-size:13px}
+ .lb{display:block!important;top:56px;font-size:10.5px;font-weight:700;letter-spacing:-.01em}
+ .lb.cont{left:6px!important}
+ .dlg{border-radius:22px}.dlg .hd{padding:18px 18px 12px}.dlg .bd{padding:14px 18px 18px}.dlg h3{font-size:21px}
+ .cell{min-height:76px;padding:5px}
  .dn{font-size:14px;min-width:24px;height:24px;line-height:24px;margin:0}
- .hn,.lb{display:none}
+ .hn{display:none}
  .bnd{top:34px;height:16px}
  .fl{top:6px;right:4px}.dot{width:7px;height:7px}
  .cw{padding:8px 4px;text-align:center}
@@ -849,7 +870,7 @@ async function pushUI(){
   else if(isIos()&&!isStandalone())h='<span class="mut">Na iPhonu otevřete aplikaci v Safari → <b>Sdílet</b> → <b>Přidat na plochu</b>. Pak ji spusťte z plochy a upozornění zapněte tady.</span>';
   else if(!pushOkHere())h='<span class="mut">Tento prohlížeč upozornění neumí. Zkuste Chrome (Android, počítač) nebo Safari z plochy (iPhone).</span>';
   else if(Notification.permission==='denied')h='<span class="mut">Upozornění jsou pro tuto stránku zablokovaná. Povolte je v nastavení prohlížeče nebo telefonu a vraťte se sem.</span>';
-  else{const sub=await curSub();h=sub?`<span class="tag ok">${ic('check','s')}Zapnuto na tomto zařízení</span><button class="btn sm" data-push="test">${ic('bell','s')}Vyzkoušet</button><button class="btn sm" data-push="off">Vypnout</button>`:`<button class="btn pri" data-push="on">${ic('bell','s')}Zapnout upozornění na tomto zařízení</button>`}
+  else{const sub=await curSub();h=sub?`<span class="tag ok">${ic('check','s')}Zapnuto na tomto zařízení</span><button class="btn sm" data-push="test">${ic('bell','s')}Vyzkoušet</button><button class="btn sm" data-push="off">Vypnout</button>`:`<button class="btn pri" data-push="on">${ic('bell','s')}Zapnout upozornění</button>`}
   if($('#pushBox'))$('#pushBox').innerHTML=h;
   const inf=$('#pushInfo');if(!inf||!FB||!user)return;
   try{const[bot,subs]=await Promise.all([FB.get('app/bot'),FB.list('push')]);const b=bot&&bot.j?JSON.parse(bot.j):null,who={};
@@ -930,7 +951,7 @@ function calCells(y,m,ps){
       return `<i class="${absentOn(x.p,s)?'cf':''} ${x.p===me?'me':''} ${rl?'rl':''} ${rr?'rr':''}" style="${st};background:${pcol(x.p)}"></i>`}).join('');
     const p=duty(s),prev=duty(addDays(s,-1));let lb='';
     if(p&&p!==prev){const l=isWork(s)?we/24*100:0;lb=`<span class="lb" style="left:calc(${l}% + 6px);--pc:${pcol(p)}">${esc(short(p))}</span>`}
-    else if(w===1&&g[0].p)lb=`<span class="lb" style="left:10px;--pc:${pcol(g[0].p)}">${esc(short(g[0].p))}</span>`;
+    else if(w===1&&g[0].p){let mx='';for(let j=1;j<7;j++){const d=addDays(s,j);if(duty(d)&&duty(d)!==duty(addDays(d,-1))){mx=`max-width:calc(${((j+(isWork(d)?we/24:0))*100).toFixed(1)}% - 18px);`;break}}lb=`<span class="lb cont" style="left:10px;${mx}--pc:${pcol(g[0].p)}">${esc(short(g[0].p))}</span>`;}
     const tip=`${WDL[w]} ${fmt(s)}${h?' – '+h:''}: `+g.filter(x=>!x.work).map(x=>`${tm(x.a)}–${tm(x.b)} ${pname(x.p)}`).join(', ');
     return `<button class="${cls}" data-day="${s}" title="${esc(tip)}"><span class="dn">${+s.slice(8)}</span>${h?`<span class="hn">${esc(h)}</span>`:''}<span class="bnd">${bar}</span>${lb}<span class="fl">${ps.has(s)?'<span class="dot r" title="čeká žádost o změnu"></span>':''}${S.overrides[s]?'<span class="dot z"></span>':''}${c.length?'<span class="dot c"></span>':''}</span></button>`;
   }).join('');
@@ -1068,7 +1089,7 @@ function vSet(){
   setTimeout(pushUI,0);
   const st=S.settings,me=meId();
   const ppl=S.people.map(p=>`<div class="person" data-pid="${p.id}"><div class="ph"><input type="color" value="${p.color}" data-pf="color" aria-label="Barva"><b style="flex:1">${esc(p.name)}${p.id===me?' <span class="tag me">vy</span>':''}</b><button class="btn sm dang" data-delp="${p.id}">Odebrat</button></div>
-   <div class="grid"><input value="${esc(p.name)}" data-pf="name" aria-label="Jméno" placeholder="Jméno"><input value="${esc(p.no)}" data-pf="no" aria-label="Osobní číslo" placeholder="Osobní číslo"><input type="email" value="${esc(p.email)}" data-pf="email" aria-label="E-mail" placeholder="E-mail (přihlašovací)"><input type="tel" value="${esc(p.phone)}" data-pf="phone" aria-label="Telefon" placeholder="Telefon"></div></div>`).join('');
+   <div class="grid"><label class="pf"><span>Jméno</span><input value="${esc(p.name)}" data-pf="name" placeholder="Jméno"></label><label class="pf"><span>Osobní číslo</span><input value="${esc(p.no)}" data-pf="no" placeholder="Osobní číslo"></label><label class="pf"><span>E-mail (přihlašovací)</span><input type="email" value="${esc(p.email)}" data-pf="email" placeholder="jmeno@linde.com" autocapitalize="off" autocomplete="off"></label><label class="pf"><span>Telefon</span><input type="tel" value="${esc(p.phone)}" data-pf="phone" placeholder="+420 …"></label></div></div>`).join('');
   const rot=[...S.rotations].sort((a,b)=>a.from.localeCompare(b.from)).map(r=>`<div class="li" style="display:block"><div class="inl"><label class="mut" for="r${r.id}">Platí od</label><input type="date" id="r${r.id}" value="${esc(r.from)}" data-rf="${r.id}" style="max-width:190px"><span class="mut">${WDL[wday(r.from)]} = den předávky</span>${r.auto==='vanoce'?'<span class="tag z">střídání Vánoc</span>':''}<button class="btn sm dang" data-delr="${r.id}" style="margin-left:auto">Smazat</button></div>
    <div class="ord">${r.order.map((pid,i)=>`<span class="chip">${av(pid,'s')}<b>${i+1}.</b>&nbsp;${esc(short(pid))}<button data-rmv="${r.id}|${i}|-1" aria-label="Dříve">‹</button><button data-rmv="${r.id}|${i}|1" aria-label="Později">›</button><button data-rdel="${r.id}|${i}" aria-label="Odebrat">×</button></span>`).join('')}
    <select data-radd="${r.id}" aria-label="Přidat do pořadí" style="min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:4px 8px"><option value="">+ přidat…</option>${S.people.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></div></div>`).join('')||'<div class="empty">Žádná rotace – přidejte první pravidlo.</div>';
