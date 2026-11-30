@@ -436,7 +436,7 @@ const range=(a,b)=>{const o=[];if(!okDate(a)||!okDate(b)||a>b)return o;for(let s
 const fmtR=(a,b)=>a===b?fmt(a):(a.slice(0,4)===b.slice(0,4)?`${fmtS(a)} – ${fmt(b)}`:`${fmt(a)} – ${fmt(b)}`);
 
 /* ================= stav ================= */
-const EMPTY={v:2,settings:{title:'Pohotovost',workStart:'06:00',workEnd:'14:00',costCenter:'',pdfNote:'',holOff:[],holExtra:[]},people:[],rotations:[],overrides:{},absences:[],requests:[],log:[]};
+const EMPTY={v:2,settings:{title:'Pohotovost',workStart:'06:00',workEnd:'14:00',costCenter:'',pdfNote:'',holOff:[],holExtra:[],xmas:null},people:[],rotations:[],overrides:{},absences:[],requests:[],log:[]};
 const PRESET={v:2,settings:{title:'Pohotovost',workStart:'06:00',workEnd:'14:00',costCenter:'990997014',pdfNote:'',holOff:[],holExtra:[]},
  people:[{id:'rk',name:'p.Kubisz Rostislav',no:'240300',email:'',phone:'',color:'#1240e0'},{id:'jc',name:'p.Josef Čmiel',no:'13301853',email:'',phone:'',color:'#e8590c'},{id:'br',name:'p.Rusz Břetislav',no:'170045',email:'',phone:'',color:'#0c8a6e'},{id:'ok',name:'p.Kubisz Ondřej',no:'170037',email:'',phone:'',color:'#b5179e'}],
  rotations:[{id:'r1',from:'2026-09-29',order:['rk','jc','br','ok']},{id:'r2',from:'2026-12-01',order:['rk','jc','br','ok']}],overrides:{},absences:[],requests:[],log:[]};
@@ -453,7 +453,10 @@ function norm(d){
   if(!s.overrides||typeof s.overrides!=='object'||Array.isArray(s.overrides))s.overrides={};
   for(const k of['holOff','holExtra'])if(!Array.isArray(s.settings[k]))s.settings[k]=[];
   s.people=s.people.filter(p=>p&&p.id).map((p,i)=>({id:String(p.id),name:String(p.name||'Pracovník'),no:String(p.no||''),email:String(p.email||''),phone:String(p.phone||''),color:/^#[0-9a-f]{6}$/i.test(p.color||'')?p.color:PAL[i%PAL.length]}));
-  s.rotations=s.rotations.filter(r=>r&&okDate(r.from)).map(r=>({id:String(r.id||uid()),from:r.from,order:Array.isArray(r.order)?r.order.map(String):[]}));
+  s.rotations=s.rotations.filter(r=>r&&okDate(r.from)).map(r=>Object.assign({id:String(r.id||uid()),from:r.from,order:Array.isArray(r.order)?r.order.map(String):[]},r.auto?{auto:String(r.auto)}:{}));
+  const autos=s.rotations.filter(r=>r.auto==='vanoce');
+  if(autos.length){if(!s.settings.xmas){const so=[...autos].sort((a,b)=>a.from.localeCompare(b.from)),seq=[];for(const r of so)if(r.order[0]&&!seq.includes(r.order[0]))seq.push(r.order[0]);for(const id of so[0].order)if(!seq.includes(id))seq.push(id);s.settings.xmas={on:true,from:+so[0].from.slice(0,4),seq}}s.rotations=s.rotations.filter(r=>r.auto!=='vanoce')}
+  const X=s.settings.xmas;s.settings.xmas=X&&Array.isArray(X.seq)&&X.seq.length?{on:X.on!==false,from:+X.from||new Date().getFullYear()+1,seq:X.seq.map(String)}:null;
   return s;
 }
 const P=id=>S.people.find(p=>p.id===id);
@@ -473,7 +476,8 @@ const isWork=s=>{const w=wday(s);return w>0&&w<6&&!hol(s)};
 
 /* ================= rozpis ================= */
 function rule(s){let r=null;for(const x of S.rotations)if(x.from<=s&&x.order.length&&(!r||x.from>r.from))r=x;return r}
-function base(s){const r=rule(s);if(!r)return null;const n=r.order.length,w=Math.floor(diffDays(r.from,s)/7);return r.order[((w%n)+n)%n]}
+function baseRaw(s){const r=rule(s);if(!r)return null;const n=r.order.length,w=Math.floor(diffDays(r.from,s)/7);return r.order[((w%n)+n)%n]}
+function base(s){const r=rule(s);if(!r)return null;const n=r.order.length,w=Math.floor(diffDays(r.from,s)/7);if(S.settings.xmas){const ws=addDays(r.from,w*7),y=+s.slice(0,4);for(const yy of[y,y-1]){const pl=xmasPlan(yy);if(pl[ws])return pl[ws]}}return r.order[((w%n)+n)%n]}
 function duty(s){const o=S.overrides[s];return o&&o.p&&P(o.p)?o.p:base(s)}
 function absentOn(p,s){return S.absences.find(a=>a.p===p&&a.from<=s&&s<=a.to)}
 function segs(s){
@@ -494,6 +498,34 @@ function fullStints(a,b){const seen=new Set(),out=[];for(const x of stintsIn(ran
 function nowInfo(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,t=today();const key=isWork(t)&&h<hm(S.settings.workEnd)?addDays(t,-1):t;const st=stint(key);if(!st)return null;const t0=dt(st.a,hoAt(st.a)),t1=dt(st.end,hoAt(st.end));return{...st,t0,t1,frac:Math.min(1,Math.max(0,(d-t0)/(t1-t0))),atWork:isWork(t)&&h>=hm(S.settings.workStart)&&h<hm(S.settings.workEnd)}}
 function handovers(n){const out=[],d=new Date();for(let i=0,s=today();i<240&&out.length<n;i++,s=addDays(s,1)){const a=duty(addDays(s,-1)),b=duty(s);if(b&&a!==b&&dt(s,hoAt(s))>d)out.push({s,from:a,to:b,o:!!S.overrides[s]})}return out}
 function nextOf(p){const n=nowInfo();if(n&&n.p===p)return{cur:true,...n};const d=new Date();for(let i=0,s=today();i<400;i++,s=addDays(s,1)){if(duty(s)===p&&duty(addDays(s,-1))!==p&&dt(s,hoAt(s))>d)return{cur:false,...stint(s)}}return null}
+
+/* ================= Vánoce na střídačku ================= */
+function xmasT(y){const d=ds(y,12,24),r=rule(d)||[...S.rotations].sort((a,b)=>a.from.localeCompare(b.from))[0],wd=r?wday(r.from):2;let t=d;while(wday(t)!==wd)t=addDays(t,-1);const days=[d,ds(y,12,25),ds(y,12,26)],cov=x=>days.filter(k=>k>=x&&k<addDays(x,7)).length,t2=addDays(t,7);return cov(t2)>cov(t)?t2:t}
+/* Vánoce (a Nový rok) dostane každý rok někdo jiný – prohozením celých týdnů, nikdo nezíská ani neztratí službu */
+function xmasHolders(y){const X=S.settings.xmas;if(!X||!X.on||y<X.from)return null;const seq=X.seq.filter(id=>P(id));if(!seq.length)return null;const n=seq.length,i=(y-X.from)%n;return[seq[i],seq[(i+1)%n],seq[(i+2)%n],seq[(i+3)%n]]}
+function xmasPlan(y){
+  const key='x'+y;if(holCache[key])return holCache[key];const res={};holCache[key]=res;
+  const h=xmasHolders(y);if(!h)return res;
+  const T=xmasT(y),K=[-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7],wk=K.map(j=>addDays(T,7*j)),orig=wk.map(baseRaw);let arr=[...orig];
+  const at=j=>j+7,yr=j=>wk[at(j)].slice(0,4);
+  /* přeskládáme týdny v rámci téhož kalendářního roku: každý má v roce pořád stejný počet služeb,
+     nikdo nemá dva týdny za sebou a mění se co nejméně týdnů */
+  const free=[];for(let j=-6;j<=6;j++)free.push(j);
+  const pool={};for(const j of free){const k=yr(j);pool[k]=pool[k]||{};const p=orig[at(j)];if(p)pool[k][p]=(pool[k][p]||0)+1}
+  const split=T>ds(y,12,24),alt=[h[2],h[3]].filter(p=>p&&p!==h[0]&&p!==h[1]);
+  const solve=need=>{let best=null,bestC=1e9;const cur=[...orig],cnt=JSON.parse(JSON.stringify(pool));
+    const go=(i,ch)=>{if(ch>=bestC)return;if(i===free.length){best=[...cur];bestC=ch;return}
+      const j=free[i],k=yr(j),left=cur[at(j-1)],right=free.includes(j+1)?null:cur[at(j+1)];const opts=Object.keys(cnt[k]||{}).filter(p=>cnt[k][p]>0&&p!==left&&p!==right&&(!need[j]||need[j].includes(p)));
+      opts.sort((a,b)=>(b===orig[at(j)])-(a===orig[at(j)]));
+      for(const p of opts){cnt[k][p]--;cur[at(j)]=p;go(i+1,ch+(p!==orig[at(j)]?1:0));cnt[k][p]++;cur[at(j)]=orig[at(j)]}};
+    if(free.every(j=>orig[at(j)]))go(0,0);return best};
+  const tries=[{0:[h[0]],1:[h[1]],...(split&&alt.length?{'-1':alt}:{})},{0:[h[0]],1:[h[1]]},{0:[h[0]]}];
+  for(const t of tries){const r=solve(t);if(r){arr=r;break}}
+  wk.forEach((w,i)=>{if(arr[i]!==orig[i])res[w]=arr[i]});return res;
+}
+const holRow=y=>({y,x24:duty(ds(y,12,24)),x25:duty(ds(y,12,25)),s31:duty(ds(y,12,31)),n1:duty(ds(y+1,1,1))});
+function withXmas(cfg,fn){const sv=S.settings.xmas,hc=holCache;S.settings.xmas=cfg;holCache={};try{return fn()}finally{S.settings.xmas=sv;holCache=hc}}
+function xmasDefaultSeq(fromY){return withXmas(null,()=>{const r=rule(xmasT(fromY)),order=r?r.order.filter(id=>P(id)):S.people.map(p=>p.id),h0=duty(ds(fromY-1,12,24)),i0=Math.max(0,order.indexOf(h0));return order.map((_,i)=>order[(i0+1+i)%order.length])})}
 
 /* ================= kdo jsem ================= */
 let user=null;const LSME='pohotovost-me';
@@ -640,12 +672,20 @@ function vYear(){
   const act=rules.filter(r=>r.from>=ds(y,1,1));const prevR=[...rules].reverse().find(r=>r.from<ds(y,1,1));
   const fair=`<div class="scroll"><table><thead><tr><th>Pracovník</th><th class="r">Týdnů</th><th class="r">Hodin</th><th class="r">Víkendy a svátky</th><th class="r">Svátky</th><th class="r">Vánoce</th></tr></thead><tbody>${S.people.map(p=>`<tr><td>${av(p.id,'s')} ${esc(p.name)}</td><td class="r">${st[p.id].wk}</td><td class="r">${nf(st[p.id].h)}</td><td class="r">${st[p.id].we} d</td><td class="r">${st[p.id].hol} d</td><td class="r">${st[p.id].xmas?'✓':''}</td></tr>`).join('')}</tbody></table></div>`;
   const tbl=`<div class="scroll"><table><thead><tr><th>Pracovník</th>${MONTHS.map(x=>`<th class="r">${x.slice(0,3)}</th>`).join('')}<th class="r">Rok</th></tr></thead><tbody>${S.people.map(p=>`<tr><td><span class="sw" style="background:${p.color}"></span> ${esc(p.name)}</td>${per.map(x=>`<td class="r">${nf(x.h[p.id]||0)}</td>`).join('')}<td class="r"><b>${nf(tot.h[p.id]||0)}</b></td></tr>`).join('')}<tr><td class="mut">Pracovní fond</td>${per.map(x=>`<td class="r mut">${nf(x.fund)}</td>`).join('')}<td class="r mut">${nf(tot.fund)}</td></tr></tbody></table></div>`;
-  const rl=(prevR?[prevR]:[]).concat(act).map(r=>`<div class="li"><span class="g"><b>od ${fmt(r.from)}</b> (${WDL[wday(r.from)]})<br><span class="mut">${r.order.map(id=>esc(short(id))).join(' → ')}</span></span></div>`).join('')||'<p class="mut">Pro tento rok není nastavená rotace.</p>';
+  const rl=(prevR?[prevR]:[]).concat(act).map(r=>`<div class="li"><span class="g"><b>od ${fmt(r.from)}</b> (${WDL[wday(r.from)]})${r.auto==='vanoce'?' <span class="tag z">střídání Vánoc</span>':''}<br><span class="mut">${r.order.map(id=>esc(short(id))).join(' → ')}</span></span></div>`).join('')||'<p class="mut">Pro tento rok není nastavená rotace.</p>';
   return `<section class="band"><div class="mnav"><button class="btn" data-yv="-1" aria-label="Předchozí rok">←</button><h2>Rok ${y}</h2><button class="btn" data-yv="1" aria-label="Další rok">→</button><div class="sp"><button class="btn pri" data-plan="${y}">${ic('cal','s')}Naplánovat rok ${y}</button></div></div>
   <div class="years">${months}</div><p class="mut">Barva dne = kdo drží službu od ${esc(S.settings.workEnd)} (o víkendu a svátku celý den). Žlutý rámeček = svátek, tečka = zástup. Kliknutím otevřete měsíc.</p>
   <div class="cols" style="margin-top:18px"><div class="card"><h3>${ic('shield')}Rozložení služeb ${y}</h3>${fair}<p class="mut" style="margin:10px 0 0">Pomůže uhlídat, ať se víkendy, svátky a Vánoce střídají spravedlivě.</p></div>
   <div class="card"><h3>${ic('swap')}Rotace platná v roce ${y}</h3><div class="list">${rl}</div><p class="mut" style="margin:10px 0 0">Rotace pokračuje sama i do dalších let. Když chcete pořadí od nějakého dne změnit (třeba kvůli Vánocům), použijte „Naplánovat rok“.</p></div></div>
+  <div class="card" style="margin-top:18px"><h3>${ic('sun')}Vánoce a Nový rok</h3><p class="mut" style="margin:-4px 0 12px">Při čtyřech lidech a týdenním střídání by svátky padaly roky na stejného člověka. Tady vidíte, kdo je má, a můžete nastavit, aby se každý rok vystřídal někdo jiný.</p>${xmasTable(new Date().getFullYear(),7)}<p style="margin:14px 0 0"><button class="btn pri" data-xmas>${ic('swap','s')}Střídat svátky spravedlivě…</button></p></div>
   <div class="card" style="margin-top:18px"><h3>${ic('clock')}Hodiny pohotovosti po měsících</h3>${tbl}</div></section>`;
+}
+function xmasTable(y0,n,rows,compact){
+  rows=rows||[...Array(n)].map((_,i)=>holRow(y0+i));
+  const who=p=>p?`<span style="display:inline-flex;gap:8px;align-items:center">${av(p,'s')}${esc(short(p))}</span>`:'<span class="mut">—</span>';
+  if(compact)return `<div class="scroll"><table><thead><tr><th>Rok</th><th>Vánoce</th><th>Nový rok</th></tr></thead><tbody>${rows.map((r,i)=>{const pv=rows[i-1];return `<tr><td><b>${r.y}</b></td><td>${who(r.x25)}${pv&&pv.x25===r.x25?' <span class="tag c">znovu</span>':''}${r.x24!==r.x25?`<br><span class="mut" style="font-size:12.5px">Štědrý den: ${esc(short(r.x24))}</span>`:''}</td><td>${who(r.n1)}${pv&&pv.n1===r.n1?' <span class="tag c">znovu</span>':''}</td></tr>`}).join('')}</tbody></table></div>`;
+  return `<div class="scroll"><table><thead><tr><th>Rok</th><th>Štědrý den</th><th>25.–26. 12.</th><th>Silvestr</th><th>Nový rok</th></tr></thead><tbody>${rows.map((r,i)=>{const prev=rows[i-1];const rep=prev&&prev.x24===r.x24;const X=S.settings.xmas,auto=X&&X.on&&r.y>=X.from;
+    return `<tr><td><b>${r.y}</b>${auto?' <span class="tag z">střídání</span>':''}</td><td>${who(r.x24)}${rep?' <span class="tag c">znovu</span>':''}</td><td>${r.x25===r.x24?'<span class="mut">stejně</span>':who(r.x25)}</td><td>${who(r.s31)}</td><td>${r.n1===r.s31?'<span class="mut">stejně</span>':who(r.n1)}</td></tr>`}).join('')}</tbody></table></div>`;
 }
 function ranges(){const ks=Object.keys(S.overrides).sort(),out=[];for(const k of ks){const o=S.overrides[k],l=out[out.length-1];if(l&&l.p===o.p&&(l.note||'')===(o.note||'')&&l.za===o.za&&addDays(l.to,1)===k)l.to=k;else out.push({from:k,to:k,p:o.p,za:o.za,note:o.note||''})}return out}
 function vReq(){
@@ -679,7 +719,7 @@ function vSet(){
   const st=S.settings,me=meId();
   const ppl=S.people.map(p=>`<div class="person" data-pid="${p.id}"><div class="ph"><input type="color" value="${p.color}" data-pf="color" aria-label="Barva"><b style="flex:1">${esc(p.name)}${p.id===me?' <span class="tag me">vy</span>':''}</b><button class="btn sm dang" data-delp="${p.id}">Odebrat</button></div>
    <div class="grid"><input value="${esc(p.name)}" data-pf="name" aria-label="Jméno" placeholder="Jméno"><input value="${esc(p.no)}" data-pf="no" aria-label="Osobní číslo" placeholder="Osobní číslo"><input type="email" value="${esc(p.email)}" data-pf="email" aria-label="E-mail" placeholder="E-mail (přihlašovací)"><input type="tel" value="${esc(p.phone)}" data-pf="phone" aria-label="Telefon" placeholder="Telefon"></div></div>`).join('');
-  const rot=[...S.rotations].sort((a,b)=>a.from.localeCompare(b.from)).map(r=>`<div class="li" style="display:block"><div class="inl"><label class="mut" for="r${r.id}">Platí od</label><input type="date" id="r${r.id}" value="${esc(r.from)}" data-rf="${r.id}" style="max-width:190px"><span class="mut">${WDL[wday(r.from)]} = den předávky</span><button class="btn sm dang" data-delr="${r.id}" style="margin-left:auto">Smazat</button></div>
+  const rot=[...S.rotations].sort((a,b)=>a.from.localeCompare(b.from)).map(r=>`<div class="li" style="display:block"><div class="inl"><label class="mut" for="r${r.id}">Platí od</label><input type="date" id="r${r.id}" value="${esc(r.from)}" data-rf="${r.id}" style="max-width:190px"><span class="mut">${WDL[wday(r.from)]} = den předávky</span>${r.auto==='vanoce'?'<span class="tag z">střídání Vánoc</span>':''}<button class="btn sm dang" data-delr="${r.id}" style="margin-left:auto">Smazat</button></div>
    <div class="ord">${r.order.map((pid,i)=>`<span class="chip">${av(pid,'s')}<b>${i+1}.</b>&nbsp;${esc(short(pid))}<button data-rmv="${r.id}|${i}|-1" aria-label="Dříve">‹</button><button data-rmv="${r.id}|${i}|1" aria-label="Později">›</button><button data-rdel="${r.id}|${i}" aria-label="Odebrat">×</button></span>`).join('')}
    <select data-radd="${r.id}" aria-label="Přidat do pořadí" style="min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:4px 8px"><option value="">+ přidat…</option>${S.people.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></div></div>`).join('')||'<div class="empty">Žádná rotace – přidejte první pravidlo.</div>';
   const y=cur.y;
@@ -810,6 +850,24 @@ function planDlg(y){
       change(`Rotace od ${fmt(from)}: ${ord.map(short).join(' → ')}`,s=>{s.rotations=s.rotations.filter(r=>r.from!==from);s.rotations.push({id:uid(),from,order:ord})});toast('Rotace uložena')};
   });
 }
+function xmasDlg(){
+  const Y=new Date().getFullYear(),N=8,X=S.settings.xmas;
+  let fromY=X?X.from:Y+1,seq=X?[...X.seq]:xmasDefaultSeq(Y+1);
+  openDlg(`<div class="hd"><h3>Spravedlivé střídání svátků</h3><p class="mut" style="margin:4px 0 0">Vánoce a Nový rok se budou každý rok střídat. Přeskládají se jen celé týdny kolem svátků, vždy v rámci téhož roku – každý má v roce pořád stejný počet služeb a nikdo nebude mít dva týdny za sebou.</p></div>
+   <div class="bd"><form id="xF"><div class="f"><label for="xY">Střídat od roku</label><select id="xY">${[0,1,2,3].map(k=>`<option value="${Y+k}" ${Y+k===fromY?'selected':''}>${Y+k}</option>`).join('')}</select></div>
+   <div class="f"><label>Pořadí na Vánoce (Nový rok má vždy ten další)</label><div class="ord" id="xS"></div></div>
+   <div class="f"><label>Náhled</label><div id="xP"></div></div>
+   <div class="act">${X?'<button type="button" class="btn dang" id="xOff">Vypnout střídání</button>':''}<button type="button" class="btn" data-close>Zavřít</button><button class="btn pri">Uložit střídání</button></div></form></div>`,ov=>{
+    const q=x=>ov.querySelector(x);
+    const draw=()=>{q('#xS').innerHTML=seq.map((id,i)=>`<span class="chip">${av(id,'s')}<b>${fromY+i}</b>&nbsp;${esc(short(id))}<button type="button" data-xo="${i}|-1" aria-label="Dříve">‹</button><button type="button" data-xo="${i}|1" aria-label="Později">›</button></span>`).join('');
+      q('#xP').innerHTML=withXmas({on:true,from:fromY,seq},()=>xmasTable(fromY-1,N+1,null,true))};
+    ov.addEventListener('click',e=>{const b=e.target.closest('[data-xo]');if(!b)return;const[i,d]=b.dataset.xo.split('|').map(Number),j=i+d;if(j>=0&&j<seq.length){[seq[i],seq[j]]=[seq[j],seq[i]];draw()}});
+    ov.addEventListener('change',e=>{if(e.target.id==='xY'){fromY=+e.target.value;seq=xmasDefaultSeq(fromY);draw()}});
+    draw();
+    if(X)q('#xOff').onclick=()=>{closeDlg();change('Vypnuto střídání svátků',st=>{st.settings.xmas=null});toast('Střídání svátků vypnuto')};
+    q('#xF').onsubmit=e=>{e.preventDefault();closeDlg();change(`Střídání svátků od ${fromY}: ${seq.map((id,i)=>(fromY+i)+' '+short(id)).join(', ')}`,st=>{st.settings.xmas={on:true,from:fromY,seq:[...seq]}});toast('Svátky se budou střídat')};
+  });
+}
 function pdfDlg(){
   const mv=`${cur.y}-${pad(cur.m)}`,me=meId();
   openDlg(`<div class="hd"><h3>PDF a kalendář</h3><p class="mut" style="margin:4px 0 0">PDF je přehled pro ostatní (dispečink, vedení): kdo má kdy pohotovost a na jakém čísle. Kalendář přidá služby do telefonu i s připomínkami.</p></div>
@@ -911,7 +969,7 @@ $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
 $('#bnav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
 $('#pdfBtn').onclick=pdfDlg;
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-day],[data-mv],[data-yv],[data-month],[data-sub],[data-go],[data-lay],[data-delabs],[data-delov],[data-delp],[data-delr],[data-rmv],[data-rdel],[data-delh],[data-newreq],[data-acc],[data-dec],[data-cancel],[data-share],[data-plan],[data-myics],[data-setme],#addP,#exp,#preset');
+  const t=e.target.closest('[data-day],[data-mv],[data-yv],[data-month],[data-sub],[data-go],[data-lay],[data-delabs],[data-delov],[data-delp],[data-delr],[data-rmv],[data-rdel],[data-delh],[data-newreq],[data-acc],[data-dec],[data-cancel],[data-share],[data-plan],[data-myics],[data-setme],[data-xmas],#addP,#exp,#preset');
   if(!t)return;const d=t.dataset;
   if(d.newreq!==undefined){closeDlg();return reqDlg(d.newreq||'')}
   if(d.day)return dayDlg(d.day);
@@ -922,6 +980,7 @@ document.addEventListener('click',e=>{
   if(d.sub!==undefined){closeDlg();const t0=today();return subDlg(d.sub||(cur.y===+t0.slice(0,4)&&cur.m===+t0.slice(5,7)?t0:ds(cur.y,cur.m,1)),d.subp,d.subto)}
   if(d.go)return go(d.go);
   if(d.plan)return planDlg(+d.plan);
+  if(d.xmas!==undefined)return xmasDlg();
   if(d.setme!==undefined){const v=$('#meSel')?.value;if(!v)return toast('Vyberte se ze seznamu.');if(user&&user.email){const em=user.email.toLowerCase();return change(`Účet ${user.email} propojen s ${pname(v)}`,st=>{for(const p of st.people)if(p.email.toLowerCase()===em)p.email='';P(v).email=user.email})}try{localStorage.setItem(LSME,v)}catch(_){}return render()}
   if(d.myics!==undefined){const m=meId();if(!m)return;const t0=today(),a=t0.slice(0,7),e2=new Date(+t0.slice(0,4),+t0.slice(5,7)-1+11,1),b=`${e2.getFullYear()}-${pad(e2.getMonth()+1)}`;const x=makeIcs(a,b,m);if(!x.n)return toast('Žádné služby v příštích 12 měsících.');saveFile(x.name,x.blob);return toast('Staženo – otevřete soubor a přidejte do kalendáře.')}
   if(d.acc){const r=S.requests.find(x=>x.id===d.acc),m=meId();if(!r||!m||r.status!=='ceka')return;let n=0;change(`${pname(m)} přijal žádost od ${pname(r.from)} (${fmtR(r.a,r.b)})`,st=>{const rr=st.requests.find(x=>x.id===r.id);n=applyReq(st,rr,m)});return toast(`Přijato – rozpis upraven (${n} d)`)}
