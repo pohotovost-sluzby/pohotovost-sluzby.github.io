@@ -959,7 +959,7 @@ async function pushUI(){
   try{const[bot,subs]=await Promise.all([FB.get('app/bot'),FB.list('push')]);const b=bot&&bot.j?JSON.parse(bot.j):null,who={};
     for(const x of subs){(who[x.p]=who[x.p]||[]).push(x.ua||'zařízení')}
     const list=Object.keys(who).filter(P).map(p=>`${esc(short(p))} (${esc([...new Set(who[p])].join(', '))})`).join(', ');
-    const srv=b?(Date.now()-b.at<36e5?`${ic('check','s')}Server upozornění běží (naposledy ${ago(new Date(b.at).toISOString())}).`:`Server upozornění naposledy běžel ${ago(new Date(b.at).toISOString())} – zkontrolujte GitHub → Actions.`):'Server upozornění zatím neběžel – dokončete nastavení na GitHubu.';
+    const srv=b?(Date.now()-b.at<36e5?`${ic('check','s')}Server upozornění běží (naposledy ${ago(new Date(b.at).toISOString())}).`:`Server upozornění naposledy běžel ${ago(new Date(b.at).toISOString())}.`):'Server upozornění zatím neběžel.';
     if($('#pushInfo'))$('#pushInfo').innerHTML=`${srv}<br>${list?'Zapnuto mají: '+list+'.':'Zatím je nikdo nemá zapnutá.'}`}catch(e){}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-subv]');if(!b)return;const[v,k]=b.dataset.subv.split('|');sub[v]=k;try{localStorage.setItem('pohotovost-sub',JSON.stringify(sub))}catch(_){}if(b.dataset.gov)return go(b.dataset.gov);render();const h=document.querySelector('.subnav');if(h&&h.getBoundingClientRect().top<0)h.scrollIntoView({block:'start'})});
@@ -1362,16 +1362,16 @@ function vSet(){
     const ppl=S.people.map(p=>`<div class="person" data-pid="${p.id}"><div class="ph"><input type="color" value="${p.color}" data-pf="color" aria-label="Barva"><b style="flex:1">${esc(p.name)}${p.id===me?' <span class="tag me">vy</span>':''}${A.includes(p.id)?' <span class="tag z">správce</span>':''}</b><button type="button" class="btn sm dang" data-delp="${p.id}">Odebrat</button></div>
      <div class="grid"><label class="pf"><span>Jméno</span><input value="${esc(p.name)}" data-pf="name" placeholder="Jméno"></label><label class="pf"><span>Osobní číslo</span><input value="${esc(p.no)}" data-pf="no" placeholder="Osobní číslo"></label><label class="pf"><span>E-mail (přihlašovací)</span><input type="email" value="${esc(p.email)}" data-pf="email" placeholder="jmeno@linde.com" autocapitalize="off" autocomplete="off"></label><label class="pf"><span>Telefon</span><input type="tel" value="${esc(p.phone)}" data-pf="phone" placeholder="+420 …"></label></div></div>`).join('');
     body=`${ro}<fieldset class="fs" ${lock?'disabled':''}><div class="cols"><div>
-     <div class="card"><h3>${ic('user')}Pracovníci</h3><p class="mut" style="margin:-4px 0 12px">E-mail musí být stejný jako přihlašovací ve Firebase – podle něj aplikace pozná, kdo je přihlášený. Telefon se ukáže v aplikaci i v PDF.</p>${ppl}<button type="button" class="btn" id="addP">${ic('plus','s')}Přidat pracovníka</button></div>
+     <div class="card"><h3>${ic('user')}Pracovníci</h3><p class="mut" style="margin:-4px 0 12px">Telefon se ukáže v aplikaci i v PDF.</p>${ppl}<button type="button" class="btn" id="addP">${ic('plus','s')}Přidat pracovníka</button></div>
     </div><div>
      <div class="card"><h3>${ic('shield')}Správci</h3><p class="mut" style="margin-top:-4px">Správce mění lidi, rotaci, svátky a nastavení. Ostatní dál žádají o změny, schvalují výměny, zapisují výjezdy a předávky.</p>
       <div class="ckbox">${S.people.map(p=>`<label class="chk"><input type="checkbox" data-adm="${p.id}" ${A.includes(p.id)?'checked':''}>${av(p.id,'s')} ${esc(short(p.id))}${p.email?'':' <span class="mut">(chybí e-mail)</span>'}</label>`).join('')}</div>
       ${A.length?'':`<p class="alert" style="margin:12px 0 0">${ic('bell')}Zatím není nikdo správce – měnit může každý. Zaškrtněte nejdřív sebe.</p>`}
-      <p class="mut" style="margin:12px 0 0">Aby to platilo i na serveru, musí být správce i v pravidlech Firebase (funkce <code>admin()</code>).</p></div>
+</div>
      <div class="card"><h3>${ic('doc')}Přístup jen pro čtení</h3><p class="mut" style="margin-top:-4px">Pro dispečink nebo vedení: uvidí, kdo má teď pohotovost, telefon a rozpis dopředu. Nic nemůže změnit a nevidí výkazy.</p>
       <div class="list">${viewers().map((e,i)=>`<div class="li">${ic('user','s')}<span class="g">${esc(e)}</span><button type="button" class="btn sm dang" data-delview="${i}" aria-label="Odebrat">${ic('x','s')}</button></div>`).join('')||'<div class="empty">Zatím nikdo.</div>'}</div>
       <form id="viewF" class="inl" style="margin-top:12px"><input type="email" id="vwE" placeholder="dispecink@firma.cz" autocapitalize="off" style="flex:2 1 200px"><button class="btn">Přidat</button></form>
-      <p class="mut" style="margin:12px 0 0">Účet založte ve Firebase → Authentication → Add user a e-mail přidejte do pravidel (funkce <code>viewer()</code>).</p></div>
+</div>
      <div class="card"><h3>${ic('phone')}Vedoucí a eskalace</h3><p class="mut" style="margin:-4px 0 12px">Komu volat, když pohotovost nezvedá nebo je problém větší. Ukáže se v přehledu i v PDF. Zálohou je vždy ten, kdo slouží další týden.</p>
       <div class="row2"><div class="f"><label for="ldN">Jméno</label><input id="ldN" data-lead="name" value="${esc(st.lead.name)}"></div><div class="f"><label for="ldP">Telefon</label><input id="ldP" type="tel" data-lead="phone" value="${esc(st.lead.phone)}"></div></div>
       <div class="f"><label for="ldE">E-mail</label><input id="ldE" type="email" data-lead="email" value="${esc(st.lead.email)}"></div></div>
