@@ -476,7 +476,7 @@ body.viewer [data-newreq],body.viewer [data-note],body.viewer .card.reqs,body.vi
  table.rep tr.k-we td,table.rep tr.k-hol td{background:none}table.rep tr.k-hol{background:var(--hol);border-radius:12px;padding-inline:8px}table.rep tr.k-we{background:color-mix(in srgb,var(--zone) 70%,transparent);border-radius:12px;padding-inline:8px}
  table.rep td.vh,table.rep td:empty{display:none}table.rep .mo{display:inline}table.rep tfoot td:nth-child(5){grid-area:v}
  .bnav button[aria-current=true]{color:#fff;background:linear-gradient(180deg,#3b5bff,#2346ff)}
- .bnav .badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;font-size:11px;line-height:18px}
+ .bnav .badge{position:absolute;top:2px;left:calc(50% + 4px);min-width:18px;height:18px;font-size:11px;line-height:18px}
  main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
  .status{grid-template-columns:minmax(0,1fr);grid-template-areas:"now" "me" "ho"}
  .nowc{padding:20px;border-radius:24px}
@@ -625,6 +625,219 @@ body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none
  @keyframes sheetIn{from{transform:translateY(100%)}}
  @keyframes sheetOut{to{transform:translateY(100%)}}
 }
+/* ===== stroje ===== */
+.lnk{border:0;background:none;padding:0;margin:0;color:var(--co2);font:inherit;font-weight:600;cursor:pointer;text-align:left;min-height:0}
+.lnk:hover{text-decoration:underline}
+.badge.mxb{background:var(--amber);color:#1b1300;animation:none}
+.kpi.bad b{color:var(--warn)}.kpi.mid b{color:var(--amber)}
+.mx .kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+.mx-qa{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.mx-small{font-size:12.5px;line-height:1.45}
+.st-ok{--st:var(--ok)}.st-soon{--st:var(--amber)}.st-over{--st:var(--warn)}.st-na,.st-none,.st-off{--st:var(--mut)}
+/* ekovary */
+.mx-sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-bottom:18px}
+.mx-site{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px 16px;align-items:center;text-align:left;padding:16px 18px;border-radius:var(--r);border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 90%,transparent);box-shadow:var(--sh);color:var(--ink);cursor:pointer;font:inherit;width:100%}
+.mx-site:hover{border-color:var(--co2)}
+.mx-ico{grid-row:1/4;align-self:start;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(140deg,var(--g1),var(--g2));box-shadow:0 12px 26px -14px var(--g2),inset 0 1px 0 rgba(255,255,255,.25)}
+.mx-ico .i{width:30px;height:30px;color:#fff;stroke-width:1.7}
+.mx-sn{display:grid;gap:1px;min-width:0}.mx-sn small{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);font-weight:700}.mx-sn b{font:700 18px/1.2 "Space Grotesk",sans-serif;overflow-wrap:anywhere}.mx-sn>span{font-size:13px;color:var(--mut)}
+.mx-sbar{display:flex;gap:2px;height:8px;border-radius:5px;overflow:hidden;background:var(--zone2)}
+.mx-sbar i{display:block;height:100%;min-width:4px}
+.mx-sbar .ok{background:var(--ok)}.mx-sbar .soon{background:var(--amber)}.mx-sbar .over{background:var(--warn)}.mx-sbar .na{background:var(--zone2)}
+.mx-scnt{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2)}
+.mx-c{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.mx-c b{min-width:26px;height:22px;padding:0 7px;border-radius:7px;display:inline-grid;place-items:center;font:700 12px/1 Inter,sans-serif;color:#fff;background:var(--mut)}
+.mx-c.ok b{background:#12996b}.mx-c.soon b{background:#d98a00}.mx-c.over b{background:#d63a30}.mx-c.flt b{background:#7b55f0}
+/* úkoly, závady */
+.li.mx-due{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:start}
+.mx-dot{width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--st);box-shadow:0 0 0 4px color-mix(in srgb,var(--st) 22%,transparent);flex:none}
+.st-over .mx-dot{animation:mxPulse 2.4s ease-in-out infinite}
+@keyframes mxPulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--st) 8%,transparent)}}
+.mx-dt{display:block;font-size:13px;margin-top:4px;color:var(--st);font-weight:600;line-height:1.4}
+.mx-pl{display:block;font-size:12.5px;margin-top:1px}
+.li.mx-flt{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;border-left:4px solid var(--line)}.li.mx-flt .acts{justify-content:flex-start}.li.mx-flt.p2{border-left-color:var(--amber)}.li.mx-flt.p3{border-left-color:var(--warn)}.li.mx-flt.done{border-left-color:var(--ok)}
+.mx-flt .g{display:grid;gap:4px}.mx-fh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mx-ft{font-size:15px;white-space:pre-line;overflow-wrap:anywhere}.mx-fm2{font-size:12.5px}.mx-fby{opacity:.75}
+.mx-flt.done .mx-ft{color:var(--mut)}
+.btn.sm.icon{width:38px;padding:0}
+/* nástroje */
+.card.mx-tool{padding:14px;margin-bottom:18px;display:grid;gap:12px}
+.mx-tb{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:10px;align-items:center}
+.mx-tb.mx-tb3{grid-template-columns:minmax(0,240px) minmax(0,220px) minmax(0,1fr)}
+.mx-tb select,.mx-tb input{min-height:46px;padding:9px 12px;border:1px solid var(--line);border-radius:13px;background:var(--surface);font-size:16px;width:100%;color:var(--ink)}
+.mx-tb select:focus,.mx-tb input:focus{outline:none;border-color:var(--co2);box-shadow:0 0 0 4px var(--cobg)}
+.mx-tb2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.mx-tba{display:flex;gap:8px;flex-wrap:wrap}
+.seg.mx-seg{flex-wrap:wrap;max-width:100%}
+/* seznam */
+.mx-gh{display:flex;align-items:center;gap:10px;margin:24px 0 10px;flex-wrap:wrap}.mx-gh:first-child{margin-top:4px}
+.mx-gh h3{font-size:21px;display:flex;align-items:center;gap:10px;margin:0;min-width:0;overflow-wrap:anywhere}.mx-gh h3 .i{width:34px;height:34px;padding:7px;border-radius:11px;background:var(--cobg);color:var(--co2);flex:none}
+.mx-gh .mx-ren{margin-left:auto}
+.mx-ah{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink2);margin:14px 0 8px;font-size:14px}.mx-ah .i{color:var(--co2)}.mx-ren2{font-size:12.5px;font-weight:600;opacity:.8}
+.mx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.mx-m{position:relative;display:grid;gap:8px;text-align:left;padding:15px 16px 14px 20px;border-radius:18px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 92%,transparent);box-shadow:var(--sh);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden;width:100%;align-content:start}
+.mx-m::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--st)}
+.mx-m:hover{border-color:var(--co2)}
+.mx-m.st-off{opacity:.62}
+.mx-mh{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}.mx-mh b{flex:1 1 auto;font-size:16px;line-height:1.3;overflow-wrap:anywhere;min-width:0}.mx-mh .tag{flex:none}
+.mx-ms{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:-4px}
+.mx-mth{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.mx-mth b{font:700 26px/1 "Space Grotesk",sans-serif;letter-spacing:-.01em}.mx-mth small{color:var(--mut);font-weight:700;font-size:12px}.mx-mth span{font-size:12.5px;color:var(--mut);margin-left:auto}
+.mx-nx{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.4;color:var(--ink2);background:var(--zone);border-radius:11px;padding:8px 10px}.mx-nx .i{margin-top:1px;color:var(--st)}.mx-nx span{min-width:0;overflow-wrap:anywhere}
+.mx-mth.mx-noh{color:var(--mut);font-size:13px;align-items:center}.mx-mth.mx-noh span{margin-left:0}.mx-big.mx-noh span{font-size:15px;font-weight:600;color:var(--ink2);display:flex;gap:6px;align-items:center;justify-content:flex-end}
+.mx-size{margin:14px 0 0;font-size:13px}.mx-size .mx-sbar{display:flex;margin-bottom:6px}
+.mx-mf{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:var(--warn)}
+/* detail */
+.card.mx-dh{position:relative;overflow:hidden;margin-bottom:0}
+.mx-dh::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--st)}
+.mx-dh::after{content:"";position:absolute;right:-80px;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--st) 16%,transparent),transparent);pointer-events:none}
+.mx-dtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.mx-bc{font-size:13.5px;overflow-wrap:anywhere}
+.mx-dmain{display:flex;gap:16px 24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;position:relative;z-index:1}
+.mx-dn{min-width:0}.mx-dn h2{font-size:clamp(24px,3vw,32px);overflow-wrap:anywhere;line-height:1.15}
+.mx-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.mx-big{display:grid;text-align:right}.mx-big small{color:var(--mut);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em}
+.mx-big b{font:700 clamp(36px,5vw,52px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.02em;background:linear-gradient(180deg,var(--ink) 30%,var(--co2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mx-big span{font-size:13px;color:var(--mut)}
+.mx-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}
+.seg.mx-tabs{display:flex;margin:16px 0 18px;overflow-x:auto;scrollbar-width:none;width:100%}.seg.mx-tabs::-webkit-scrollbar{display:none}
+.mx-tabs button{flex:1 0 auto;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.mx-n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--cobg);color:var(--co2);font-size:11.5px;font-weight:700}
+.mx-plan{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px;background:var(--surface);position:relative;overflow:hidden}
+.mx-plan::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--st)}
+.mx-plan+.mx-plan{margin-top:10px}
+.mx-ph{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.mx-ph b{font-size:15.5px;overflow-wrap:anywhere;min-width:0}
+.mx-pp{font-size:13px}.mx-pdsc{font-size:13.5px;color:var(--ink2);white-space:pre-line;overflow-wrap:anywhere}
+.mx-prog{height:8px;border-radius:5px;background:var(--zone2);overflow:hidden}.mx-prog i{display:block;height:100%;border-radius:5px;background:var(--st);transform-origin:left;animation:mxGrow .9s var(--ease) both}
+@keyframes mxGrow{from{transform:scaleX(0)}}
+.mx-pd{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:10px;font-size:13.5px;line-height:1.4}.mx-pd small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:700;margin-bottom:2px}
+.mx-pa{display:flex;gap:8px;flex-wrap:wrap}
+/* graf a odečty */
+.mx-ch{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end}
+.mx-cb{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;cursor:default}
+.mx-cbw{height:150px;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line)}
+.mx-cb i{display:block;width:100%;max-width:30px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#5b78ff,#2346ff);transform-origin:bottom;animation:mxRise .8s var(--ease) both;transition:filter .15s}
+[data-theme=dark] .mx-cb i{background:linear-gradient(180deg,#9fb0ff,#5b78ff)}
+.mx-cb:hover i{filter:brightness(1.15)}
+@keyframes mxRise{from{transform:scaleY(0)}}
+.mx-cb small{font-size:11px;color:var(--mut)}
+.mx-cv{font:600 11px/1 Inter,sans-serif;color:var(--ink2);height:12px;white-space:nowrap;opacity:0;transition:opacity .15s}
+.mx-cb:hover .mx-cv,.mx-cb.cur .mx-cv{opacity:1}
+.mx-rl{display:grid}
+.mx-rr{display:grid;grid-template-columns:110px 96px 150px minmax(0,1fr) 38px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.mx-rr:last-child{border-bottom:0}
+.mx-rr b{font:700 17px "Space Grotesk",sans-serif;text-align:right}.mx-rr .dh{color:var(--ok);font-weight:600;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.mx-rr .dh small{color:var(--mut);font-weight:500;font-size:12px}.mx-rr.neg .dh{color:var(--warn)}
+.mx-del{color:var(--mut);border-color:transparent;background:none}.mx-del:hover{color:var(--warn);border-color:var(--warn)}
+.mx-rr .w{color:var(--mut);overflow-wrap:anywhere;font-size:13px}.mx-rr .w .i{color:var(--co2);margin-right:4px}
+/* deník */
+.mx-evs{display:grid}
+.mx-mon{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--mut);margin:16px 0 4px}.mx-mon:first-child{margin-top:0}
+.mx-ev{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.mx-ev:last-child{border-bottom:0}
+.mx-evi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--cobg);color:var(--co2)}.mx-evi .i{width:19px;height:19px}
+.mx-ev.t-flt .mx-evi{background:var(--warnbg);color:var(--warn)}.mx-ev.t-fix .mx-evi{background:var(--okbg);color:var(--ok)}.mx-ev.t-read .mx-evi,.mx-ev.t-reads .mx-evi{background:var(--zone2);color:var(--ink2)}.mx-ev.t-call .mx-evi{background:var(--amberbg);color:var(--holi)}
+.mx-evh{display:flex;gap:4px 6px;align-items:baseline;flex-wrap:wrap}.mx-evh>b{font-size:14.5px}.mx-evd{margin-left:auto;font-size:13px;white-space:nowrap;padding-left:8px}
+.mx-evb{font-size:14.5px;margin-top:3px;white-space:pre-line;overflow-wrap:anywhere;line-height:1.45}.mx-evm,.mx-evp{font-size:12.5px;margin-top:2px;overflow-wrap:anywhere}
+.mx-rds{display:flex;flex-wrap:wrap;gap:4px 14px;white-space:normal}.mx-rds>span{min-width:0;overflow-wrap:anywhere}
+.mx-dl{display:grid;grid-template-columns:220px minmax(0,1fr);margin:0}.mx-dl dt,.mx-dl dd{padding:10px 0;border-bottom:1px solid var(--line);margin:0}.mx-dl dt{color:var(--mut);font-weight:600;font-size:14px}.mx-dl dd{overflow-wrap:anywhere;white-space:pre-line}
+/* prázdný stav */
+.card.mx-empty{text-align:center;padding:44px 22px;position:relative;overflow:hidden}
+.mx-eart{width:84px;height:84px;margin:0 auto 14px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(140deg,#3a6bff,#1b3fd6);box-shadow:0 18px 40px -18px #1b3fd6}.mx-eart .i{width:42px;height:42px;color:#fff;stroke-width:1.6;animation:mxSpin 14s linear infinite}
+@keyframes mxSpin{to{transform:rotate(360deg)}}
+.mx-empty h2{font-size:clamp(22px,3vw,28px);margin-bottom:8px}.mx-empty>p{max-width:56ch;margin:0 auto 20px}
+.mx-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:820px;margin:0 auto 22px;text-align:left}
+.mx-steps>div{display:flex;gap:12px;align-items:flex-start;background:var(--zone);border:1px solid var(--line);border-radius:16px;padding:14px}
+.mx-steps b{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--co);color:#fff;font:700 15px "Space Grotesk",sans-serif}
+.mx-steps span{font-weight:600;font-size:14.5px;display:grid;gap:2px}.mx-steps small{font-weight:400;color:var(--mut);font-size:13px}
+.mx-eact{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* dialogy */
+.mx-fm{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:10px 12px;background:var(--zone);border-radius:12px;font-size:14.5px;overflow-wrap:anywhere}.mx-fm>.i{margin-top:2px;color:var(--co2)}
+.mx-rd{display:grid;gap:8px;max-height:min(50vh,520px);overflow:auto;margin:0 0 10px;padding:2px}
+.mx-rdh{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:var(--ink2);margin-top:6px}.mx-rdh .i{color:var(--co2)}
+.mx-rdr{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:4px 12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--zone)}
+.mx-rdr .g{display:grid;gap:1px;min-width:0}.mx-rdr .g b{overflow-wrap:anywhere}.mx-rdr small{font-size:12.5px;color:var(--mut)}.mx-rdr small b{color:var(--ink2)}
+.mx-rdr input{min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font:600 18px "Space Grotesk",sans-serif;text-align:right;width:100%;color:var(--ink)}
+.mx-rdr input:focus{outline:none;border-color:var(--co2);box-shadow:0 0 0 4px var(--cobg)}
+.mx-rdr input.bad{border-color:var(--warn);box-shadow:0 0 0 3px var(--warnbg)}.mx-rdr input.warn{border-color:var(--amber)}
+.mx-rdw{grid-column:1/-1;font-size:12.5px;font-weight:600;color:var(--ok);text-align:right}.mx-rdw:empty{display:none}.mx-rdw.bad{color:var(--warn)}.mx-rdw.warn{color:var(--holi)}
+.mx-rdmsg{margin:0;font-size:14px;font-weight:600;color:var(--warn)}.mx-rdmsg:empty{display:none}
+.mx-chips{display:flex;gap:6px;flex-wrap:wrap}
+.mx-chip{border:1px solid var(--line);background:var(--zone);border-radius:20px;padding:6px 12px;font-weight:600;font-size:13px;color:var(--ink2);min-height:36px;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.mx-chip:hover,.mx-chip[aria-pressed=true]{border-color:var(--co2);color:var(--co2);background:var(--cobg)}
+.mx-per{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center}.mx-per .mx-u{font-weight:700;color:var(--mut);padding-left:4px}
+.f .mx-per input,.f .mx-per select{min-width:0}
+.f input:disabled{opacity:.5}
+.mx-prev{background:var(--cobg);color:var(--co2);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;margin:0 0 4px}.mx-prev:empty{display:none}
+.seg.mx-res,.seg.mx-prio{display:flex;width:100%}.seg.mx-res button,.seg.mx-prio button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.seg.mx-prio button.p2[aria-pressed=true]{background:var(--amber);color:#1b1300}.seg.mx-prio button.p3[aria-pressed=true]{background:var(--warn);color:#fff}
+.seg.mx-res button[data-res=zavada][aria-pressed=true]{background:var(--warnbg);color:var(--warn)}
+.mx-bp{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}.mx-bp:empty{display:none}
+.ckbox .chk span{min-width:0;overflow-wrap:anywhere}
+@media (hover:hover){.mx-site,.mx-m{transition:transform .28s var(--ease),box-shadow .28s var(--ease),border-color .2s}.mx-site:hover,.mx-m:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(15,23,42,.45)}}
+@media (max-width:1100px){.mx .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.mx .kpi.acc{grid-column:1/-1}.mx-tb.mx-tb3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mx-tb.mx-tb3 input{grid-column:1/-1}}
+@media (max-width:760px){.mx .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.mx-steps{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){
+ .mx-sites{grid-template-columns:minmax(0,1fr)}.mx-site{grid-template-columns:52px minmax(0,1fr);padding:14px;gap:8px 14px}.mx-ico{width:52px;height:52px;border-radius:15px}.mx-ico .i{width:26px;height:26px}
+ .mx-tb,.mx-tb.mx-tb3{grid-template-columns:minmax(0,1fr)}.mx-tb2{display:grid;gap:10px}.mx-tb .seg.mx-seg,.mx-tb2 .seg.mx-seg{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.seg.mx-seg::-webkit-scrollbar{display:none}.seg.mx-seg button{flex:1 0 auto;padding:6px 12px}
+ .mx-tba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mx-tba .btn.pri{grid-column:1/-1}.mx-tba .btn{padding:8px 10px}
+ .mx-grid{grid-template-columns:minmax(0,1fr)}
+ .mx-dmain{display:grid}.mx-big{text-align:left}.mx-big.mx-noh span{justify-content:flex-start}
+ .mx-acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mx-acts .btn{padding:8px 10px}.mx-acts .btn.pri{grid-column:1/-1}
+ .mx-qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mx-qa .btn{padding:8px 10px}.mx-qa .btn.pri{grid-column:1/-1}.mx-qa .btn:nth-child(4){grid-column:1/-1}
+ .seg.mx-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}.mx-tabs button{flex:none;min-width:0;padding:6px 8px}
+ .mx-pd{grid-template-columns:minmax(0,1fr)}
+ .mx-rr{grid-template-columns:minmax(0,1fr) auto 38px;gap:2px 10px;padding:10px 0}.mx-rr .d{font-weight:600}.mx-rr b{grid-column:2;grid-row:1}.mx-rr>button,.mx-rr>span:last-child{grid-column:3;grid-row:1/3}.mx-rr .dh{grid-column:1/3;grid-row:2}.mx-rr .w{grid-column:1/3}
+ .mx-ch{gap:3px}.mx-cbw{height:120px}.mx-cv{font-size:9.5px}.mx-cb small{font-size:10px}
+ .mx-dl{grid-template-columns:minmax(0,1fr)}.mx-dl dt{border:0;padding:10px 0 0;font-size:12.5px}.mx-dl dd{padding-top:2px}
+ .mx-ev{grid-template-columns:34px minmax(0,1fr) auto;gap:10px}.mx-evi{width:34px;height:34px;border-radius:11px}
+ .mx-rdr{grid-template-columns:minmax(0,1fr) 116px;padding:10px}
+ .mx-gh h3{font-size:19px}
+ .li.mx-due{grid-template-columns:10px minmax(0,1fr)}.li.mx-due .acts{grid-column:2/-1;justify-content:flex-start}
+}
+@media (max-width:440px){.mx .subnav .i{display:none}.mx .subnav button{padding:6px 6px}}
+@media (max-width:420px){.mx .kpis{gap:8px}.mx-c{gap:4px}.mx-scnt{gap:6px 10px}}
+
+/* ===== stroje: doplňky ===== */
+button.mec-row.mx-hr{width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;cursor:pointer;border-radius:0}
+button.mec-row.mx-hr:hover b{color:var(--co2)}
+.mec-row.mx-hr>.i{background:var(--amberbg);color:var(--holi)}
+.card.mx-duty{display:flex;align-items:center;gap:14px;padding:14px 18px;margin-bottom:18px;border-left:4px solid var(--co2)}
+.mx-duty .g{display:grid;gap:1px;min-width:0}.mx-duty small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:700}.mx-duty>.g>b{font-size:16px}.mx-duty .g>span{font-size:13.5px;color:var(--mut)}.mx-duty .g>span b{color:var(--ink)}
+.mx-ws{display:inline-flex;align-items:center;gap:5px;margin-top:5px;margin-right:8px;font-size:12px;font-weight:700;color:var(--co2);background:var(--cobg);border-radius:8px;padding:2px 8px}
+.mx-miss{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:12.5px;font-weight:600;color:var(--warn)}
+.mx-mf.idle{color:var(--holi)}
+.mx-idle{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px;align-items:center;margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--amberbg);border:1px solid color-mix(in srgb,var(--amber) 45%,transparent);position:relative;z-index:1;font-size:14px}
+.mx-idle>.i{color:var(--holi)}.mx-idla{display:flex;gap:8px;flex-wrap:wrap}
+.li.mx-idl{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.li.mx-idl .g{display:grid;gap:2px}.li.mx-idl .mx-dt{color:var(--holi)}.li.mx-idl .acts{justify-content:flex-start}
+.mx-ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
+.mx-ctc{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:12px;background:var(--zone);border:1px solid var(--line);font-size:13.5px;max-width:100%;flex-wrap:wrap}
+.mx-ctc>.i{color:var(--co2)}.mx-ctc b{overflow-wrap:anywhere}.mx-ctc a{color:var(--co2);font-weight:700;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center}.mx-ctc a:hover{text-decoration:underline}
+.mx-px{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2)}.mx-px span{display:inline-flex;align-items:center;gap:5px}.mx-px .i{color:var(--co2)}.mx-px .miss,.mx-px .miss .i{color:var(--warn);font-weight:600}
+/* sklad */
+.li.mx-part{display:grid;grid-template-columns:minmax(0,1fr) 118px 150px auto;gap:12px;align-items:center;border-left:4px solid transparent}
+.li.mx-part.low{border-left-color:var(--amber)}.li.mx-part.zero{border-left-color:var(--warn)}
+.mx-part .g{display:grid;gap:2px;min-width:0}.mx-part .g b{overflow-wrap:anywhere}
+.mx-qty{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;justify-content:flex-end}.mx-qty b{font:700 24px/1 "Space Grotesk",sans-serif}.mx-qty small{font-weight:700;color:var(--mut)}.mx-qty em{font-style:normal;font-size:12px;color:var(--mut);flex-basis:100%;text-align:right}
+.mx-part.low .mx-qty b{color:var(--holi)}.mx-part.zero .mx-qty b{color:var(--warn)}
+.mx-pst{display:flex;justify-content:flex-start}.mx-pst:empty{display:block}
+.li.mx-part.mini{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.mx-part.mini .mx-pst{display:none}.mx-part.mini .acts{grid-column:1/-1;justify-content:flex-start}.mx-part.mini .mx-qty em{flex-basis:auto;margin-left:4px}
+.btn.sm.icon.mx-pm{font:700 20px/1 Inter,sans-serif}
+.mx-mvl{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mx-mvl>div{display:grid;grid-template-columns:72px 92px minmax(0,1fr);gap:10px;padding:8px 12px;font-size:13.5px;border-bottom:1px solid var(--line);align-items:baseline}.mx-mvl>div:last-child{border-bottom:0}
+.mx-mvl b.pos{color:var(--ok)}.mx-mvl b.neg{color:var(--warn)}.mx-mvl .mut{overflow-wrap:anywhere}
+.mx-use{display:grid;gap:8px;margin-bottom:8px}.mx-use:empty{display:none}
+.mx-ur{display:grid;grid-template-columns:minmax(0,1fr) 84px 38px;gap:8px;align-items:center}
+.mx-ur select,.mx-ur input,.mx-cr input{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:15px;width:100%;min-width:0}
+.mx-ur input{text-align:right;font-weight:600}
+.mx-cts{display:grid;gap:8px;margin-bottom:8px}.mx-cts:empty{display:none}
+.mx-cr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.2fr) 38px;gap:8px;align-items:center}
+.mx-ckb{display:grid;gap:2px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--zone)}.mx-ckb>b{display:flex;align-items:center;gap:6px;font-size:14px;margin-bottom:4px}.mx-ckb>b .i{color:var(--ok)}
+.mx-ckb .chk span{overflow-wrap:anywhere}
+@media (max-width:700px){
+ .li.mx-part{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.mx-part .g{grid-column:1/-1}.mx-qty{justify-content:flex-start}.mx-qty em{flex-basis:auto;text-align:left;margin-left:6px}.mx-pst{grid-column:1/-1;grid-row:3}.mx-pst:empty{display:none}.mx-part .acts{grid-column:2;grid-row:2;justify-content:flex-end}
+ .mx-idle{grid-template-columns:auto minmax(0,1fr)}.mx-idla{grid-column:1/-1}
+ .mx-cr{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 38px;padding-bottom:8px;border-bottom:1px dashed var(--line)}.mx-cr [data-cn]{grid-column:1/-1}.mx-cr [data-crm]{grid-column:3;grid-row:2}
+ .mx-mvl>div{grid-template-columns:64px minmax(0,1fr)}.mx-mvl .mut{grid-column:1/-1}
+ .card.mx-duty{padding:12px 14px}
+}
+@media (max-width:440px){.mx .subnav button span{font-size:13px}}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -660,6 +873,13 @@ body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none
  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v12l-5 5H5z"/><path d="M14 21v-5h5M8 9h8M8 13h5"/></symbol>
  <symbol id="i-xls" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol>
  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></symbol>
+ <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2M12 22v-2M17 20.66l-1-1.73M11 10.27 7 3.34M20.66 17l-1.73-1M3.34 7l1.73 1M14 12h8M2 12h2M20.66 7l-1.73 1M3.34 17l1.73-1M17 3.34l-1 1.73M11 13.73l-4 6.93"/></symbol>
+ <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></symbol>
+ <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+ <symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1M12 18h1M7 18h1"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+ <symbol id="i-box" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
 </svg>
 
 <aside class="appbar" id="appbar">
@@ -681,6 +901,7 @@ body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none
   <button data-v="rok"><svg class="i"><use href="#i-year"/></svg><span>Rok</span></button>
   <button data-v="zadosti"><svg class="i"><use href="#i-team"/></svg><span>Tým</span><span class="badge" data-badge hidden></span></button>
   <button data-v="zapisy"><svg class="i"><use href="#i-note"/></svg><span>Zápisy</span></button>
+  <button data-v="stroje"><svg class="i"><use href="#i-gear"/></svg><span>Stroje</span><span class="badge mxb" data-mxbadge hidden></span></button>
   <button data-v="vykazy"><svg class="i"><use href="#i-chart"/></svg><span>Výkazy</span></button>
   <button data-v="nastaveni"><svg class="i"><use href="#i-set"/></svg><span>Nastavení</span></button>
  </nav>
@@ -691,11 +912,12 @@ body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none
  </div>
 </aside>
 <div class="main"><div id="hero" class="wrap"></div><main id="view" class="wrap"></main></div>
-<nav class="bnav" id="bnav" aria-label="Menu" style="--n:6">
+<nav class="bnav" id="bnav" aria-label="Menu" style="--n:7">
  <button data-v="prehled"><svg class="i"><use href="#i-cal"/></svg>Přehled</button>
  <button data-v="rok"><svg class="i"><use href="#i-year"/></svg>Rok</button>
  <button data-v="zadosti"><svg class="i"><use href="#i-team"/></svg>Tým<span class="badge" data-badge hidden></span></button>
  <button data-v="zapisy"><svg class="i"><use href="#i-note"/></svg>Zápisy</button>
+ <button data-v="stroje"><svg class="i"><use href="#i-gear"/></svg>Stroje<span class="badge mxb" data-mxbadge hidden></span></button>
  <button data-v="vykazy"><svg class="i"><use href="#i-chart"/></svg>Výkazy</button>
  <button data-v="nastaveni"><svg class="i"><use href="#i-set"/></svg>Nastavení</button>
 </nav>
@@ -788,14 +1010,14 @@ const range=(a,b)=>{const o=[];if(!okDate(a)||!okDate(b)||a>b)return o;for(let s
 const fmtR=(a,b)=>a===b?fmt(a):(a.slice(0,4)===b.slice(0,4)?`${fmtS(a)} – ${fmt(b)}`:`${fmt(a)} – ${fmt(b)}`);
 
 /* ================= stav ================= */
-const EMPTY={v:2,settings:{title:'Pohotovost',workStart:'06:00',workEnd:'14:00',costCenter:'',pdfNote:'',holOff:[],holExtra:[],xmas:null,lead:{name:'',phone:'',email:''}},people:[],rotations:[],overrides:{},absences:[],requests:[],log:[],notes:[],calls:[]};
+const EMPTY={v:2,settings:{title:'Pohotovost',workStart:'06:00',workEnd:'14:00',costCenter:'',pdfNote:'',holOff:[],holExtra:[],xmas:null,lead:{name:'',phone:'',email:''}},people:[],rotations:[],overrides:{},absences:[],requests:[],log:[],notes:[],calls:[],tasks:[],posts:[],mach:[],mread:[],mplan:[],msvc:[],mfault:[],mparts:[],mstock:[]};
 const PRESET={v:2,settings:{title:'Pohotovost',workStart:'06:00',workEnd:'14:00',costCenter:'990997014',pdfNote:'',holOff:[],holExtra:[]},
  people:[{id:'rk',name:'p.Kubisz Rostislav',no:'240300',email:'',phone:'',color:'#1240e0'},{id:'jc',name:'p.Josef Čmiel',no:'13301853',email:'',phone:'',color:'#e8590c'},{id:'br',name:'p.Rusz Břetislav',no:'170045',email:'',phone:'',color:'#0c8a6e'},{id:'ok',name:'p.Kubisz Ondřej',no:'170037',email:'',phone:'',color:'#b5179e'}],
  rotations:[{id:'r1',from:'2026-09-29',order:['rk','jc','br','ok']},{id:'r2',from:'2026-12-01',order:['rk','jc','br','ok']}],overrides:{},absences:[],requests:[],log:[]};
 let S=clone(EMPTY);
-const VIEWS=['prehled','rok','zadosti','zapisy','vykazy','nastaveni'];
+const VIEWS=['prehled','rok','zadosti','zapisy','stroje','vykazy','nastaveni'];
 let[view,hsub]=(location.hash||'').slice(1).split('/');if(view==='vyjezdy')view='zapisy';if(!VIEWS.includes(view))view='prehled';
-let sub={zapisy:'vyjezdy',vykazy:'vykaz',nastaveni:'lide',zadosti:'zadosti'};try{Object.assign(sub,JSON.parse(localStorage.getItem('pohotovost-sub')||'{}'))}catch(e){}if(hsub)sub[view]=hsub;
+let sub={stroje:'prehled',zapisy:'vyjezdy',vykazy:'vykaz',nastaveni:'lide',zadosti:'zadosti'};try{Object.assign(sub,JSON.parse(localStorage.getItem('pohotovost-sub')||'{}'))}catch(e){}if(hsub)sub[view]=hsub;
 const subnav=(v,items)=>`<div class="subnav" role="tablist">${items.map(([k,l,i,sl])=>`<button type="button" role="tab" data-subv="${v}|${k}" aria-selected="${sub[v]===k}">${ic(i,'s')}<span class="ll">${l}</span><span class="sl">${sl||l}</span></button>`).join('')}</div>`;
 const pageHead=(t,d)=>`<div class="pagehead"><h2>${t}</h2>${d?`<p class="mut">${d}</p>`:''}</div>`;
 let cur={y:new Date().getFullYear(),m:new Date().getMonth()+1};
@@ -813,7 +1035,7 @@ function norm(d){
   const autos=s.rotations.filter(r=>r.auto==='vanoce');
   if(autos.length){if(!s.settings.xmas){const so=[...autos].sort((a,b)=>a.from.localeCompare(b.from)),seq=[];for(const r of so)if(r.order[0]&&!seq.includes(r.order[0]))seq.push(r.order[0]);for(const id of so[0].order)if(!seq.includes(id))seq.push(id);s.settings.xmas={on:true,from:+so[0].from.slice(0,4),seq}}s.rotations=s.rotations.filter(r=>r.auto!=='vanoce')}
   if(!s.prefs||typeof s.prefs!=='object'||Array.isArray(s.prefs))s.prefs={};
-  for(const k of ['tasks','posts'])if(!Array.isArray(s[k]))s[k]=[];
+  for(const k of ['tasks','posts','mach','mread','mplan','msvc','mfault','mparts','mstock'])if(!Array.isArray(s[k]))s[k]=[];
   const X=s.settings.xmas;s.settings.xmas=X&&Array.isArray(X.seq)&&X.seq.length?{on:X.on!==false,from:+X.from||new Date().getFullYear()+1,seq:X.seq.map(String)}:null;
   return s;
 }
@@ -995,7 +1217,7 @@ $('#undo').onclick=()=>{if(!undoStack.length)return;const u=undoStack.pop(),snap
   run(S);holCache={};pend.push({run,ids:[],notes:[],out:[]});$('#undo').disabled=!undoStack.length;persist();render();toast('Vráceno zpět')};
 
 /* ================= upozornění: co komu poslat ================= */
-const prefOf=p=>Object.assign({req:true,chg:true,rem:true,hol:true,board:true},(P(p)||{}).notif,(S.prefs||{})[p]);
+const prefOf=p=>Object.assign({req:true,chg:true,rem:true,hol:true,board:true,stroje:true},(P(p)||{}).notif,(S.prefs||{})[p]);
 const prefOk=(p,k)=>!!P(p)&&(!k||prefOf(p)[k]!==false);
 function dutyWin(){const o={};for(let i=0,s=today();i<400;i++,s=addDays(s,1))o[s]=duty(s);return o}
 function dayRanges(days){const out=[];for(const d of days.sort()){const l=out[out.length-1];if(l&&addDays(l[1],1)===d)l[1]=d;else out.push([d,d])}const t=out.slice(0,3).map(([a,b])=>fmtR(a,addDays(b,1))).join(', ');return out.length>3?t+' a další':t}
@@ -1033,6 +1255,7 @@ function buildPlan(){
   }
   for(const x of holBlocks(t,addDays(t,60)))for(const p of x.who)if(prefOk(p,'hol'))items.push({id:`hol_${key(x.a)}_${p}`,to:[p],at:+dt(addDays(x.a,-7),9),title:'Za týden máte pohotovost o svátcích',body:`${x.name} ${fmtR(x.a,x.b)} – vychází na vás ${x.cnt[p]} ${plural(x.cnt[p],'den','dny','dní')}.`,url:'#prehled'});
   for(const k of S.tasks)if(k.status==='open'&&k.due&&k.due>=t&&k.due<=end&&prefOk(k.to,'rem'))items.push({id:`tk_${k.id}`,to:[k.to],at:+dt(k.due,7),title:'Dnes je termín úkolu',body:`${k.title} (zadal ${short(k.from)})`,url:'#zadosti/ukoly'});
+  try{items.push(...mxPlanItems(t,end))}catch(e){console.warn(e)}
   return items.filter(i=>i.at>now-3*36e5).sort((a,b)=>a.at-b.at);
 }
 let planT=null,lastPlan='';
@@ -1105,6 +1328,576 @@ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('messag
 function onReady(){if(isViewer())return render();dailyBackup();writePlan();pushSync();if(pend.length)persist()}
 
 
+/* ================= stroje: motohodiny, servisy, závady ================= */
+const MXK={servis:'Servis',udrzba:'Údržba',oprava:'Oprava',kontrola:'Kontrola',vymena:'Výměna dílů',pozn:'Poznámka'};
+const MXPR={1:['Běžná',''],2:['Důležitá','hl'],3:['Kritická','c']};
+const MXU={d:['den','dny','dní'],w:['týden','týdny','týdnů'],m:['měsíc','měsíce','měsíců'],y:['rok','roky','let']};
+const MXST={over:['Propadlý servis','c'],soon:['Blíží se servis','hl'],ok:['V pořádku','ok'],na:['Doplnit údaje',''],none:['Bez plánu',''],off:['Mimo provoz','']};
+const MXSS={over:'Propadlý',soon:'Blíží se',ok:'V pořádku',na:'Doplnit údaje',off:'Pozastaven'};
+const MXGR=[['#3a6bff','#1b3fd6'],['#19b884','#0b7d58'],['#ff8f2a','#e0560b'],['#f0564d','#b51f19'],['#f5b400','#c98400'],['#19aed0','#0a7593'],['#8f63ff','#5b2fd6']];
+const MXRANK={over:0,soon:1,na:2,ok:3,off:4};
+let mxSel=null,mxTab='servis',mxF={site:'',q:'',st:''},mxFF={st:'open',site:''},mxLF={site:'',k:'',q:''};
+try{const o=JSON.parse(localStorage.getItem('pohotovost-mx')||'{}');if(typeof o.site==='string')mxF.site=o.site;if(typeof o.ls==='string')mxLF.site=o.ls}catch(e){}
+function mxKeep(){try{localStorage.setItem('pohotovost-mx',JSON.stringify({site:mxF.site,ls:mxLF.site}))}catch(e){}}
+const mxM=id=>S.mach.find(x=>x.id===id);
+const mxN=n=>n==null||n===''||!isFinite(n)?'—':(+n).toLocaleString('cs-CZ',{maximumFractionDigits:1});
+const mxNum=v=>{const s=String(v??'').replace(/\s/g,'').replace(',','.');if(s==='')return null;const n=+s;return isFinite(n)&&n>=0?Math.round(n*100)/100:NaN};
+const mxHas=v=>v!=null&&v!==''&&isFinite(v);
+const mxWho=id=>P(id)?short(id):(id?String(id).split('@')[0]:'—');
+const mxSites=()=>[...new Set(S.mach.map(m=>m.site||''))].sort((a,b)=>!a?1:!b?-1:a.localeCompare(b,'cs'));
+const mxAreas=s=>[...new Set(S.mach.filter(m=>s==null||(m.site||'')===s).map(m=>m.area).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'cs'));
+const mxPlace=m=>m?[m.site,m.area].filter(Boolean).join(' › '):'';
+const mxD=s=>okDate(s)?(s.slice(0,4)===today().slice(0,4)?fmtS(s):fmt(s)):'—';
+const mxSort=(a,b)=>(a.area||'￿').localeCompare(b.area||'￿','cs')||a.name.localeCompare(b.name,'cs');
+function mxWith(st,f){const sv=S;S=st;try{return f()}finally{S=sv}}
+
+/* ---- intervaly ---- */
+function mxAddPer(s,n,u){n=Math.max(0,Math.round(+n||0));if(u==='d')return addDays(s,n);if(u==='w')return addDays(s,7*n);const k=u==='y'?12*n:n;let[y,m,d]=s.split('-').map(Number);m+=k;y+=Math.floor((m-1)/12);m=((m-1)%12+12)%12+1;return ds(y,m,Math.min(d,dim(y,m)))}
+const mxPerD=p=>({d:1,w:7,m:30.4,y:365}[p.eu]||30.4)*(+p.en||0);
+const mxWd=p=>mxHas(p.wd)?+p.wd:(d=>d<=7?1:d<=31?5:d<=93?14:30)(mxPerD(p));
+const mxWh=p=>mxHas(p.wh)?+p.wh:Math.max(5,Math.round((+p.eh||0)*.1));
+function mxPerTxt(p){const a=[];if(+p.en>0){const n=+p.en,u=MXU[p.eu]||MXU.m;a.push(n===1?{d:'každý den',w:'každý týden',m:'každý měsíc',y:'každý rok'}[p.eu]||'každý měsíc':`co ${n} ${plural(n,...u)}`)}if(+p.eh>0)a.push(`každých ${mxN(p.eh)} MTH`);return a.length?a.join(' nebo ')+(a.length>1?' – co nastane dřív':''):'bez intervalu'}
+
+/* ---- motohodiny ---- */
+function mxPts(id){const a=[];for(const r of S.mread)if(r.m===id&&okDate(r.d)&&mxHas(r.h))a.push({d:r.d,h:+r.h,r});for(const s of S.msvc)if(s.m===id&&okDate(s.d)&&mxHas(s.h))a.push({d:s.d,h:+s.h,s});return a.sort((x,y)=>x.d.localeCompare(y.d)||x.h-y.h)}
+const mxCur=id=>{const a=mxPts(id);return a.length?a[a.length-1]:null};
+function mxCurBefore(id,d){const a=mxPts(id).filter(x=>x.d<=d);return a.length?a[a.length-1]:null}
+function mxRate(id,a){a=a||mxPts(id);if(a.length<2)return null;const L=a[a.length-1];let F=a.find(x=>x.d>=addDays(L.d,-120));if(!F||diffDays(F.d,L.d)<5)F=a[0];const dd=diffDays(F.d,L.d);if(dd<5)return null;const r=(L.h-F.h)/dd;return r>0?r:null}
+function mxThin(st){if(st.mread.length<600)return;const lim=addDays(today(),-366),keep=new Map();for(const r of st.mread){if(r.d>=lim)continue;const k=r.m+'|'+String(r.d).slice(0,7),o=keep.get(k);if(!o||r.d>o.d||(r.d===o.d&&+r.h>+o.h))keep.set(k,r)}const ks=new Set(keep.values());st.mread=st.mread.filter(r=>r.d>=lim||ks.has(r))}
+function mxMonthly(a){const t=today(),ks=[];let y=+t.slice(0,4),mo=+t.slice(5,7);for(let i=0;i<12;i++){ks.unshift({k:`${y}-${pad(mo)}`,s:MABR[mo-1],l:`${MONTHS[mo-1]} ${y}`,v:0});if(!--mo){mo=12;y--}}
+  const idx=Object.fromEntries(ks.map((x,i)=>[x.k,i])),first=ks[0].k+'-01';
+  for(let i=1;i<a.length;i++){const A=a[i-1],B=a[i],dh=B.h-A.h;if(dh<=0||B.d<first)continue;const n=diffDays(A.d,B.d);if(n<=0){const j=idx[B.d.slice(0,7)];if(j!=null)ks[j].v+=dh;continue}const per=dh/n;let s=addDays(A.d,1);if(s<first)s=first;for(let d=s,g=0;d<=B.d&&g<400;d=addDays(d,1),g++){const j=idx[d.slice(0,7)];if(j!=null)ks[j].v+=per}}
+  return ks}
+
+/* ---- stav plánu ---- */
+function mxStat(p,asOf){const m=mxM(p.m);if(!m)return null;asOf=asOf||today();const r={p,m,st:'ok',nd:null,nh:null,remD:null,remH:null,est:null,pct:0,k:9e9};
+  if(p.off||m.off){r.st='off';return r}
+  const T=+p.en>0,H=+p.eh>0,sts=[];if(!T&&!H){r.st='na';return r}
+  if(T){if(okDate(p.ld)){r.nd=mxAddPer(p.ld,p.en,p.eu);r.remD=diffDays(asOf,r.nd);const span=Math.max(1,diffDays(p.ld,r.nd));r.pct=Math.max(r.pct,(span-r.remD)/span);r.k=Math.min(r.k,r.remD);sts.push(r.remD<0?'over':r.remD<=mxWd(p)?'soon':'ok')}else sts.push('na')}
+  if(H){const a=mxPts(p.m),c=a[a.length-1];if(mxHas(p.lh))r.nh=+p.lh+ +p.eh;
+    if(mxHas(p.lh)&&c){r.remH=r.nh-c.h;r.pct=Math.max(r.pct,(c.h-p.lh)/p.eh);const rt=mxRate(p.m,a);if(rt&&r.remH>0)r.est=addDays(c.d,Math.ceil(r.remH/rt));r.k=Math.min(r.k,r.remH<=0?Math.floor(r.remH/(rt||10)):r.est?diffDays(asOf,r.est):9e8);sts.push(r.remH<=0?'over':r.remH<=mxWh(p)?'soon':'ok')}else sts.push('na')}
+  r.st=sts.includes('over')?'over':sts.includes('soon')?'soon':sts.includes('ok')?'ok':'na';r.pct=Math.min(1,Math.max(0,r.pct));return r}
+const mxByUrg=(a,b)=>MXRANK[a.st]-MXRANK[b.st]||a.k-b.k;
+function mxMStat(id){const m=mxM(id);if(!m)return null;const ps=S.mplan.filter(p=>p.m===id).map(p=>mxStat(p)).filter(Boolean).sort(mxByUrg);if(m.off)return{st:'off',ps};const act=ps.filter(r=>r.st!=='off');
+  return{st:!act.length?'none':act[0].st==='na'&&act.some(r=>r.st==='ok')?'ok':act[0].st,ps}}
+function mxAll(){const out=[];for(const p of S.mplan){const r=mxStat(p);if(r&&r.st!=='off')out.push(r)}return out}
+const mxOpen=id=>S.mfault.filter(f=>f.st!=='done'&&(!id||f.m===id)&&mxM(f.m));
+function mxDue(r){if(!r)return[];const a=[],p=r.p;
+  if(r.nd){const n=r.remD;a.push(n<0?`termín byl ${mxD(r.nd)} – ${-n} ${plural(-n,'den','dny','dní')} po termínu`:n===0?'termín je dnes':n===1?'termín zítra':`termín ${mxD(r.nd)} – za ${n} ${plural(n,'den','dny','dní')}`)}else if(+p.en>0)a.push('doplňte, kdy se to dělalo naposledy');
+  if(+p.eh>0){if(r.remH!=null)a.push(r.remH<=0?`při ${mxN(r.nh)} MTH – překročeno o ${mxN(-r.remH)} MTH`:`při ${mxN(r.nh)} MTH – zbývá ${mxN(r.remH)} MTH${r.est?(r.est<=today()?' (podle průměru už teď – zapište motohodiny)':' (≈ '+mxD(r.est)+')'):''}`);else a.push(r.nh!=null?`při ${mxN(r.nh)} MTH – zapište motohodiny`:'doplňte motohodiny posledního servisu')}
+  return a}
+function mxTo(m,p,w){const r=(p&&p.resp)||(m&&m.resp);if(r==='@duty'){const d=w?mxDutyOn(w):mxDutyNow();if(d)return[d]}return r&&P(r)?[r]:S.people.map(x=>x.id)}
+function mxBadge(){return S.mach&&S.mach.length?mxAll().filter(r=>r.st==='over').length+mxOpen().filter(f=>+f.prio===3).length:0}
+function mxBadgeUpd(){const n=mxBadge();for(const b of document.querySelectorAll('[data-mxbadge]')){b.hidden=!n;b.textContent=n>99?'99+':n}}
+/* kdo má dostat upozornění, když se stav plánu změní */
+function mxApplyPlans(st,x){const fall=pid=>{const p=st.mplan.find(z=>z.id===pid);return p?mxWith(st,()=>mxCurBefore(p.m,x.d)):null};
+  for(const pid of x.plans||[]){const p=st.mplan.find(z=>z.id===pid);if(!p)continue;if(p.ld&&x.d<p.ld&&p.lsv!==x.id)continue;
+    x.prev=x.prev||{};if(!(pid in x.prev))x.prev[pid]=[p.ld||'',mxHas(p.lh)?+p.lh:null,p.lsv||''];
+    const c=mxHas(x.h)?null:fall(pid),hv=mxHas(x.h)?+x.h:c?c.h:null;p.ld=x.d;if(hv!=null)p.lh=hv;p.lsv=x.id}}
+function mxRevert(st,x,pid){const p=st.mplan.find(z=>z.id===pid);if(!p||p.lsv!==x.id)return;
+  const o=st.msvc.filter(s=>s.id!==x.id&&(s.plans||[]).includes(pid)).sort((a,b)=>b.d.localeCompare(a.d))[0];
+  if(o){p.ld=o.d;if(mxHas(o.h))p.lh=+o.h;p.lsv=o.id}else if(x.prev&&x.prev[pid]){const[ld,lh,lsv]=x.prev[pid];p.ld=ld;p.lh=lh;p.lsv=lsv}}
+function mxCalls(m){const n=fold(m.name).trim(),t=fold(m.tag).trim();return S.calls.filter(c=>{const p=fold(c.place).trim();return p&&(p===n||(t.length>=2&&p===t)||(t.length>=3&&p.includes(t))||(n.length>=6&&p.includes(n)))})}
+
+/* ================= vykreslení ================= */
+function vStroje(){
+  let k=sub.stroje||'prehled';if(/^m-/.test(k)){mxSel=k.slice(2);mxTab='servis';k=sub.stroje='stroje'}
+  if(!['prehled','stroje','zavady','denik','sklad'].includes(k))k=sub.stroje='prehled';
+  const m=k==='stroje'&&mxSel?mxM(mxSel):null;if(!m)mxSel=null;
+  const body=k==='sklad'?vMxStock():!S.mach.length?mxEmpty():m?vMxDetail(m):k==='stroje'?vMxList():k==='zavady'?vMxFaults():k==='denik'?vMxLog():vMxHome();
+  return `<section class="band mx">${pageHead('Stroje','Motohodiny, servisy a závady strojů na ekovarech.')}${subnav('stroje',[['prehled','Přehled','home'],['stroje','Stroje','gear'],['zavady','Závady','alert'],['denik','Deník','hist'],['sklad','Sklad','box']])}${body}</section>`;
+}
+function mxEmpty(){return `<div class="card mx-empty"><div class="mx-eart">${ic('gear')}</div><h2>Stroje na ekovarech na jednom místě</h2><p class="mut">Zapište si kompresory, motory, dmychadla nebo čerpadla. Aplikace hlídá motohodiny a servisní intervaly a včas upozorní, že se blíží servis.</p>
+  <div class="mx-steps"><div><b>1</b><span>Přidejte stroj<small>ekovar, zařízení nebo zázemí, název</small></span></div><div><b>2</b><span>Nastavte plán servisu<small>třeba co 6 měsíců nebo každých 2 000 MTH</small></span></div><div><b>3</b><span>Zapisujte motohodiny a práci<small>zbytek pohlídá aplikace a pošle upozornění</small></span></div></div>
+  <div class="mx-eact"><button class="btn pri" data-mx="add">${ic('plus','s')}Přidat první stroj</button><button class="btn" data-mx="bulk">${ic('xls','s')}Hromadně ze seznamu</button></div></div>`}
+function mxQa(){return `<div class="mx-qa"><button class="btn pri" data-mx="read">${ic('gauge','s')}Zapsat motohodiny</button><button class="btn" data-mx="svc">${ic('wrench','s')}Zapsat práci</button><button class="btn" data-mx="flt">${ic('alert','s')}Nahlásit závadu</button><button class="btn" data-mx="add">${ic('plus','s')}Stroj</button></div>`}
+function vMxHome(){
+  const all=mxAll(),over=all.filter(r=>r.st==='over').sort(mxByUrg),soon=all.filter(r=>r.st==='soon').sort(mxByUrg),fo=mxOpen(),crit=fo.filter(f=>+f.prio===3).length;
+  const act=S.mach.filter(m=>!m.off),sites=mxSites(),ns=sites.filter(Boolean).length,d30=addDays(today(),-30),rec=S.msvc.filter(s=>s.d>=d30&&mxM(s.m)).length;
+  const kp=`<div class="kpis mx-kpis"><div class="kpi acc"><small>Stroje v provozu</small><b data-count="${act.length}">${act.length}</b><span>${ns} ${plural(ns,'ekovar','ekovary','ekovarů')} · ${all.length} ${plural(all.length,'plán','plány','plánů')} servisu</span></div>
+   <div class="kpi ${over.length?'bad':''}"><small>Propadlé servisy</small><b data-count="${over.length}">${over.length}</b><span>${over.length?'udělat co nejdřív':'nic nepropadlo'}</span></div>
+   <div class="kpi ${soon.length?'mid':''}"><small>Blíží se</small><b data-count="${soon.length}">${soon.length}</b><span>${soon.length?'naplánovat':'v klidu'}</span></div>
+   <div class="kpi ${crit?'bad':''}"><small>Otevřené závady</small><b data-count="${fo.length}">${fo.length}</b><span>${crit?`${crit} ${plural(crit,'kritická','kritické','kritických')}`:'žádná kritická'}</span></div>
+   <div class="kpi"><small>Práce za 30 dní</small><b data-count="${rec}">${rec}</b><span>servisy a opravy</span></div></div>`;
+  const per={};for(const r of all){const s=r.m.site||'';per[s]=per[s]||{ok:0,soon:0,over:0,na:0};per[s][r.st]++}
+  const sc=sites.map((s,i)=>{const c=per[s]||{ok:0,soon:0,over:0,na:0},n=S.mach.filter(m=>(m.site||'')===s&&!m.off).length,np=c.ok+c.soon+c.over+c.na,f=fo.filter(x=>(mxM(x.m).site||'')===s).length,g=MXGR[i%MXGR.length];
+    return `<button type="button" class="mx-site" data-mx="site" data-a="${esc(s)}"><span class="mx-ico" style="--g1:${g[0]};--g2:${g[1]}">${ic('factory')}</span><span class="mx-sn"><small>Ekovar</small><b>${esc(s||'Bez ekovaru')}</b><span>${n} ${plural(n,'stroj','stroje','strojů')} · ${np} ${plural(np,'plán','plány','plánů')}</span></span>
+     <span class="mx-sbar">${np?['ok','soon','over','na'].map(k=>c[k]?`<i class="${k}" style="flex:${c[k]}"></i>`:'').join(''):'<i class="na" style="flex:1"></i>'}</span>
+     <span class="mx-scnt"><span class="mx-c ok"><b>${c.ok}</b>v pořádku</span><span class="mx-c soon"><b>${c.soon}</b>blíží se</span><span class="mx-c over"><b>${c.over}</b>propadlé</span>${f?`<span class="mx-c flt"><b>${f}</b>${plural(f,'závada','závady','závad')}</span>`:''}</span></button>`}).join('');
+  const db=mxDutyBox(),seen=new Set(over.concat(soon).map(r=>r.p.id)),todo=over.concat(soon,all.filter(r=>db.set.has(r.p.id)&&!seen.has(r.p.id)).sort(mxByUrg)),tl=todo.slice(0,10).map(r=>mxDueRow(r,true,db.set.has(r.p.id)?db.p:null)).join('');
+  const ev=mxEvents(null).slice(0,6);
+  return `${kp}${db.html}${mxQa()}<div class="mx-sites">${sc}</div>
+  <div class="cols"><div><div class="card"><div class="cardh"><h3>${ic('wrench')}Co je potřeba udělat</h3>${todo.length?`<span class="tag ${over.length?'c':'hl'}">${todo.length}</span>`:''}</div><div class="list">${tl||`<div class="empty">${ic('check')}<br>Všechny servisy jsou v pořádku.</div>`}</div>${todo.length>10?`<p style="margin:12px 0 0"><button class="btn sm" data-mx="mst" data-a="${over.length?'over':'soon'}" data-all="1">Zobrazit všechny (${todo.length})</button></p>`:''}</div>${mxIdleCard()}<div class="card"><div class="cardh"><h3>${ic('hist')}Poslední záznamy</h3></div><div class="mx-evs">${ev.map(e=>mxEvRow(e,true)).join('')||'<div class="empty">Zatím nic zapsáno.</div>'}</div>${ev.length?`<p style="margin:12px 0 0"><button class="btn sm" data-subv="stroje|denik">Celý deník</button></p>`:''}</div></div>
+   <div>${mxLowCard()}<div class="card"><div class="cardh"><h3>${ic('alert')}Otevřené závady</h3>${fo.length?`<span class="tag ${crit?'c':''}">${fo.length}</span>`:''}</div><div class="list">${fo.sort((a,b)=>(+b.prio||1)-(+a.prio||1)||b.d.localeCompare(a.d)).slice(0,5).map(f=>mxFltRow(f)).join('')||`<div class="empty">${ic('check')}<br>Žádná otevřená závada.</div>`}</div>${fo.length>5?`<p style="margin:12px 0 0"><button class="btn sm" data-subv="stroje|zavady">Všechny závady (${fo.length})</button></p>`:''}</div></div></div>`;
+}
+function mxDueRow(r,showM=true,dp){const m=r.m,p=r.p,ms=r.st==='over'||r.st==='soon'||dp?mxMiss(p.parts):[];
+  return `<div class="li mx-due st-${r.st}"><span class="mx-dot"></span><span class="g"><b>${esc(p.name)}</b>${showM?` · <button type="button" class="lnk" data-mx="open" data-a="${m.id}">${esc(m.name)}</button>${mxPlace(m)?`<span class="mut mx-pl">${esc(mxPlace(m))}</span>`:''}`:''}<span class="mx-dt">${mxDue(r).map(esc).join('<br>')}</span>${dp?`<span class="mx-ws">${ic('user','s')}ve službě ${esc(short(dp))}</span>`:''}${ms.length?`<span class="mx-miss">${ic('box','s')}chybí ve skladu: ${ms.map(o=>`${esc(o.p.name)} (${mxN(o.p.qty)} z ${mxN(o.x.q)})`).join(', ')}</span>`:''}</span><span class="acts"><button class="btn sm okb" data-mx="svc" data-a="${m.id}" data-b="${p.id}">${ic('check','s')}Hotovo</button></span></div>`}
+function mxFltRow(f,showM=true){const m=mxM(f.m),pr=MXPR[f.prio]||MXPR[1],done=f.st==='done';
+  return `<div class="li mx-flt p${+f.prio||1} ${done?'done':''}"><span class="g"><span class="mx-fh"><span class="tag ${done?'ok':pr[1]}">${done?ic('check','s')+'Opraveno':pr[0]}</span>${f.st==='wip'?`<span class="tag z">Řeší ${esc(mxWho(f.wipBy))}</span>`:''}${showM&&m?`<button type="button" class="lnk" data-mx="open" data-a="${m.id}">${esc(m.name)}</button>`:''}</span>${showM&&m&&mxPlace(m)?`<span class="mut mx-pl">${esc(mxPlace(m))}</span>`:''}
+   <span class="mx-ft">${esc(f.text)}</span><span class="mut mx-fm2">Nahlásil ${esc(mxWho(f.by))} · ${mxD(f.d)}</span>${done?`<span class="fix">${ic('check','s')}<span>${esc(f.fixText||'Opraveno')} <span class="mx-fby">– ${esc(mxWho(f.fixBy))}, ${mxD(f.fixD)}</span></span></span>`:''}</span>
+   <span class="acts">${done?'':`${f.st!=='wip'?`<button class="btn sm" data-mx="wip" data-a="${f.id}">Řeším</button>`:''}<button class="btn sm okb" data-mx="fix" data-a="${f.id}">${ic('check','s')}Opraveno</button>`}<button class="btn sm icon" data-mx="eflt" data-a="${f.id}" aria-label="Upravit závadu" title="Upravit">${ic('set','s')}</button></span></div>`}
+
+/* ---- seznam strojů ---- */
+function vMxList(){const sites=mxSites();if(mxF.site&&!sites.includes(mxF.site))mxF.site='';
+  return `<div class="card mx-tool"><div class="mx-tb"><select id="mxSite" aria-label="Ekovar"><option value="">Všechny ekovary</option>${sites.map(s=>`<option value="${esc(s)}" ${s===mxF.site&&mxF.site?'selected':''}>${esc(s||'Bez ekovaru')}</option>`).join('')}</select><input id="mxQ" type="search" value="${esc(mxF.q)}" placeholder="Hledat stroj, číslo pozice, typ…" autocomplete="off" aria-label="Hledat stroj"></div>
+   <div class="mx-tb2"><div class="seg mx-seg" role="group" aria-label="Stav">${[['','Vše'],['over','Propadlé'],['soon','Blíží se'],['flt','Se závadou'],['off','Mimo provoz']].map(([k,l])=>`<button type="button" data-mx="mst" data-a="${k}" aria-pressed="${mxF.st===k}">${l}</button>`).join('')}</div>
+   <div class="mx-tba"><button class="btn pri" data-mx="read">${ic('gauge','s')}Zapsat motohodiny</button><button class="btn" data-mx="add">${ic('plus','s')}Stroj</button><button class="btn" data-mx="bulk">${ic('xls','s')}Hromadně</button></div></div></div>
+   <div id="mxL">${mxListHtml()}</div>`}
+function mxListHtml(){const T=fold(mxF.q).split(/\s+/).filter(Boolean),f=mxF.st;let out='',total=0;
+  for(const s of mxSites().filter(s=>!mxF.site||s===mxF.site)){
+    const ms=S.mach.filter(m=>(m.site||'')===s).filter(m=>{if(f==='off'?!m.off:(f&&m.off))return false;
+      if(T.length){const h=fold([m.name,m.tag,m.type,m.sn,m.maker,m.area,m.note].join(' '));if(!T.every(w=>h.includes(w)))return false}
+      if(f==='over'||f==='soon')return mxMStat(m.id).st===f;if(f==='flt')return mxOpen(m.id).length>0;return true}).sort((a,b)=>(a.off?1:0)-(b.off?1:0)||mxSort(a,b));
+    if(!ms.length)continue;total+=ms.length;const areas=[...new Set(ms.map(m=>m.area||''))];
+    out+=`<div class="mx-gh"><h3>${ic('factory')}${esc(s||'Bez ekovaru')}</h3><span class="tag">${ms.length} ${plural(ms.length,'stroj','stroje','strojů')}</span>${s?`<button type="button" class="btn sm mx-ren" data-mx="ren" data-a="${esc(s)}">Přejmenovat</button>`:''}</div>`;
+    for(const a of areas){const L=ms.filter(m=>(m.area||'')===a);if(areas.length>1||a)out+=`<div class="mx-ah">${ic('pin','s')}<span>${esc(a||'Ostatní')}</span>${a?`<button type="button" class="lnk mx-ren2" data-mx="rena" data-a="${esc(s)}" data-b="${esc(a)}" aria-label="Přejmenovat ${esc(a)}">upravit</button>`:''}</div>`;out+=`<div class="mx-grid">${L.map(mxCard).join('')}</div>`}}
+  return out||`<div class="card empty">${ic('search')}<br>${T.length||f?'Tomu nic neodpovídá.':'Zatím žádné stroje.'}</div>`}
+const mxUsesH=(id,c)=>!!c||S.mplan.some(p=>p.m===id&&+p.eh>0);
+function mxCard(m){const s=mxMStat(m.id),c=mxCur(m.id),fo=mxOpen(m.id),nx=s.ps.find(r=>r.st!=='off'&&r.st!=='na')||s.ps.find(r=>r.st!=='off'),[l,cl]=MXST[s.st];
+  return `<button type="button" class="mx-m st-${s.st}" data-mx="open" data-a="${m.id}"><span class="mx-mh"><b>${esc(m.name)}</b><span class="tag ${cl}">${s.st==="none"?"Bez plánu":MXSS[s.st]||l}</span></span>
+   <span class="mx-ms">${esc([m.tag,m.type].filter(Boolean).join(' · ')||' ')}</span>
+   ${mxUsesH(m.id,c)?`<span class="mx-mth"><b>${c?mxN(c.h):'—'}</b><small>MTH</small><span>${c?'odečet '+relDay(c.d):'zatím bez odečtu'}</span></span>`:`<span class="mx-mth mx-noh">${ic('clock','s')}<span>servis podle kalendáře</span></span>`}
+   <span class="mx-nx">${nx?`${ic('wrench','s')}<span><b>${esc(nx.p.name)}</b> – ${esc(mxDue(nx)[0]||'')}</span>`:`${ic('plus','s')}<span>Nastavte plán servisu</span>`}</span>
+   ${(i=>i?`<span class="mx-mf idle">${ic('gauge','s')}motohodiny stojí od ${mxD(i.since)} – stojí stroj?</span>`:'')(mxIdle(m.id))}${fo.length?`<span class="mx-mf">${ic('alert','s')}${fo.length} ${plural(fo.length,'otevřená závada','otevřené závady','otevřených závad')}</span>`:''}</button>`}
+
+/* ---- detail stroje ---- */
+function vMxDetail(m){const st=mxMStat(m.id),a=mxPts(m.id),c=a[a.length-1],rt=mxRate(m.id,a),fo=mxOpen(m.id),[l,cl]=MXST[st.st];
+  if(!['servis','mth','zavady','historie','udaje'].includes(mxTab))mxTab='servis';
+  const tabs=[['servis','Servis',st.ps.length],['mth','Motohodiny',''],['zavady','Závady',fo.length],['historie','Historie',''],['udaje','Údaje','']];
+  const head=`<div class="card mx-dh st-${st.st}"><div class="mx-dtop"><button class="btn sm" data-mx="back">← Všechny stroje</button><span class="mut mx-bc">${esc(mxPlace(m))}</span></div>
+   <div class="mx-dmain"><div class="mx-dn"><h2>${esc(m.name)}</h2><div class="mx-tags"><span class="tag ${cl}">${l}</span>${m.tag?`<span class="tag">${esc(m.tag)}</span>`:''}${m.type?`<span class="tag">${esc(m.type)}</span>`:''}${mxRespTxt(m.resp)?`<span class="tag z">${ic('user','s')}${esc(mxRespTxt(m.resp))}</span>`:''}${fo.length?`<span class="tag c">${ic('alert','s')}${fo.length} ${plural(fo.length,'závada','závady','závad')}</span>`:''}</div></div>
+   ${mxUsesH(m.id,c)?`<div class="mx-big"><small>Motohodiny</small><b ${c?`data-count="${c.h}"`:''}>${c?mxN(c.h):'0'}</b><span>${c?`odečet ${relDay(c.d)}${rt?` · ≈ ${mxN(rt)} MTH/den`:''}`:'zatím bez odečtu'}</span></div>`:`<div class="mx-big mx-noh"><small>Servis</small><span>${ic('clock','s')} podle kalendáře</span></div>`}</div>
+   ${mxCtChips(m)}${mxIdleBox(m)}<div class="mx-acts"><button class="btn pri" data-mx="read1" data-a="${m.id}">${ic('gauge','s')}Motohodiny</button><button class="btn" data-mx="svc" data-a="${m.id}">${ic('wrench','s')}Zapsat práci</button><button class="btn" data-mx="flt" data-a="${m.id}">${ic('alert','s')}Závada</button><button class="btn" data-mx="edit" data-a="${m.id}">${ic('set','s')}Upravit</button><button class="btn" data-mx="pdf" data-a="${m.id}">${ic('doc','s')}PDF karta</button></div></div>`;
+  const tb=`<div class="seg mx-tabs" role="tablist" aria-label="Části karty stroje">${tabs.map(([k,t,n])=>`<button type="button" role="tab" data-mx="tab" data-a="${k}" aria-pressed="${mxTab===k}" aria-selected="${mxTab===k}">${t}${n?`<span class="mx-n">${n}</span>`:''}</button>`).join('')}</div>`;
+  const body=mxTab==='mth'?mxTabMth(m,a):mxTab==='zavady'?mxTabFlt(m):mxTab==='historie'?mxTabHist(m):mxTab==='udaje'?mxTabInfo(m,c,rt):mxTabSvc(m,st);
+  return head+tb+body}
+function mxPlanCard(r){const p=r.p;
+  return `<div class="mx-plan st-${r.st}"><div class="mx-ph"><b>${esc(p.name)}</b><span class="tag ${MXST[r.st]?.[1]||''}">${MXSS[r.st]}</span></div>
+   <div class="mut mx-pp">${esc(mxPerTxt(p))}${mxRespTxt(p.resp)?' · upozorní '+esc(mxRespTxt(p.resp)):''}</div>${p.desc?`<div class="mx-pdsc">${esc(p.desc)}</div>`:''}${(p.ck&&p.ck.length)||(p.parts&&p.parts.length)?`<div class="mx-px">${p.ck&&p.ck.length?`<span>${ic('check','s')}${p.ck.length} ${plural(p.ck.length,'kontrolní bod','kontrolní body','kontrolních bodů')}</span>`:''}${(p.parts||[]).map(x=>{const q=mxPart(x.p);return q?`<span class="${+q.qty<+x.q?'miss':''}">${ic('box','s')}${esc(q.name)} ${esc(mxQty(x.q,q))}${+q.qty<+x.q?' – skladem jen '+mxN(q.qty):''}</span>`:''}).join('')}</div>`:''}
+   ${r.st==='off'||r.st==='na'?'':`<div class="mx-prog" role="img" aria-label="Uplynulo ${Math.round(r.pct*100)} % intervalu"><i style="width:${Math.round(r.pct*100)}%"></i></div>`}
+   <div class="mx-pd"><span><small>Naposledy</small>${p.ld?mxD(p.ld):'—'}${mxHas(p.lh)?` · ${mxN(p.lh)} MTH`:''}</span><span><small>Příště</small>${mxDue(r).map(esc).join('<br>')||'—'}</span></div>
+   <div class="mx-pa"><button class="btn sm okb" data-mx="svc" data-a="${p.m}" data-b="${p.id}">${ic('check','s')}Provedeno</button><button class="btn sm" data-mx="plan" data-a="${p.m}" data-b="${p.id}">Upravit plán</button></div></div>`}
+function mxTabSvc(m,st){const sv=S.msvc.filter(s=>s.m===m.id).sort((a,b)=>b.d.localeCompare(a.d)||String(b.at).localeCompare(String(a.at))).slice(0,6);
+  return `<div class="cols"><div class="card"><div class="cardh"><h3>${ic('wrench')}Plány servisu</h3></div>${st.ps.map(mxPlanCard).join('')||`<div class="empty">${ic('wrench')}<br>Zatím žádný plán. Nastavte, co se dělá a jak často – podle času, podle motohodin, nebo obojí.</div>`}<p style="margin:14px 0 0"><button class="btn" data-mx="plan" data-a="${m.id}">${ic('plus','s')}Plán servisu</button></p></div>
+   <div class="card"><div class="cardh"><h3>${ic('hist')}Poslední práce</h3></div><div class="mx-evs">${sv.map(s=>mxEvRow({t:'svc',d:s.d,m,s},false)).join('')||'<div class="empty">Zatím nic zapsáno.</div>'}</div><p style="margin:14px 0 0"><button class="btn" data-mx="svc" data-a="${m.id}">${ic('plus','s')}Zapsat práci</button></p></div></div>`}
+function mxTabMth(m,a){const mon=mxMonthly(a),mx=Math.max(1,...mon.map(x=>x.v)),sum=mon.reduce((t,x)=>t+x.v,0),rows=a.slice().reverse().slice(0,60);
+  const ch=`<div class="card"><div class="cardh"><h3>${ic('chart')}Motohodiny po měsících</h3><span class="tag">${mxN(Math.round(sum))} MTH za 12 měsíců</span></div>${sum?`<div class="mx-ch" role="img" aria-label="Motohodiny po měsících za posledních 12 měsíců">${mon.map((x,i)=>`<div class="mx-cb ${i===11?'cur':''}" title="${esc(x.l)}: ${mxN(Math.round(x.v))} MTH"><span class="mx-cv">${x.v?mxN(Math.round(x.v)):''}</span><span class="mx-cbw"><i style="height:${Math.max(x.v?3:0,x.v/mx*100)}%"></i></span><small>${x.s}</small></div>`).join('')}</div><p class="mut" style="margin:10px 0 0">Mezi odečty se hodiny rozpočítají rovnoměrně po dnech. Najetím nebo klepnutím na sloupec uvidíte hodnotu.</p>`:`<div class="empty">${ic('chart')}<br>Graf se ukáže po dvou a více odečtech.</div>`}</div>`;
+  const tl=rows.map((x,i)=>{const pv=rows[i+1],dh=pv?x.h-pv.h:null,dd=pv?diffDays(pv.d,x.d):0;
+    return `<div class="mx-rr ${dh!=null&&dh<0?'neg':''}"><span class="d">${fmt(x.d)}</span><b>${mxN(x.h)}</b><span class="dh">${dh!=null?(dh>=0?'+':'')+mxN(dh):''}${dd>0&&dh!=null&&dh>=0?`<small>≈ ${mxN(dh/dd)}/den</small>`:''}</span><span class="w">${x.s?`${ic('wrench','s')}${esc(MXK[x.s.k]||'Servis')} · ${esc(mxWho(x.s.by))}`:esc(mxWho(x.r.by))}${x.r&&x.r.n?' · '+esc(x.r.n):''}</span>${x.r?`<button class="btn sm icon mx-del" data-mx="delr" data-a="${x.r.id}" aria-label="Smazat odečet ${fmt(x.d)}" title="Smazat odečet">${ic('x','s')}</button>`:'<span></span>'}</div>`}).join('');
+  return `${ch}<div class="card"><div class="cardh"><h3>${ic('gauge')}Odečty</h3><button class="btn sm pri" data-mx="read1" data-a="${m.id}" style="margin-left:auto">${ic('plus','s')}Odečet</button></div>${tl?`<div class="mx-rl">${tl}</div>`:`<div class="empty">Zatím žádný odečet.</div>`}</div>`}
+function mxTabFlt(m){const L=S.mfault.filter(f=>f.m===m.id).sort((a,b)=>(a.st==='done')-(b.st==='done')||(+b.prio||1)-(+a.prio||1)||b.d.localeCompare(a.d));
+  return `<div class="card"><div class="cardh"><h3>${ic('alert')}Závady</h3><button class="btn sm pri" data-mx="flt" data-a="${m.id}" style="margin-left:auto">${ic('plus','s')}Nahlásit závadu</button></div><div class="list">${L.map(f=>mxFltRow(f,false)).join('')||`<div class="empty">${ic('check')}<br>Na stroji není zapsaná žádná závada.</div>`}</div></div>`}
+function mxTabHist(m){const ev=mxEvents(m.id);return `<div class="card"><div class="cardh"><h3>${ic('hist')}Co se na stroji dělo</h3><span class="mut">servisy, opravy, závady, odečty i výjezdy z pohotovosti</span></div><div class="mx-evs">${mxGroupMonths(ev,false)||'<div class="empty">Zatím nic zapsáno.</div>'}</div></div>`}
+function mxTabInfo(m,c,rt){const rows=[['Ekovar',m.site],['Zařízení / zázemí',m.area],['Stroj',m.name],['Číslo pozice / označení',m.tag],['Typ / model',m.type],['Výrobní číslo',m.sn],['Výrobce',m.maker],['Rok výroby / instalace',m.year],['Zodpovědný',m.resp==='@duty'?'kdo má zrovna službu':m.resp&&P(m.resp)?pname(m.resp):'celý tým'],['Kontakty',(m.ct||[]).map(c=>[c.n,c.t,c.e].filter(Boolean).join(' · ')).join('\n')],['Připomínka odečtu',+m.remind>0?`každých ${m.remind} dní (pošle upozornění)`:'vypnutá'],['Motohodiny',c?`${mxN(c.h)} MTH k ${fmt(c.d)}${rt?` · průměr ≈ ${mxN(rt)} MTH/den`:''}`:'—'],['Přidán',m.at?`${fmt(m.at.slice(0,10))}${m.by?' · '+mxWho(m.by):''}`:'—'],['Stav',m.off?'mimo provoz':'v provozu'],['Poznámka',m.note]];
+  return `<div class="card"><div class="cardh"><h3>${ic('doc')}Údaje o stroji</h3><button class="btn sm" data-mx="edit" data-a="${m.id}" style="margin-left:auto">${ic('set','s')}Upravit</button></div><dl class="mx-dl">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v?esc(v):'<span class="mut">—</span>'}</dd>`).join('')}</dl></div>`}
+
+/* ---- závady ---- */
+function vMxFaults(){const sites=mxSites();if(mxFF.site&&!sites.includes(mxFF.site))mxFF.site='';
+  const base=S.mfault.filter(f=>mxM(f.m)&&(!mxFF.site||(mxM(f.m).site||'')===mxFF.site)),no=base.filter(f=>f.st!=='done').length,nd=base.length-no;
+  const L=base.filter(f=>mxFF.st==='all'||(mxFF.st==='done'?f.st==='done':f.st!=='done')).sort((a,b)=>(a.st==='done')-(b.st==='done')||(+b.prio||1)-(+a.prio||1)||(mxFF.st==='done'?String(b.fixD).localeCompare(String(a.fixD)):b.d.localeCompare(a.d)));
+  return `<div class="card mx-tool"><div class="mx-tb"><select id="mxFS" aria-label="Ekovar"><option value="">Všechny ekovary</option>${sites.map(s=>`<option value="${esc(s)}" ${s===mxFF.site&&mxFF.site?'selected':''}>${esc(s||'Bez ekovaru')}</option>`).join('')}</select><div class="seg mx-seg" role="group" aria-label="Stav závad">${[['open',`Otevřené (${no})`],['done',`Opravené (${nd})`],['all','Vše']].map(([k,l])=>`<button type="button" data-mx="fst" data-a="${k}" aria-pressed="${mxFF.st===k}">${l}</button>`).join('')}</div></div>
+   <div class="mx-tba"><button class="btn pri" data-mx="flt">${ic('alert','s')}Nahlásit závadu</button></div></div>
+   <div class="card"><div class="list">${L.slice(0,200).map(f=>mxFltRow(f)).join('')||`<div class="empty">${ic('check')}<br>${mxFF.st==='open'?'Žádná otevřená závada. Paráda.':'Nic tu není.'}</div>`}</div></div>`}
+
+/* ---- deník ---- */
+function mxEvents(mid){const ev=[],ok=x=>{const m=mxM(x.m);return m&&(!mid||m.id===mid)?m:null};
+  for(const s of S.msvc){const m=ok(s);if(m)ev.push({t:'svc',d:s.d,at:s.at||'',m,s})}
+  for(const f of S.mfault){const m=ok(f);if(!m)continue;ev.push({t:'flt',d:f.d,at:f.at||'',m,f});if(f.st==='done'&&!f.sv&&okDate(f.fixD))ev.push({t:'fix',d:f.fixD,at:f.fixAt||'',m,f})}
+  for(const r of S.mread){const m=ok(r);if(m)ev.push({t:'read',d:r.d,at:r.at||'',m,r})}
+  for(const v of S.mstock){if(v.k==='svc')continue;const p=mxPart(v.p);if(!p)continue;const m=v.m?mxM(v.m)||null:null;if(mid&&(!m||m.id!==mid))continue;ev.push({t:'stk',d:v.d,at:v.at||v.id,m,v,p})}
+  const seen=new Set();for(const m of mid?[mxM(mid)]:S.mach)if(m)for(const c of mxCalls(m))if(!seen.has(c.id)){seen.add(c.id);ev.push({t:'call',d:c.d,at:c.at||(c.d+'T'+c.from),m,c})}
+  ev.sort((a,b)=>b.d.localeCompare(a.d)||String(b.at).localeCompare(String(a.at)));
+  if(mid)return ev;const out=[],grp=new Map();
+  for(const e of ev){if(e.t!=='read'){out.push(e);continue}const k=e.d+'|'+(e.r.by||'')+'|'+(e.m.site||'');let g=grp.get(k);if(!g){g={t:'reads',d:e.d,at:e.at,m:e.m,list:[]};grp.set(k,g);out.push(g)}g.list.push(e)}
+  return out.map(g=>g.t==='reads'&&g.list.length===1?g.list[0]:g)}
+function mxEvRow(e,showM=true){const m=e.m;let i1='wrench',title='',body='',meta=[],act='';
+  if(e.t==='svc'){const s=e.s;i1=s.k==='kontrola'?'check':s.k==='pozn'?'note':'wrench';title=MXK[s.k]||'Servis';const pl=(s.plans||[]).map((id,j)=>S.mplan.find(p=>p.id===id)?.name||(s.pn||[])[j]).filter(Boolean);
+    body=esc(s.text||'');meta.push(esc(mxWho(s.by)));if(mxHas(s.h))meta.push(mxN(s.h)+' MTH');if(pl.length)meta.push('splněno: '+pl.map(esc).join(', '));if(s.used&&s.used.length)meta.push('ze skladu: '+esc(mxPartsTxt(s.used)));if(s.parts)meta.push('díly: '+esc(s.parts));if(s.ck&&s.ck.length){const n=s.ck.filter(c=>c.ok).length;meta.push(`kontrolní body ${n}/${s.ck.length}${n<s.ck.length?' (vynecháno: '+s.ck.filter(c=>!c.ok).map(c=>esc(c.t)).join(', ')+')':''}`)}if(s.res==='zavada')meta.push('našla se závada');
+    act=`<button class="btn sm icon" data-mx="esvc" data-a="${s.id}" aria-label="Upravit záznam" title="Upravit">${ic('set','s')}</button>`}
+  else if(e.t==='flt'){i1='alert';title=`Závada – ${(MXPR[e.f.prio]||MXPR[1])[0].toLowerCase()}`;body=esc(e.f.text);meta=[esc(mxWho(e.f.by)),e.f.st==='done'?'opravená':e.f.st==='wip'?'řeší se':'otevřená'];act=`<button class="btn sm icon" data-mx="eflt" data-a="${e.f.id}" aria-label="Upravit závadu" title="Upravit">${ic('set','s')}</button>`}
+  else if(e.t==='fix'){i1='check';title='Závada opravena';body=esc(e.f.fixText||e.f.text);meta=[esc(mxWho(e.f.fixBy))]}
+  else if(e.t==='read'){i1='gauge';title='Odečet motohodin';body=`<b>${mxN(e.r.h)} MTH</b>${e.r.n?' – '+esc(e.r.n):''}`;meta=[esc(mxWho(e.r.by))]}
+  else if(e.t==='reads'){i1='gauge';title=`Odečet motohodin – ${e.list.length} ${plural(e.list.length,'stroj','stroje','strojů')}`;body=`<span class="mx-rds">${e.list.map(x=>`<span><button type="button" class="lnk" data-mx="open" data-a="${x.m.id}">${esc(x.m.name)}</button> ${mxN(x.r.h)}</span>`).join('')}</span>`;meta=[esc(mxWho(e.list[0].r.by)),esc(m.site||'')].filter(Boolean)}
+  else if(e.t==='call'){i1='bolt';title='Výjezd na pohotovosti';body=esc(e.c.text||'')+(e.c.fix?`<span class="fix">${ic('check','s')}<span>${esc(e.c.fix)}</span></span>`:'');meta=[esc(short(e.c.p)),`${esc(e.c.from)}–${esc(e.c.to)}`]}
+  else if(e.t==='stk'){i1='box';title=MXMV[e.v.k]||'Sklad';body=`<b>${esc(e.p.name)}</b> ${e.v.k==='inv'?'= '+esc(mxQty(e.v.to,e.p)):(e.v.q>0?'+':'')+esc(mxQty(e.v.q,e.p))}${e.v.n?' – '+esc(e.v.n):''}`;meta=[esc(mxWho(e.v.by))]}
+  const sm=showM&&e.t!=='reads'&&!!m;
+  return `<div class="mx-ev t-${e.t}"><span class="mx-evi">${ic(i1)}</span><div class="g"><div class="mx-evh"><b>${title}</b>${sm?`<span class="mx-evs2">· <button type="button" class="lnk" data-mx="open" data-a="${m.id}">${esc(m.name)}</button></span>`:''}<span class="mut mx-evd">${mxD(e.d)}</span></div>${sm&&mxPlace(m)?`<div class="mut mx-evp">${esc(mxPlace(m))}</div>`:''}${body?`<div class="mx-evb">${body}</div>`:''}${meta.length?`<div class="mut mx-evm">${meta.join(' · ')}</div>`:''}</div>${act||'<span></span>'}</div>`}
+function mxGroupMonths(ev,showM){let out='',last='';for(const e of ev.slice(0,250)){const k=e.d.slice(0,7);if(k!==last){last=k;out+=`<div class="mx-mon">${MONTHS[+k.slice(5)-1]} ${k.slice(0,4)}</div>`}out+=mxEvRow(e,showM)}return out}
+function vMxLog(){const sites=mxSites();if(mxLF.site&&!sites.includes(mxLF.site))mxLF.site='';
+  return `<div class="card mx-tool"><div class="mx-tb mx-tb3"><select id="mxLS" aria-label="Ekovar"><option value="">Všechny ekovary</option>${sites.map(s=>`<option value="${esc(s)}" ${s===mxLF.site&&mxLF.site?'selected':''}>${esc(s||'Bez ekovaru')}</option>`).join('')}</select><select id="mxLK" aria-label="Druh záznamu">${[['','Všechny záznamy'],['svc','Servisy a práce'],['flt','Závady'],['read','Odečty motohodin'],['call','Výjezdy z pohotovosti'],['stk','Sklad']].map(([k,l])=>`<option value="${k}" ${mxLF.k===k?'selected':''}>${l}</option>`).join('')}</select><input id="mxLQ" type="search" value="${esc(mxLF.q)}" placeholder="Hledat v deníku…" autocomplete="off" aria-label="Hledat v deníku"></div>
+   <div class="mx-tba"><button class="btn pri" data-mx="svc">${ic('wrench','s')}Zapsat práci</button><button class="btn" data-mx="read">${ic('gauge','s')}Motohodiny</button></div></div>
+   <div class="card"><div class="mx-evs" id="mxLL">${mxLogHtml()}</div></div>`}
+function mxLogHtml(){const T=fold(mxLF.q).split(/\s+/).filter(Boolean),k=mxLF.k;
+  const ev=mxEvents(null).filter(e=>{if(mxLF.site&&(e.m?.site||'')!==mxLF.site)return false;if(k==='stk'&&e.t!=='stk')return false;if(k==='svc'&&e.t!=='svc')return false;if(k==='flt'&&!['flt','fix'].includes(e.t))return false;if(k==='read'&&!['read','reads'].includes(e.t))return false;if(k==='call'&&e.t!=='call')return false;
+    if(T.length){const x=e.s||e.f||e.r||e.c||e.v||{},h=fold([e.m?.name,e.m?.tag,e.m?.area,e.m?.site,e.p?.name,e.p?.code,x.text,x.parts,x.fixText,x.fix,x.n,e.t==='reads'?e.list.map(y=>y.m.name).join(' '):''].join(' '));if(!T.every(w=>h.includes(w)))return false}return true});
+  return mxGroupMonths(ev,true)||`<div class="empty">${ic('hist')}<br>${T.length||k?'Nic takového v deníku není.':'Deník je zatím prázdný.'}</div>`}
+
+/* ================= dialogy ================= */
+const mxPeople=(sel,none,dut)=>`${none!=null?`<option value="">${none}</option>`:''}${dut?`<option value="@duty" ${sel==='@duty'?'selected':''}>Kdo má zrovna službu</option>`:''}${S.people.map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(p.name)}</option>`).join('')}`;
+function mxSelHtml(sel){const g={};for(const m of S.mach.filter(m=>!m.off||m.id===sel)){const k=m.site||'Bez ekovaru';(g[k]=g[k]||[]).push(m)}
+  return Object.keys(g).sort((a,b)=>a.localeCompare(b,'cs')).map(s=>`<optgroup label="${esc(s)}">${g[s].sort(mxSort).map(m=>`<option value="${m.id}" ${m.id===sel?'selected':''}>${esc(m.name)}${m.tag?' ('+esc(m.tag)+')':''}${m.area?' – '+esc(m.area):''}</option>`).join('')}</optgroup>`).join('')}
+const mxFixed=m=>`<input type="hidden" id="mxVMh" value="${m.id}"><div class="mx-fm">${ic('gear','s')}<span><b>${esc(m.name)}</b>${m.tag?` <span class="mut">${esc(m.tag)}</span>`:''}<br><span class="mut">${esc(mxPlace(m))}</span></span></div>`;
+function mxPrioSeg(v){return `<div class="seg mx-prio" role="group" aria-label="Závažnost">${[1,2,3].map(k=>`<button type="button" data-prio="${k}" aria-pressed="${k===v}" class="p${k}">${MXPR[k][0]}</button>`).join('')}</div>`}
+function mxSegs(ov){ov.addEventListener('click',e=>{const b=e.target.closest('[data-prio],[data-res]');if(!b)return;for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b);const z=ov.querySelector('#mxVZ');if(b.dataset.res&&z)z.hidden=b.dataset.res!=='zavada'})}
+
+function mxMachDlg(id){const m=id?mxM(id):null;if(id&&!m)return;
+  openDlg(`<div class="hd"><h3>${m?'Upravit stroj':'Nový stroj'}</h3><p class="mut" style="margin:4px 0 0">${m?esc(mxPlace(m)):'Ekovar a zařízení si aplikace pamatuje – příště je jen vyberete.'}</p></div>
+  <div class="bd"><form id="mxMF" autocomplete="off">
+   <div class="row2"><div class="f"><label for="mxS">Ekovar *</label><input id="mxS" list="mxSL" required maxlength="60" value="${esc(m?m.site:mxF.site)}" placeholder="např. Deza Valašské Meziříčí"><datalist id="mxSL">${mxSites().filter(Boolean).map(s=>`<option value="${esc(s)}">`).join('')}</datalist></div>
+   <div class="f"><label for="mxA">Zařízení / zázemí</label><input id="mxA" list="mxAL" maxlength="60" value="${esc(m?.area||'')}" placeholder="např. PSA 1, kompresorovna"><datalist id="mxAL">${mxAreas(m?m.site:mxF.site||null).map(a=>`<option value="${esc(a)}">`).join('')}</datalist></div></div>
+   <div class="f"><label for="mxN">Stroj *</label><input id="mxN" required maxlength="80" value="${esc(m?.name||'')}" placeholder="např. Kompresor GA160+, motor dmychadla"></div>
+   <div class="row2"><div class="f"><label for="mxT">Číslo pozice / označení</label><input id="mxT" maxlength="40" value="${esc(m?.tag||'')}" placeholder="např. K-01"></div><div class="f"><label for="mxTy">Typ / model</label><input id="mxTy" maxlength="60" value="${esc(m?.type||'')}"></div></div>
+   <div class="row2"><div class="f"><label for="mxSn">Výrobní číslo</label><input id="mxSn" maxlength="60" value="${esc(m?.sn||'')}"></div><div class="f"><label for="mxMk">Výrobce</label><input id="mxMk" maxlength="60" value="${esc(m?.maker||'')}"></div></div>
+   <div class="row2"><div class="f"><label for="mxY">Rok výroby / instalace</label><input id="mxY" maxlength="12" inputmode="numeric" value="${esc(m?.year||'')}"></div><div class="f"><label for="mxR">Zodpovědný</label><select id="mxR">${mxPeople(m?.resp||'','Celý tým',true)}</select></div></div>
+   ${m?'':`<div class="row2"><div class="f"><label for="mxH">Motohodiny teď</label><input id="mxH" type="number" min="0" step="any" inputmode="decimal" placeholder="nepovinné"></div><div class="f"><label for="mxHd">Ke dni</label><input id="mxHd" type="date" value="${today()}" max="${today()}"></div></div>`}
+   <div class="f"><label for="mxRm">Připomínat odečet motohodin</label><select id="mxRm">${[[0,'Ne'],[7,'Každý týden'],[14,'Každé 2 týdny'],[30,'Každý měsíc']].map(([v,l])=>`<option value="${v}" ${(+(m?.remind||0))===v?'selected':''}>${l}</option>`).join('')}</select></div>
+   <div class="f"><label for="mxNo">Poznámka</label><textarea id="mxNo" maxlength="600" placeholder="např. olej Roto-Inject, filtr 1613610590">${esc(m?.note||'')}</textarea></div>
+   ${mxCtBox(m)}
+   ${m?`<label class="chk"><input type="checkbox" id="mxOff" ${m.off?'checked':''}>Mimo provoz – nehlídat servisy ani odečty</label>`:''}
+   <div class="act">${m?`<button type="button" class="btn dang" id="mxDel" style="margin-right:auto">${ic('x','s')}Smazat</button>`:''}<button type="button" class="btn" data-close>Zrušit</button><button class="btn pri">${ic('check','s')}Uložit</button></div></form></div>`,ov=>{
+    const q=s=>ov.querySelector(s);mxCtBind(ov);
+    q('#mxS').addEventListener('input',()=>{q('#mxAL').innerHTML=mxAreas(q('#mxS').value.trim()).map(a=>`<option value="${esc(a)}">`).join('')});
+    if(q('#mxDel'))q('#mxDel').onclick=()=>{if(needAdmin())return;const b=q('#mxDel'),n=S.mread.filter(r=>r.m===id).length+S.msvc.filter(s=>s.m===id).length+S.mfault.filter(f=>f.m===id).length+S.mplan.filter(p=>p.m===id).length;
+      if(n&&!b.dataset.sure){b.dataset.sure=1;b.innerHTML=`${ic('x','s')}Smazat i ${n} ${plural(n,'záznam','záznamy','záznamů')}?`;return}
+      closeDlg();mxSel=null;change(`Smazán stroj ${m.name}`,st=>{st.mach=st.mach.filter(x=>x.id!==id);for(const k of['mread','msvc','mfault','mplan'])st[k]=st[k].filter(x=>x.m!==id)});toast('Stroj smazán – jde vrátit tlačítkem Zpět')};
+    q('#mxMF').onsubmit=e=>{e.preventDefault();const v=s=>q(s).value.trim();
+      const o={site:v('#mxS'),area:v('#mxA'),name:v('#mxN'),tag:v('#mxT'),type:v('#mxTy'),sn:v('#mxSn'),maker:v('#mxMk'),year:v('#mxY'),resp:v('#mxR'),remind:+v('#mxRm')||0,note:v('#mxNo'),ct:mxCtRead(ov)};if(!o.site||!o.name)return;
+      if(m){o.off=q('#mxOff').checked;closeDlg();change(`Upraven stroj ${o.name}`,st=>{const x=st.mach.find(y=>y.id===id);if(x)Object.assign(x,o)});toast('Uloženo');return}
+      const h=mxNum(q('#mxH').value),hd=q('#mxHd').value;if(Number.isNaN(h)){toast('Motohodiny zadejte jako číslo.');return}
+      const nid=rid(),at=new Date().toISOString(),by=meId()||'';closeDlg();mxSel=nid;mxTab='servis';sub.stroje='stroje';mxF.site=o.site;mxKeep();
+      if(view!=='stroje'){view='stroje';try{history.replaceState(null,'','#stroje')}catch(_){}}navAnim=true;
+      change(`Nový stroj ${o.name} (${o.site})`,st=>{st.mach.push(Object.assign({id:nid,at,by,off:false},o));if(h!=null&&okDate(hd))st.mread.push({id:nid+'r',m:nid,d:hd,h,by})});window.scrollTo(0,0);toast('Stroj přidán – teď mu nastavte plán servisu')}})}
+
+function mxBulkDlg(){openDlg(`<div class="hd"><h3>Hromadně přidat stroje</h3><p class="mut" style="margin:4px 0 0">Vložte seznam, třeba zkopírovaný z Excelu. Na každém řádku jeden stroj.</p></div>
+  <div class="bd"><form id="mxBF" autocomplete="off"><div class="row2"><div class="f"><label for="mxBS">Ekovar *</label><input id="mxBS" list="mxSL2" required maxlength="60" value="${esc(mxF.site)}" placeholder="např. Deza Valašské Meziříčí"><datalist id="mxSL2">${mxSites().filter(Boolean).map(s=>`<option value="${esc(s)}">`).join('')}</datalist></div><div class="f"><label for="mxBA">Zařízení / zázemí</label><input id="mxBA" maxlength="60" placeholder="pro všechny řádky"></div></div>
+   <div class="f"><label for="mxBT">Stroje</label><textarea id="mxBT" rows="7" placeholder="Kompresor GA160+; K-01; Atlas Copco; 5415&#10;Dmychadlo 1; D-01; ; 12030&#10;Chladicí sušička"></textarea><span class="mut mx-small">Sloupce: <b>název; číslo pozice; typ; motohodiny</b>. Stačí jen název. Oddělovat jde středníkem nebo tabulátorem (z Excelu).</span></div>
+   <div class="mx-bp" id="mxBP"></div>
+   <div class="act"><button type="button" class="btn" data-close>Zrušit</button><button class="btn pri" id="mxBGo">Přidat</button></div></form></div>`,ov=>{
+    const q=s=>ov.querySelector(s),parse=()=>q('#mxBT').value.split(/\r?\n/).map(l=>l.split(/\t|;/).map(x=>x.trim())).filter(c=>c[0]).map(c=>({name:c[0].slice(0,80),tag:(c[1]||'').slice(0,40),type:(c[2]||'').slice(0,60),h:mxNum(c[3])}));
+    const upd=()=>{const L=parse();q('#mxBGo').textContent=L.length?`Přidat ${L.length} ${plural(L.length,'stroj','stroje','strojů')}`:'Přidat';q('#mxBP').innerHTML=L.slice(0,8).map(x=>`<span class="tag">${esc(x.name)}${x.tag?' · '+esc(x.tag):''}${x.h!=null&&!Number.isNaN(x.h)?' · '+mxN(x.h)+' MTH':''}</span>`).join('')+(L.length>8?`<span class="tag">+ ${L.length-8} dalších</span>`:'')};
+    q('#mxBT').oninput=upd;upd();
+    q('#mxBF').onsubmit=e=>{e.preventDefault();const L=parse(),site=q('#mxBS').value.trim(),area=q('#mxBA').value.trim();if(!site||!L.length){toast('Vyplňte ekovar a aspoň jeden stroj.');return}
+      const at=new Date().toISOString(),by=meId()||'',d=today(),ids=L.map(()=>rid());closeDlg();mxF.site=site;mxF.st='';mxF.q='';mxKeep();sub.stroje='stroje';mxSel=null;navAnim=true;
+      change(`Přidáno ${L.length} ${plural(L.length,'stroj','stroje','strojů')} (${site})`,st=>{L.forEach((x,i)=>{st.mach.push({id:ids[i],at,by,site,area,name:x.name,tag:x.tag,type:x.type,sn:'',maker:'',year:'',resp:'',remind:0,note:'',off:false});if(x.h!=null&&!Number.isNaN(x.h))st.mread.push({id:ids[i]+'r',m:ids[i],d,h:x.h,by})})});toast(`Přidáno ${L.length} ${plural(L.length,'stroj','stroje','strojů')}`)}})}
+
+function mxReadDlg(mid,site0){const one=mid?mxM(mid):null;if(!S.mach.length)return toast('Nejdřív přidejte stroj.');const sites=mxSites().filter(s=>S.mach.some(m=>!m.off&&(m.site||'')===s));
+  let site=one?'':(site0!=null&&sites.includes(site0)?site0:sites.includes(mxF.site)?mxF.site:sites[0]||'');
+  const rowsFor=s=>{const ms=one?[one]:S.mach.filter(m=>!m.off&&(m.site||'')===s).sort(mxSort);let la=null;
+    return ms.map(m=>{const c=mxCur(m.id),hd=!one&&(m.area||'')!==la?`<div class="mx-rdh">${ic('pin','s')}${esc(m.area||'Ostatní')}</div>`:'';la=m.area||'';
+      return `${hd}<div class="mx-rdr"><span class="g"><b>${esc(m.name)}</b>${m.tag?`<small>${esc(m.tag)}</small>`:''}<small>${c?`naposledy <b>${mxN(c.h)}</b> · ${mxD(c.d)}`:'zatím bez odečtu'}</small></span><input type="text" inputmode="decimal" autocomplete="off" data-rdm="${m.id}" aria-label="Motohodiny – ${esc(m.name)}" placeholder="${c?esc(mxN(c.h)):'MTH'}"><span class="mx-rdw" data-rdw="${m.id}"></span></div>`}).join('')||'<div class="empty">Na tomto ekovaru nejsou stroje v provozu.</div>'};
+  openDlg(`<div class="hd"><h3>Zapsat motohodiny</h3><p class="mut" style="margin:4px 0 0">${one?`${esc(one.name)} · ${esc(mxPlace(one))}`:'Opište, co ukazují počítadla. Prázdné řádky se přeskočí.'}</p></div>
+   <div class="bd"><form id="mxRF" autocomplete="off"><div class="${one?'':'row2'}"><div class="f"><label for="mxRD">Datum odečtu</label><input type="date" id="mxRD" value="${today()}" max="${today()}" required></div>${one?'':`<div class="f"><label for="mxRS">Ekovar</label><select id="mxRS">${sites.map(s=>`<option value="${esc(s)}" ${s===site?'selected':''}>${esc(s||'Bez ekovaru')}</option>`).join('')}</select></div>`}</div>
+   <div class="mx-rd" id="mxRL">${rowsFor(site)}</div>${one?`<div class="f"><label for="mxRN">Poznámka (nepovinné)</label><input id="mxRN" maxlength="140" placeholder="např. po opravě, nové počítadlo"></div>`:''}
+   <p class="mx-rdmsg" id="mxRM" role="status"></p>
+   <div class="act"><button type="button" class="btn" data-close>Zrušit</button><button class="btn pri" id="mxRGo">${ic('check','s')}Uložit</button></div></form></div>`,ov=>{
+    const q=s=>ov.querySelector(s);let sure=false;
+    const chk=()=>{const d=q('#mxRD').value;let n=0,low=0,nan=0;
+      for(const i of ov.querySelectorAll('[data-rdm]')){const id=i.dataset.rdm,v=mxNum(i.value),w=ov.querySelector(`[data-rdw="${id}"]`),c=okDate(d)?mxCurBefore(id,d):null;i.classList.remove('bad','warn');w.className='mx-rdw';let t='';
+        if(v===null){}else if(Number.isNaN(v)){t='není číslo';i.classList.add('bad');w.classList.add('bad');nan++}
+        else{n++;if(c&&v<c.h){t=`menší než minule (${mxN(c.h)})`;i.classList.add('bad');w.classList.add('bad');low++}else if(c){const dd=Math.max(1,diffDays(c.d,d)),dh=v-c.h;if(dh>24*dd+.5){t=`+${mxN(dh)} za ${dd} ${plural(dd,'den','dny','dní')} – víc než 24 h denně, překlep?`;i.classList.add('warn');w.classList.add('warn')}else if(dh===0&&diffDays(c.d,d)>=1){t='+0 MTH – stroj stojí?';i.classList.add('warn');w.classList.add('warn')}else t=`+${mxN(dh)} MTH`}else t='první odečet'}
+        w.textContent=t}
+      q('#mxRGo').innerHTML=`${ic('check','s')}${n?`Uložit ${n} ${plural(n,'odečet','odečty','odečtů')}`:'Uložit'}`;return{n,low,nan}};
+    ov.addEventListener('input',e=>{if(e.target.matches('[data-rdm],#mxRD')){sure=false;q('#mxRM').textContent='';chk()}});
+    ov.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-rdm]')){e.preventDefault();const all=[...ov.querySelectorAll('[data-rdm]')],i=all.indexOf(e.target);if(all[i+1])all[i+1].focus();else q('#mxRGo').focus()}});
+    if(q('#mxRS'))q('#mxRS').onchange=()=>{q('#mxRL').innerHTML=rowsFor(q('#mxRS').value);sure=false;chk()};
+    chk();
+    q('#mxRF').onsubmit=e=>{e.preventDefault();const d=q('#mxRD').value;if(!okDate(d)||d>today()){q('#mxRM').textContent='Zkontrolujte datum.';return}const{n,low,nan}=chk();
+      if(nan){q('#mxRM').textContent='Opravte hodnoty označené červeně.';return}if(!n){q('#mxRM').textContent='Vyplňte aspoň jednu hodnotu.';return}
+      if(low&&!sure){sure=true;q('#mxRM').innerHTML=`${ic('alert','s')} Některá hodnota je menší než minulý odečet. Pokud bylo počítadlo vyměněné, klikněte na Uložit ještě jednou.`;return}
+      const by=meId()||'',at=new Date().toISOString(),note=one?q('#mxRN').value.trim():'',L=[];
+      for(const i of ov.querySelectorAll('[data-rdm]')){const v=mxNum(i.value);if(v!=null&&!Number.isNaN(v))L.push(Object.assign({id:rid(),m:i.dataset.rdm,d,h:v,by},note?{n:note}:{}))}
+      const fn=st=>{for(const r of L)st.mread.push(clone(r));mxThin(st)},notes=mxTrans(fn,L.map(r=>r.m));closeDlg();
+      change(L.length===1?`Odečet ${mxN(L[0].h)} MTH – ${mxM(L[0].m)?.name||''}`:`Odečet motohodin – ${L.length} strojů${one?'':' ('+(q('#mxRS')?.value||'')+')'}`,fn,notes);
+      toast(notes.length?`Uloženo · pozor, ${notes.length} ${plural(notes.length,'servis se blíží nebo propadl','servisy se blíží nebo propadly','servisů se blíží nebo propadlo')}`:`${L.length===1?'Odečet uložen':'Uloženo '+L.length+' odečtů'}`)}})}
+
+function mxFaultDlg(o){o=o||{};if(!S.mach.length)return toast('Nejdřív přidejte stroj.');const f=o.id?S.mfault.find(x=>x.id===o.id):null;if(o.id&&!f)return;
+  let mid=f?f.m:o.m||'';const fixedM=mid&&mxM(mid)?mxM(mid):null;if(!fixedM)mid=mxSel&&mxM(mxSel)?mxSel:'';const me=meId();
+  openDlg(`<div class="hd"><h3>${f?'Upravit závadu':'Nahlásit závadu'}</h3><p class="mut" style="margin:4px 0 0">${f?'':'Co je potřeba opravit nebo upravit. Kolegové dostanou upozornění.'}</p></div>
+  <div class="bd"><form id="mxXF" autocomplete="off">
+   ${fixedM?mxFixed(fixedM):`<div class="f"><label for="mxXM">Stroj</label><select id="mxXM" required>${mid?'':'<option value="">Vyberte stroj…</option>'}${mxSelHtml(mid)}</select></div>`}
+   <div class="row2"><div class="f"><label for="mxXD">Zjištěno</label><input type="date" id="mxXD" value="${f?.d||today()}" max="${today()}" required></div><div class="f"><label for="mxXB">Kdo našel</label><select id="mxXB">${mxPeople(f?f.by:me,P(f?f.by:me)?null:'—')}</select></div></div>
+   <div class="f"><label>Závažnost</label>${mxPrioSeg(+(f?.prio)||1)}</div>
+   <div class="f"><label for="mxXT">Co je špatně *</label><textarea id="mxXT" required maxlength="800" placeholder="např. netěsní olejová hadice u kondenzátoru, kape olej">${esc(f?.text||o.text||'')}</textarea></div>
+   ${f?`<div class="f"><label for="mxXS">Stav</label><select id="mxXS">${[['open','Otevřená'],['wip','Řeší se'],['done','Opravená']].map(([k,l])=>`<option value="${k}" ${f.st===k?'selected':''}>${l}</option>`).join('')}</select></div>${f.st==='done'?`<div class="f"><label for="mxXFx">Jak se opravila</label><textarea id="mxXFx" maxlength="800">${esc(f.fixText||'')}</textarea></div>`:''}`:''}
+   <p class="mx-rdmsg" id="mxXM2" role="status"></p>
+   <div class="act">${f?`<button type="button" class="btn dang" id="mxXDel" style="margin-right:auto">${ic('x','s')}Smazat</button>`:''}<button type="button" class="btn" data-close>Zrušit</button><button class="btn pri">${ic('check','s')}${f?'Uložit':'Nahlásit'}</button></div></form></div>`,ov=>{
+    const q=s=>ov.querySelector(s);mxSegs(ov);
+    if(q('#mxXDel'))q('#mxXDel').onclick=()=>{const b=q('#mxXDel');if(!b.dataset.sure){b.dataset.sure=1;b.innerHTML=`${ic('x','s')}Opravdu smazat?`;return}closeDlg();change(`Smazána závada – ${mxM(f.m)?.name||''}`,st=>{st.mfault=st.mfault.filter(x=>x.id!==f.id)});toast('Závada smazána')};
+    q('#mxXF').onsubmit=e=>{e.preventDefault();const id=fixedM?fixedM.id:q('#mxXM').value,m=mxM(id);if(!m){q('#mxXM2').textContent='Vyberte stroj.';return}
+      const d=q('#mxXD').value,by=q('#mxXB').value||me||'',text=q('#mxXT').value.trim(),prio=+(q('[data-prio][aria-pressed=true]')?.dataset.prio||1);if(!text||!okDate(d))return;
+      if(f){const s=q('#mxXS').value,fxT=q('#mxXFx')?q('#mxXFx').value.trim():f.fixText||'',at=new Date().toISOString();closeDlg();
+        change(`Upravena závada – ${m.name}`,st=>{const x=st.mfault.find(y=>y.id===f.id);if(!x)return;Object.assign(x,{m:id,d,by,text,prio,st:s});if(s==='done'){if(!x.fixD)x.fixD=today();if(!x.fixBy)x.fixBy=me||'';x.fixText=fxT;if(!x.fixAt)x.fixAt=at}else if(s==='wip'&&!x.wipBy)x.wipBy=me||''});toast('Uloženo');return}
+      const fid=rid(),at=new Date().toISOString();closeDlg();
+      change(`Nahlášena závada – ${m.name}`,st=>{st.mfault.push({id:fid,m:id,d,by,text,prio,st:'open',at})},[{to:S.people.map(x=>x.id),kind:'stroje',title:(prio===3?'Kritická závada: ':'Nová závada: ')+m.name,body:`${text}${m.site?' · '+m.site:''} (nahlásil ${mxWho(by)})`,url:'#stroje/zavady',tag:'mf'+fid}]);toast('Závada nahlášena – kolegové dostanou upozornění')}})}
+
+function mxRenDlg(site,area){const isA=area!=null;
+  openDlg(`<div class="hd"><h3>${isA?'Přejmenovat zařízení / zázemí':'Přejmenovat ekovar'}</h3><p class="mut" style="margin:4px 0 0">Změní se u všech strojů${isA?` v „${esc(area)}“ (${esc(site||'bez ekovaru')})`:` na „${esc(site)}“`}.</p></div>
+  <div class="bd"><form id="mxNF" autocomplete="off"><div class="f"><label for="mxNN">Nový název</label><input id="mxNN" required maxlength="60" value="${esc(isA?area:site)}"></div><div class="act"><button type="button" class="btn" data-close>Zrušit</button><button class="btn pri">Přejmenovat</button></div></form></div>`,ov=>{
+    ov.querySelector('#mxNF').onsubmit=e=>{e.preventDefault();const n=ov.querySelector('#mxNN').value.trim();if(!n)return;closeDlg();if(!isA&&mxF.site===site){mxF.site=n;mxKeep()}
+      change(isA?`Přejmenováno ${area} → ${n}`:`Přejmenován ekovar ${site} → ${n}`,st=>{for(const m of st.mach)if((m.site||'')===site&&(!isA||(m.area||'')===area)){if(isA)m.area=n;else m.site=n}});toast('Přejmenováno')}})}
+
+/* ---- PDF karta stroje ---- */
+async function mxPdf(id){const m=mxM(id);if(!m)return;
+  try{if(!window.pdfMake||!pdfMake.createPdf)throw new Error('Knihovna pro PDF se ještě nenačetla, zkuste to za chvíli.');
+    const st=mxMStat(id),a=mxPts(id),c=a[a.length-1],rt=mxRate(id,a),title=S.settings.title||'Pohotovost';
+    const H=t=>({text:t,bold:true,color:'#5d6578',fontSize:8}),kv=(k,v)=>({stack:[{text:k,fontSize:7.5,color:'#5d6578'},{text:v||'—',bold:true,fontSize:10}]}),sec=t=>({text:t,fontSize:12,bold:true,color:'#1631d9',margin:[0,14,0,6]});
+    const lay={hLineWidth:(i,n)=>i===1?.8:.3,vLineWidth:()=>0,hLineColor:i=>i===1?'#1631d9':'#dfe4f2',paddingTop:()=>3,paddingBottom:()=>3,paddingLeft:()=>4,paddingRight:()=>4};
+    const content=[{table:{widths:['*','auto'],body:[[{stack:[{text:'Karta stroje',fontSize:17,bold:true,color:'#ffffff'},{text:`${m.name}${m.tag?' · '+m.tag:''}`,color:'#c9d6ff',fontSize:10,margin:[0,2,0,0]}],fillColor:'#1631d9',margin:[12,10,8,10]},{stack:[{text:c?mxN(c.h)+' MTH':'— MTH',fontSize:15,bold:true,color:'#ffffff',alignment:'right'},{text:c?'odečet '+fmt(c.d):'bez odečtu',color:'#c9d6ff',fontSize:8.5,alignment:'right'}],fillColor:'#1631d9',margin:[8,10,12,10]}]]},layout:'noBorders'},
+      {columns:[kv('Ekovar',m.site),kv('Zařízení / zázemí',m.area),kv('Typ / model',m.type),kv('Výrobní číslo',m.sn)],margin:[0,12,0,6]},
+      {columns:[kv('Výrobce',m.maker),kv('Rok výroby / instalace',m.year),kv('Zodpovědný',m.resp&&P(m.resp)?pname(m.resp):'celý tým'),kv('Průměr',rt?mxN(rt)+' MTH/den':'—')],margin:[0,0,0,4]}];
+    if(m.note)content.push({text:m.note,fontSize:8.5,color:'#5a6275',margin:[0,4,0,0]});
+    if((m.ct||[]).length)content.push({text:'Kontakty: '+m.ct.map(c=>[c.n,c.t,c.e].filter(Boolean).join(' ')).join(' · '),fontSize:8.5,color:'#1631d9',margin:[0,4,0,0]});
+    content.push(sec('Plány servisu'));
+    content.push(st.ps.length?{table:{headerRows:1,widths:['*',90,70,'*',52],body:[[H('Činnost'),H('Interval'),H('Naposledy'),H('Příště'),H('Stav')]].concat(st.ps.map(r=>[{text:r.p.name,bold:true},mxPerTxt(r.p),`${r.p.ld?fmt(r.p.ld):'—'}${mxHas(r.p.lh)?'\n'+mxN(r.p.lh)+' MTH':''}`,mxDue(r).join('\n')||'—',{text:MXSS[r.st],color:r.st==='over'?'#c2261d':r.st==='soon'?'#a86b00':'#0f8a64',bold:true}]))},layout:lay,fontSize:8.5}:{text:'Bez plánu servisu.',color:'#5a6275'});
+    const fo=S.mfault.filter(f=>f.m===id&&f.st!=='done');if(fo.length){content.push(sec('Otevřené závady'));content.push({table:{headerRows:1,widths:[60,52,'*',70],body:[[H('Zjištěno'),H('Závažnost'),H('Popis'),H('Nahlásil')]].concat(fo.map(f=>[fmt(f.d),(MXPR[f.prio]||MXPR[1])[0],f.text,mxWho(f.by)]))},layout:lay,fontSize:8.5})}
+    const sv=S.msvc.filter(s=>s.m===id).sort((x,y)=>y.d.localeCompare(x.d));content.push(sec('Historie prací'));
+    content.push(sv.length?{table:{headerRows:1,widths:[56,48,58,'*',70],body:[[H('Datum'),H('MTH'),H('Druh'),H('Co se dělalo'),H('Kdo')]].concat(sv.slice(0,80).map(s=>[fmt(s.d),mxHas(s.h)?mxN(s.h):'',MXK[s.k]||'',{stack:[s.text||'',...(s.used&&s.used.length?[{text:'Ze skladu: '+mxPartsTxt(s.used),color:'#5a6275',fontSize:7.5}]:[]),...(s.parts?[{text:'Díly: '+s.parts,color:'#5a6275',fontSize:7.5}]:[]),...(s.ck&&s.ck.length?[{text:`Kontrolní body ${s.ck.filter(c=>c.ok).length}/${s.ck.length}`+(s.ck.some(c=>!c.ok)?' – vynecháno: '+s.ck.filter(c=>!c.ok).map(c=>c.t).join(', '):''),color:'#5a6275',fontSize:7.5}]:[])]},mxWho(s.by)]))},layout:lay,fontSize:8.5}:{text:'Zatím bez záznamu.',color:'#5a6275'});
+    const rd=a.slice().reverse().slice(0,24);if(rd.length){content.push(sec('Odečty motohodin'));content.push({table:{headerRows:1,widths:[70,70,60,'*'],body:[[H('Datum'),H('MTH'),H('Rozdíl'),H('Zapsal')]].concat(rd.map((x,i)=>{const pv=rd[i+1];return[fmt(x.d),{text:mxN(x.h),bold:true},pv?(x.h-pv.h>=0?'+':'')+mxN(x.h-pv.h):'',x.s?(MXK[x.s.k]||'Servis')+' · '+mxWho(x.s.by):mxWho(x.r.by)]}))},layout:lay,fontSize:8.5})}
+    const dd={pageSize:'A4',pageMargins:[30,26,30,34],content,defaultStyle:{fontSize:9,color:'#0b0f1a'},footer:(pg,n)=>({columns:[{text:`${title} · karta stroje ${m.name} · vytvořeno ${new Date().toLocaleString('cs-CZ')}`,fontSize:7,color:'#8890a5'},{text:`${pg}/${n}`,alignment:'right',fontSize:7,color:'#8890a5'}],margin:[30,12,30,0]}),info:{title:`Karta stroje ${m.name}`}};
+    const blob=await new Promise((res,rej)=>{try{pdfMake.createPdf(dd).getBlob(res)}catch(e){rej(e)}});await saveFile(`Karta stroje ${cleanName(m.name)}.pdf`,blob);toast('PDF karta stažena')}
+  catch(e){console.warn(e);toast(e.message||'PDF se nepodařilo vytvořit.')}}
+
+/* ---- připomínky do plánu (posílá robot) ---- */
+/* ---- ovládání ---- */
+document.addEventListener('click',e=>{if(e.target.closest('[data-subv^="stroje|"],#tabs [data-v="stroje"],#bnav [data-v="stroje"]'))mxSel=null},true);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-mx]');if(!t)return;const a=t.dataset.mx,A=t.dataset.a??'',B=t.dataset.b??'';
+  if(isViewer())return;
+  const show=()=>{sub.stroje='stroje';if(view!=='stroje'){go('stroje')}else{navAnim=true;render();window.scrollTo(0,0)}};
+  switch(a){
+    case'open':mxSel=A;mxTab='servis';show();break;
+    case'home':mxSel=null;sub.stroje='prehled';go('stroje');break;
+    case'back':mxSel=null;navAnim=true;render();window.scrollTo(0,0);break;
+    case'site':mxF.site=A;mxF.st='';mxF.q='';mxKeep();mxSel=null;show();break;
+    case'tab':mxTab=A;render();break;
+    case'mst':mxF.st=A;if(t.dataset.all){mxF.site='';mxSel=null;show()}else render();break;
+    case'fst':mxFF.st=A;render();break;
+    case'add':mxMachDlg();break;case'edit':mxMachDlg(A);break;case'bulk':mxBulkDlg();break;
+    case'read':mxReadDlg(null,sub.stroje==='stroje'?mxF.site:undefined);break;case'read1':mxReadDlg(A);break;
+    case'svc':mxSvcDlg({m:A,p:B});break;case'esvc':mxSvcDlg({id:A});break;case'fix':mxSvcDlg({fix:A});break;
+    case'plan':mxPlanDlg(A,B);break;
+    case'flt':mxFaultDlg({m:A,text:t.dataset.t==='idle'?'Stroj stojí – motohodiny se nehýbou. ':''});break;
+    case'sst':mxSF.st=A;render();break;
+    case'part':mxPartDlg(A);break;
+    case'mv':mxMoveDlg(A,B);break;
+    case'idleok':{const m=mxM(A);if(!m)break;change(`${m.name} je odstavený – v pořádku`,st=>{const x=st.mach.find(y=>y.id===A);if(x)x.idleOk=B});toast('Zapsáno – stroj je odstavený');break}case'eflt':mxFaultDlg({id:A});break;
+    case'wip':{const me=meId(),f=S.mfault.find(x=>x.id===A);if(!f)break;change(`${me?short(me):'Někdo'} řeší závadu – ${mxM(f.m)?.name||''}`,st=>{const x=st.mfault.find(y=>y.id===A);if(x&&x.st!=='done'){x.st='wip';x.wipBy=me||''}});toast('Označeno – řešíte to vy');break}
+    case'ren':mxRenDlg(A);break;case'rena':mxRenDlg(A,B);break;
+    case'delr':{const r=S.mread.find(x=>x.id===A);if(!r)break;change(`Smazán odečet ${mxN(r.h)} MTH – ${mxM(r.m)?.name||''}`,st=>{st.mread=st.mread.filter(x=>x.id!==A)});toast('Odečet smazán – jde vrátit tlačítkem Zpět');break}
+    case'pdf':mxPdf(A);break;
+  }});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='mxSQ'){mxSF.q=t.value;const l=$('#mxStL');if(l)l.innerHTML=mxStockHtml();return}if(t.id==='mxQ'){mxF.q=t.value;const l=$('#mxL');if(l)l.innerHTML=mxListHtml()}else if(t.id==='mxLQ'){mxLF.q=t.value;const l=$('#mxLL');if(l)l.innerHTML=mxLogHtml()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='mxSite'){mxF.site=t.value;mxKeep();render()}else if(t.id==='mxFS'){mxFF.site=t.value;render()}else if(t.id==='mxLS'){mxLF.site=t.value;mxKeep();const l=$('#mxLL');if(l)l.innerHTML=mxLogHtml()}else if(t.id==='mxLK'){mxLF.k=t.value;const l=$('#mxLL');if(l)l.innerHTML=mxLogHtml()}});
+
+function dataSizeHtml(){let n=0;try{n=new Blob([JSON.stringify(S)]).size}catch(e){}const kb=Math.round(n/1024),pct=Math.min(100,Math.round(n/1048576*100)),cl=pct>=80?'c':pct>=60?'hl':'ok';return `<p class="mut mx-size">Velikost dat: <b>${kb} kB</b> z 1 024 kB <span class="tag ${cl}">${pct} %</span><span class="mx-sbar" style="margin-top:8px"><i class="${pct>=80?'over':pct>=60?'soon':'ok'}" style="flex:0 0 ${Math.max(1,pct)}%"></i></span>${pct>=60?'Data se blíží limitu databáze – ozvěte se, upravíme ukládání.':''}</p>`}
+/* ---- doplňky: služba, sklad, kontrolní body, kontakty, stojící stroje ---- */
+const MXUN=['ks','l','kg','m','bal'];
+const MXMV={in:'Naskladněno',out:'Vydáno',inv:'Inventura',svc:'Spotřeba při servisu'};
+let mxSF={q:'',st:''};
+const mxR2=n=>Math.round(n*100)/100;
+const mxPart=id=>S.mparts.find(x=>x.id===id);
+const mxLow=p=>+p.qty<=0||(mxHas(p.min)&&+p.qty<=+p.min);
+const mxQty=(q,p)=>`${mxN(q)} ${p&&p.unit||'ks'}`;
+const mxRespTxt=r=>r==='@duty'?'kdo má zrovna službu':P(r)?short(r):'';
+const mxDutyOn=w=>{const p=duty(isWork(w)?addDays(w,-1):w);return P(p)?p:null};
+function mxDutyNow(){const n=nowInfo();return n&&P(n.p)?n.p:null}
+function mxMiss(parts){return(parts||[]).map(x=>({x,p:mxPart(x.p)})).filter(o=>o.p&&+o.p.qty<+o.x.q)}
+function mxPartsTxt(parts){return(parts||[]).map(x=>{const p=mxPart(x.p);return p?`${p.name} ${mxQty(x.q,p)}`:''}).filter(Boolean).join(', ')}
+function mxTrimStock(st){if(st.mstock.length>900)st.mstock=st.mstock.slice(-800)}
+function mxApplyUse(st,x,old){for(const u of old||[]){const p=st.mparts.find(y=>y.id===u.p);if(p)p.qty=mxR2(+p.qty+ +u.q)}
+  st.mstock=st.mstock.filter(v=>v.sv!==x.id);
+  (x.used||[]).forEach((u,i)=>{const p=st.mparts.find(y=>y.id===u.p);if(!p)return;p.qty=mxR2(+p.qty-+u.q);st.mstock.push({id:x.id+'u'+i,p:u.p,d:x.d,q:-u.q,k:'svc',by:x.by||'',sv:x.id,m:x.m})});
+  mxTrimStock(st)}
+
+/* ---- stojí stroj? ---- */
+function mxIdle(id){const m=mxM(id);if(!m||m.off)return null;const a=mxPts(id);if(a.length<2)return null;const L=a[a.length-1];let i=a.length-1;while(i>0&&a[i-1].h===L.h)i--;if(i===a.length-1)return null;
+  const E=a[i],days=diffDays(E.d,L.d);if(days<2)return null;const rt=mxRate(id,a.slice(0,i+1));if(!rt||rt<.5||m.idleOk===E.d)return null;return{since:E.d,last:L.d,h:L.h,days}}
+function mxIdleBox(m){const i=mxIdle(m.id);return i?`<div class="mx-idle">${ic('alert','s')}<span><b>Stojí stroj?</b> Motohodiny se od ${mxD(i.since)} nepohnuly (${mxN(i.h)} MTH, ${i.days} ${plural(i.days,'den','dny','dní')}).</span><span class="mx-idla"><button class="btn sm" data-mx="idleok" data-a="${m.id}" data-b="${i.since}">${ic('check','s')}Je odstavený, v pořádku</button><button class="btn sm" data-mx="flt" data-a="${m.id}" data-t="idle">${ic('alert','s')}Nahlásit závadu</button></span></div>`:''}
+
+/* ---- servisy a služba ---- */
+function mxForStint(a,end){const out=[];for(const r of mxAll()){if(r.st==='na')continue;if(r.st==='over'||(r.nd&&r.nd<end)||(r.est&&r.est<end))out.push(r)}return out.sort(mxByUrg)}
+function mxHeroRow(x){if(!x||!S.mach||!S.mach.length)return'';const L=mxForStint(x.a,x.end);if(!L.length)return'';
+  return `<button type="button" class="mec-row mx-hr" data-mx="home">${ic('wrench')}<div><b>${x.cur?'Ve vaší službě':'V příští službě'}: ${L.length} ${plural(L.length,'servis','servisy','servisů')}</b><span>${esc(L.slice(0,2).map(r=>`${r.m.name} – ${r.p.name}`).join(', '))}${L.length>2?' a další':''}</span></div></button>`}
+function mxDutyBox(){const n=nowInfo();if(!n||!P(n.p))return{html:'',set:new Set(),p:null};const L=mxForStint(n.a,n.end),me=meId();
+  return{p:n.p,set:new Set(L.map(r=>r.p.id)),html:`<div class="card mx-duty">${av(n.p)}<div class="g"><small>Teď má službu</small><b>${esc(short(n.p))}${n.p===me?' <span class="tag me">vy</span>':''}</b><span>předávka ${whenT(n.end)} · ${L.length?`<b>${L.length} ${plural(L.length,'servis','servisy','servisů')}</b> do konce služby`:'do konce služby žádný servis'}</span></div></div>`}}
+
+/* ---- karty na přehledu ---- */
+function mxIdleCard(){const idle=S.mach.map(m=>({m,i:mxIdle(m.id)})).filter(x=>x.i);let h='';
+  if(idle.length)h+=`<div class="card"><div class="cardh"><h3>${ic('gauge')}Stojí stroje?</h3><span class="tag hl">${idle.length}</span></div><div class="list">${idle.map(({m,i})=>`<div class="li mx-idl"><span class="g"><button type="button" class="lnk" data-mx="open" data-a="${m.id}">${esc(m.name)}</button><span class="mut mx-pl">${esc(mxPlace(m))}</span><span class="mx-dt">motohodiny stojí na ${mxN(i.h)} od ${mxD(i.since)} (${i.days} ${plural(i.days,'den','dny','dní')})</span></span><span class="acts"><button class="btn sm" data-mx="idleok" data-a="${m.id}" data-b="${i.since}">Je odstavený</button><button class="btn sm" data-mx="flt" data-a="${m.id}" data-t="idle">Závada</button></span></div>`).join('')}</div></div>`;
+  return h}
+function mxLowCard(){const low=S.mparts.filter(mxLow).sort((a,b)=>a.name.localeCompare(b.name,'cs'));let h='';
+  if(low.length)h+=`<div class="card"><div class="cardh"><h3>${ic('box')}Dochází ve skladu</h3><span class="tag c">${low.length}</span></div><div class="list">${low.slice(0,6).map(p=>mxPartRow(p,true)).join('')}</div>${low.length>6?`<p style="margin:12px 0 0"><button class="btn sm" data-subv="stroje|sklad">Celý sklad</button></p>`:''}</div>`;
+  return h}
+
+/* ---- sklad ---- */
+function vMxStock(){const nl=S.mparts.filter(mxLow).length;
+  return `<div class="card mx-tool"><div class="mx-tb"><input id="mxSQ" type="search" value="${esc(mxSF.q)}" placeholder="Hledat díl, objednací číslo, umístění…" autocomplete="off" aria-label="Hledat díl"><div class="seg mx-seg" role="group" aria-label="Filtr skladu">${[['',`Vše (${S.mparts.length})`],['low',`Dochází (${nl})`]].map(([k,l])=>`<button type="button" data-mx="sst" data-a="${k}" aria-pressed="${mxSF.st===k}">${l}</button>`).join('')}</div></div>
+   <div class="mx-tba"><button class="btn pri" data-mx="mv" data-b="in">${ic('plus','s')}Naskladnit</button><button class="btn" data-mx="mv" data-b="out">${ic('box','s')}Vydat</button><button class="btn" data-mx="part">${ic('plus','s')}Nový díl</button></div></div>
+   <div class="card"><div class="list" id="mxStL">${mxStockHtml()}</div></div>`}
+function mxStockHtml(){if(!S.mparts.length)return `<div class="empty">${ic('box')}<br>Sklad je zatím prázdný. Přidejte díly, které na stroje držíte – filtry, oleje, řemeny.<br>Aplikace pak hlídá, kdy dochází, a při servisu je sama odečte.</div>`;
+  const T=fold(mxSF.q).split(/\s+/).filter(Boolean),L=S.mparts.filter(p=>(!mxSF.st||mxLow(p))&&(!T.length||T.every(w=>fold([p.name,p.code,p.loc,p.note].join(' ')).includes(w)))).sort((a,b)=>(mxLow(b)?1:0)-(mxLow(a)?1:0)||a.name.localeCompare(b.name,'cs'));
+  return L.map(p=>mxPartRow(p)).join('')||`<div class="empty">Nic takového ve skladu není.</div>`}
+function mxPartRow(p,mini){const zero=+p.qty<=0,low=mxLow(p),u=[...new Set(S.mplan.filter(pl=>(pl.parts||[]).some(x=>x.p===p.id)).map(pl=>mxM(pl.m)?.name).filter(Boolean))];
+  const sub=[p.code,p.loc,u.length?'pro '+u.slice(0,3).join(', ')+(u.length>3?' a další':''):''].filter(Boolean).map(esc).join(' · ');
+  return `<div class="li mx-part ${zero?'zero':low?'low':''}${mini?' mini':''}"><span class="g"><b>${esc(p.name)}</b>${sub?`<span class="mut mx-pl">${sub}</span>`:''}</span>
+   <span class="mx-qty"><b>${mxN(p.qty)}</b><small>${esc(p.unit||'ks')}</small>${mxHas(p.min)?`<em>min. ${mxN(p.min)}</em>`:''}</span>
+   <span class="mx-pst">${+p.qty<0?'<span class="tag c">Zkontrolovat stav</span>':zero?'<span class="tag c">Není skladem</span>':low?'<span class="tag hl">Dochází</span>':''}</span>
+   <span class="acts">${mini?`<button class="btn sm" data-mx="mv" data-a="${p.id}" data-b="in">${ic('plus','s')}Naskladnit</button>`:`<button class="btn sm icon mx-pm" data-mx="mv" data-a="${p.id}" data-b="out" aria-label="Vydat ${esc(p.name)}" title="Vydat">−</button><button class="btn sm icon mx-pm" data-mx="mv" data-a="${p.id}" data-b="in" aria-label="Naskladnit ${esc(p.name)}" title="Naskladnit">+</button><button class="btn sm icon" data-mx="part" data-a="${p.id}" aria-label="Upravit ${esc(p.name)}" title="Upravit">${ic('set','s')}</button>`}</span></div>`}
+function mxPartDlg(id){const p=id?mxPart(id):null;if(id&&!p)return;const mv=p?S.mstock.filter(v=>v.p===id).slice(-12).reverse():[];
+  openDlg(`<div class="hd"><h3>${p?'Upravit díl':'Nový díl do skladu'}</h3><p class="mut" style="margin:4px 0 0">${p?`Skladem ${esc(mxQty(p.qty,p))}`:'Filtr, olej, řemen, těsnění… Při servisu se pak sám odečte.'}</p></div>
+  <div class="bd"><form id="mxQF" autocomplete="off">
+   <div class="f"><label for="mxQN">Název *</label><input id="mxQN" required maxlength="80" value="${esc(p?.name||'')}" placeholder="např. Olejový filtr GA160"></div>
+   <div class="row2"><div class="f"><label for="mxQC">Objednací číslo</label><input id="mxQC" maxlength="60" value="${esc(p?.code||'')}" placeholder="např. 1613610590"></div><div class="f"><label for="mxQU">Jednotka</label><select id="mxQU">${MXUN.map(u=>`<option ${(p?.unit||'ks')===u?'selected':''}>${u}</option>`).join('')}</select></div></div>
+   <div class="row2">${p?'':`<div class="f"><label for="mxQQ">Skladem teď</label><input id="mxQQ" type="text" inputmode="decimal" placeholder="0"></div>`}<div class="f"><label for="mxQM">Upozornit, když klesne na</label><input id="mxQM" type="text" inputmode="decimal" value="${p&&mxHas(p.min)?p.min:''}" placeholder="např. 1"></div>${p?'<div class="f"></div>':''}</div>
+   <div class="f"><label for="mxQL">Kde leží</label><input id="mxQL" maxlength="60" value="${esc(p?.loc||'')}" placeholder="např. sklad ekovar, regál 2"></div>
+   <div class="f"><label for="mxQO">Poznámka</label><textarea id="mxQO" maxlength="400" placeholder="např. dodavatel, cena, náhrada">${esc(p?.note||'')}</textarea></div>
+   ${mv.length?`<div class="f"><label>Poslední pohyby</label><div class="mx-mvl">${mv.map(v=>`<div><span>${mxD(v.d)}</span><b class="${v.k==='inv'?'':v.q<0?'neg':'pos'}">${v.k==='inv'?'= '+mxN(v.to):(v.q>0?'+':'')+mxN(v.q)} ${esc(p.unit||'ks')}</b><span class="mut">${MXMV[v.k]||''}${v.m&&mxM(v.m)?' · '+esc(mxM(v.m).name):''} · ${esc(mxWho(v.by))}${v.n?' · '+esc(v.n):''}</span></div>`).join('')}</div></div>`:''}
+   <p class="mx-rdmsg" id="mxQM2" role="status"></p>
+   <div class="act">${p?`<button type="button" class="btn dang" id="mxQDel" style="margin-right:auto">${ic('x','s')}Smazat</button>`:''}<button type="button" class="btn" data-close>Zrušit</button><button class="btn pri">${ic('check','s')}Uložit</button></div></form></div>`,ov=>{
+    const q=s=>ov.querySelector(s),nn=v=>{const x=mxNum(v);return x==null||Number.isNaN(x)?null:x};
+    if(q('#mxQDel'))q('#mxQDel').onclick=()=>{const b=q('#mxQDel');if(!b.dataset.sure){b.dataset.sure=1;b.innerHTML=`${ic('x','s')}Opravdu smazat díl?`;return}closeDlg();change(`Smazán díl ${p.name}`,st=>{st.mparts=st.mparts.filter(x=>x.id!==id);for(const pl of st.mplan)if(pl.parts)pl.parts=pl.parts.filter(x=>x.p!==id)});toast('Díl smazán')};
+    q('#mxQF').onsubmit=e=>{e.preventDefault();if(Number.isNaN(mxNum(q('#mxQM').value))){q('#mxQM2').textContent='Minimum zadejte jako číslo.';return}
+      const o={name:q('#mxQN').value.trim(),code:q('#mxQC').value.trim(),unit:q('#mxQU').value,min:nn(q('#mxQM').value),loc:q('#mxQL').value.trim(),note:q('#mxQO').value.trim()};if(!o.name)return;
+      if(p){closeDlg();change(`Upraven díl ${o.name}`,st=>{const x=st.mparts.find(y=>y.id===id);if(x)Object.assign(x,o)});toast('Uloženo');return}
+      const qq=mxNum(q('#mxQQ').value);if(Number.isNaN(qq)){q('#mxQM2').textContent='Množství zadejte jako číslo.';return}
+      const nid=rid(),at=new Date().toISOString(),by=meId()||'',d=today();closeDlg();
+      change(`Nový díl ve skladu: ${o.name}`,st=>{st.mparts.push(Object.assign({id:nid,qty:qq||0,at},o));if(qq)st.mstock.push({id:nid+'i',p:nid,d,q:qq,k:'in',by,n:'počáteční stav'})});toast('Díl přidán do skladu')}})}
+function mxMoveDlg(pid,kind){if(!S.mparts.length){toast('Sklad je prázdný – nejdřív přidejte díl.');return mxPartDlg()}if(!['in','out','inv'].includes(kind))kind='in';const p0=pid?mxPart(pid):null;
+  openDlg(`<div class="hd"><h3>Pohyb ve skladu</h3><p class="mut" style="margin:4px 0 0">${p0?`${esc(p0.name)} · skladem ${esc(mxQty(p0.qty,p0))}`:'Naskladnění, výdej nebo inventura.'}</p></div>
+  <div class="bd"><form id="mxGF" autocomplete="off">
+   <div class="f"><div class="seg mx-res" role="group" aria-label="Druh pohybu">${[['in','Naskladnit'],['out','Vydat'],['inv','Inventura']].map(([k,l])=>`<button type="button" data-gk="${k}" aria-pressed="${k===kind}">${l}</button>`).join('')}</div></div>
+   ${p0?`<input type="hidden" id="mxGP" value="${p0.id}">`:`<div class="f"><label for="mxGP">Díl</label><select id="mxGP">${S.mparts.slice().sort((a,b)=>a.name.localeCompare(b.name,'cs')).map(p=>`<option value="${p.id}">${esc(p.name)}${p.code?' ('+esc(p.code)+')':''} – skladem ${esc(mxQty(p.qty,p))}</option>`).join('')}</select></div>`}
+   <div class="row2"><div class="f"><label for="mxGQ" id="mxGQl">Množství</label><input id="mxGQ" type="text" inputmode="decimal" required value="1"></div><div class="f"><label for="mxGD">Datum</label><input id="mxGD" type="date" value="${today()}" max="${today()}"></div></div>
+   <div class="f" id="mxGMw"><label for="mxGM">Na stroj (nepovinné)</label><select id="mxGM"><option value="">—</option>${mxSelHtml('')}</select></div>
+   <div class="f"><label for="mxGN">Poznámka</label><input id="mxGN" maxlength="140" placeholder="např. číslo objednávky nebo dodacího listu"></div>
+   <p class="mx-prev" id="mxGPrev" role="status"></p>
+   <div class="act"><button type="button" class="btn" data-close>Zrušit</button><button class="btn pri">${ic('check','s')}Uložit</button></div></form></div>`,ov=>{
+    const q=s=>ov.querySelector(s);let k=kind;
+    const upd=()=>{const p=mxPart(q('#mxGP').value),v=mxNum(q('#mxGQ').value);q('#mxGQl').textContent=k==='inv'?'Skutečný stav':'Množství';q('#mxGMw').hidden=k!=='out';
+      if(!p||v==null||Number.isNaN(v)){q('#mxGPrev').textContent='';return}const nq=mxR2(k==='in'?+p.qty+v:k==='out'?+p.qty-v:v);q('#mxGPrev').textContent=`Stav po uložení: ${mxQty(nq,p)}${nq<0?' – víc, než je skladem':mxHas(p.min)&&nq<=+p.min?' – pod minimem, objednat':''}`};
+    ov.addEventListener('click',e=>{const b=e.target.closest('[data-gk]');if(!b)return;k=b.dataset.gk;for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b);const p=mxPart(q('#mxGP').value);q('#mxGQ').value=k==='inv'&&p?String(p.qty):'1';upd()});
+    ov.addEventListener('input',upd);ov.addEventListener('change',upd);upd();
+    q('#mxGF').onsubmit=e=>{e.preventDefault();const p=mxPart(q('#mxGP').value),v=mxNum(q('#mxGQ').value),d=q('#mxGD').value;if(!p)return;if(v==null||Number.isNaN(v)||(k!=='inv'&&v<=0)){q('#mxGPrev').textContent='Zadejte množství jako kladné číslo.';return}
+      const by=meId()||'',n=q('#mxGN').value.trim(),m=k==='out'?q('#mxGM').value:'',id=rid(),pv=p.id,kk=k;
+      const fn=st=>{const x=st.mparts.find(y=>y.id===pv);if(!x)return;const dq=kk==='in'?v:kk==='out'?-v:mxR2(v-+x.qty);x.qty=mxR2(+x.qty+dq);st.mstock.push(Object.assign({id,p:pv,d:okDate(d)?d:today(),q:dq,k:kk,by},kk==='inv'?{to:v}:{},n?{n}:{},m?{m}:{}));mxTrimStock(st)};
+      const notes=mxTrans(fn,[]);closeDlg();change(`${MXMV[kk]}: ${p.name} ${kk==='inv'?'= '+mxQty(v,p):mxQty(v,p)}`,fn,notes);toast(kk==='in'?'Naskladněno':kk==='out'?'Vydáno ze skladu':'Stav skladu opraven')}})}
+/* výběr dílů ze skladu (servis, plán) */
+function mxUseRow(u){u=u||{};return `<div class="mx-ur"><select data-up aria-label="Díl ze skladu"><option value="">Vyberte díl…</option>${S.mparts.slice().sort((a,b)=>a.name.localeCompare(b.name,'cs')).map(p=>`<option value="${p.id}" ${p.id===u.p?'selected':''}>${esc(p.name)}${p.code?' ('+esc(p.code)+')':''} – skladem ${esc(mxQty(p.qty,p))}</option>`).join('')}</select><input data-uq type="text" inputmode="decimal" value="${u.q!=null?u.q:1}" aria-label="Množství"><button type="button" class="btn sm icon mx-del" data-urm aria-label="Odebrat díl" title="Odebrat">${ic('x','s')}</button></div>`}
+function mxUseBox(list){return S.mparts.length?`<div class="mx-use" data-use>${(list||[]).filter(x=>mxPart(x.p)).map(mxUseRow).join('')}</div><button type="button" class="btn sm" data-useadd>${ic('plus','s')}Díl ze skladu</button>`:'<p class="mut" style="margin:0">Sklad je prázdný – díly přidáte ve Stroje → Sklad.</p>'}
+function mxUseBind(ov){ov.addEventListener('click',e=>{if(e.target.closest('[data-useadd]')){const b=ov.querySelector('[data-use]');if(b)b.insertAdjacentHTML('beforeend',mxUseRow());return}const r=e.target.closest('[data-urm]');if(r)r.closest('.mx-ur').remove()})}
+function mxUseRead(ov){const out=[];for(const r of ov.querySelectorAll('.mx-ur')){const p=r.querySelector('[data-up]').value,q=mxNum(r.querySelector('[data-uq]').value);if(p&&q&&!Number.isNaN(q)&&q>0){const o=out.find(x=>x.p===p);if(o)o.q=mxR2(o.q+q);else out.push({p,q})}}return out}
+function mxUseAdd(ov,parts){const box=ov.querySelector('[data-use]');if(!box)return;const have=new Set([...ov.querySelectorAll('.mx-ur [data-up]')].map(s=>s.value));for(const x of parts||[])if(mxPart(x.p)&&!have.has(x.p))box.insertAdjacentHTML('beforeend',mxUseRow(x))}
+
+/* ---- kontakty ---- */
+function mxCtKnown(){const m=new Map();for(const x of S.mach)for(const c of x.ct||[])if(c.n&&!m.has(fold(c.n).trim()))m.set(fold(c.n).trim(),c);return m}
+function mxCtRow(c){c=c||{};return `<div class="mx-cr"><input data-cn list="mxCtL" maxlength="60" value="${esc(c.n||'')}" placeholder="Firma / jméno" aria-label="Firma nebo jméno"><input data-ctel type="tel" maxlength="30" value="${esc(c.t||'')}" placeholder="Telefon" aria-label="Telefon"><input data-cem type="email" maxlength="80" value="${esc(c.e||'')}" placeholder="E-mail (nepovinné)" aria-label="E-mail"><button type="button" class="btn sm icon mx-del" data-crm aria-label="Odebrat kontakt" title="Odebrat">${ic('x','s')}</button></div>`}
+function mxCtBox(m){return `<div class="f"><label>Kontakty <span class="mut" style="font-weight:400">– servis, technik, dodavatel</span></label><div class="mx-cts" data-cts>${(m?.ct||[]).map(mxCtRow).join('')}</div><button type="button" class="btn sm" data-ctadd>${ic('plus','s')}Kontakt</button><datalist id="mxCtL">${[...mxCtKnown().values()].map(c=>`<option value="${esc(c.n)}">`).join('')}</datalist></div>`}
+function mxCtBind(ov){ov.addEventListener('click',e=>{if(e.target.closest('[data-ctadd]')){ov.querySelector('[data-cts]').insertAdjacentHTML('beforeend',mxCtRow());const L=ov.querySelectorAll('[data-cn]');L[L.length-1].focus();return}const r=e.target.closest('[data-crm]');if(r)r.closest('.mx-cr').remove()});
+  ov.addEventListener('change',e=>{const n=e.target.closest('[data-cn]');if(!n)return;const c=mxCtKnown().get(fold(n.value).trim());if(!c)return;const row=n.closest('.mx-cr'),t=row.querySelector('[data-ctel]'),em=row.querySelector('[data-cem]');if(!t.value&&c.t)t.value=c.t;if(!em.value&&c.e)em.value=c.e})}
+function mxCtRead(ov){return[...ov.querySelectorAll('.mx-cr')].map(r=>({n:r.querySelector('[data-cn]').value.trim(),t:r.querySelector('[data-ctel]').value.trim(),e:r.querySelector('[data-cem]').value.trim()})).filter(c=>c.n||c.t||c.e).slice(0,8)}
+function mxCtChips(m){const L=(m.ct||[]).filter(c=>c.n||c.t||c.e);if(!L.length)return'';
+  return `<div class="mx-ctl">${L.map(c=>`<span class="mx-ctc">${ic('phone','s')}<b>${esc(c.n||'Kontakt')}</b>${c.t?`<a href="tel:${esc(c.t.replace(/\s/g,''))}">${esc(c.t)}</a>`:''}${c.e?`<a href="mailto:${esc(c.e)}" aria-label="Napsat e-mail – ${esc(c.n||c.e)}" title="${esc(c.e)}">${ic('mail','s')}</a>`:''}</span>`).join('')}</div>`}
+
+/* ================= dialogy: práce a plán ================= */
+function mxSvcDlg(o){o=o||{};if(!S.mach.length)return toast('Nejdřív přidejte stroj.');
+  const ed=o.id?S.msvc.find(s=>s.id===o.id):null,fx=o.fix?S.mfault.find(f=>f.id===o.fix):null;if((o.id&&!ed)||(o.fix&&!fx))return;
+  let mid=ed?ed.m:fx?fx.m:o.m||'';const fixedM=mid&&mxM(mid)?mxM(mid):null;if(!fixedM)mid=mxSel&&mxM(mxSel)?mxSel:'';const me=meId();
+  const plansHtml=(id,checked)=>{const ps=S.mplan.filter(p=>p.m===id&&(!p.off||checked.includes(p.id)));return ps.length?`<div class="ckbox">${ps.map(p=>{const r=mxStat(p);return `<label class="chk"><input type="checkbox" data-svp="${p.id}" ${checked.includes(p.id)?'checked':''}><span>${esc(p.name)} <small class="mut">– ${esc(mxPerTxt(p))}${r&&(r.st==='over'||r.st==='soon')?' · '+MXSS[r.st].toLowerCase():''}</small></span></label>`}).join('')}</div>`:'<p class="mut" style="margin:0">Stroj zatím nemá plán servisu – záznam se uloží jen do historie.</p>'};
+  const ckHtml=(pids,prev)=>pids.map(pid=>S.mplan.find(p=>p.id===pid)).filter(p=>p&&p.ck&&p.ck.length).map(p=>`<div class="mx-ckb"><b>${ic('check','s')}Kontrolní body – ${esc(p.name)}</b>${p.ck.map((t,i)=>{const w=prev.find(c=>c.pl===p.id&&c.t===t);return `<label class="chk"><input type="checkbox" data-ck="${p.id}|${i}" ${w&&w.ok?'checked':''}><span>${esc(t)}</span></label>`}).join('')}</div>`).join('');
+  const ph=id=>{const c=id?mxCur(id):null;return c?`naposledy ${mxN(c.h)}`:'nepovinné'};
+  const k0=ed?ed.k:fx?'oprava':o.p?'servis':'udrzba',p0=ed?ed.plans||[]:o.p?[o.p]:[],u0=ed?ed.used||[]:o.p?(S.mplan.find(p=>p.id===o.p)?.parts||[]):[];
+  openDlg(`<div class="hd"><h3>${ed?'Upravit záznam':fx?'Oprava závady':'Zapsat práci'}</h3><p class="mut" style="margin:4px 0 0">${fx?esc(fx.text):'Co se na stroji dělalo – servis, údržba, oprava nebo kontrola.'}</p></div>
+  <div class="bd"><form id="mxVF" autocomplete="off">
+   ${fixedM?mxFixed(fixedM):`<div class="f"><label for="mxVM">Stroj</label><select id="mxVM" required>${mid?'':'<option value="">Vyberte stroj…</option>'}${mxSelHtml(mid)}</select></div>`}
+   <div class="row2"><div class="f"><label for="mxVD">Datum</label><input type="date" id="mxVD" value="${ed?ed.d:today()}" max="${today()}" required></div><div class="f"><label for="mxVH">Motohodiny</label><input type="text" inputmode="decimal" id="mxVH" value="${ed&&mxHas(ed.h)?ed.h:''}" placeholder="${esc(ph(mid))}"></div></div>
+   <div class="row2"><div class="f"><label for="mxVK">Druh</label><select id="mxVK">${Object.entries(MXK).map(([k,l])=>`<option value="${k}" ${k===k0?'selected':''}>${l}</option>`).join('')}</select></div><div class="f"><label for="mxVB">Kdo</label><select id="mxVB">${mxPeople(ed?ed.by:me,P(ed?ed.by:me)?null:'—')}</select></div></div>
+   ${fx?'':`<div class="f"><label>Splněné plány servisu</label><div id="mxVP">${mid?plansHtml(mid,p0):'<p class="mut" style="margin:0">Nejdřív vyberte stroj.</p>'}</div></div><div id="mxVC">${ckHtml(p0,ed?ed.ck||[]:[])}</div>`}
+   <div class="f"><label for="mxVT">${fx?'Jak se závada opravila *':'Co se dělalo *'}</label><textarea id="mxVT" maxlength="1500" required placeholder="${fx?'např. vyměněna hadice a šroubení, dotaženo, bez úniku':'např. výměna oleje a filtrů, kontrola řemenů, dotažení svorek'}">${esc(ed?ed.text:'')}</textarea></div>
+   <div class="f"><label>Díly ze skladu</label>${mxUseBox(u0)}</div>
+   <div class="f"><label for="mxVPa">${S.mparts.length?'Další díly (mimo sklad)':'Vyměněné / použité díly'}</label><input id="mxVPa" maxlength="200" value="${esc(ed?.parts||'')}" placeholder="např. těsnění, 2 m hadice"></div>
+   ${fx||ed?'':`<div class="f"><label>Výsledek</label><div class="seg mx-res" role="group" aria-label="Výsledek"><button type="button" data-res="ok" aria-pressed="true">${ic('check','s')}Bez závad</button><button type="button" data-res="zavada" aria-pressed="false">${ic('alert','s')}Našla se závada</button></div></div>
+   <div id="mxVZ" hidden><div class="f"><label for="mxVZT">Co je potřeba opravit</label><textarea id="mxVZT" maxlength="800" placeholder="popis závady – uloží se mezi otevřené závady"></textarea></div><div class="f"><label>Závažnost</label>${mxPrioSeg(1)}</div></div>`}
+   <p class="mx-rdmsg" id="mxVM2" role="status"></p>
+   <div class="act">${ed?`<button type="button" class="btn dang" id="mxVDel" style="margin-right:auto">${ic('x','s')}Smazat</button>`:''}<button type="button" class="btn" data-close>Zrušit</button><button class="btn pri">${ic('check','s')}Uložit</button></div></form></div>`,ov=>{
+    const q=s=>ov.querySelector(s);mxSegs(ov);mxUseBind(ov);let sure=false;
+    const ckState=()=>[...ov.querySelectorAll('[data-ck]')].map(i=>{const[pl,ix]=i.dataset.ck.split('|'),p=S.mplan.find(x=>x.id===pl);return{pl,t:p?.ck?.[+ix]||'',ok:i.checked}});
+    const syncCk=()=>{const box=q('#mxVC');if(box)box.innerHTML=ckHtml([...ov.querySelectorAll('[data-svp]:checked')].map(i=>i.dataset.svp),ckState())};
+    ov.addEventListener('input',()=>{sure=false;q('#mxVM2').textContent=''});ov.addEventListener('change',e=>{const c=e.target.closest('[data-svp]');if(!c)return;sure=false;if(c.checked)mxUseAdd(ov,S.mplan.find(p=>p.id===c.dataset.svp)?.parts);syncCk()});
+    const sel=q('select#mxVM');if(sel)sel.onchange=()=>{const id=sel.value;if(q('#mxVP'))q('#mxVP').innerHTML=id?plansHtml(id,[]):'';if(q('#mxVC'))q('#mxVC').innerHTML='';q('#mxVH').placeholder=ph(id)};
+    if(q('#mxVDel'))q('#mxVDel').onclick=()=>{const b=q('#mxVDel');if(!b.dataset.sure){b.dataset.sure=1;b.innerHTML=`${ic('x','s')}Opravdu smazat?`;return}closeDlg();
+      change(`Smazán záznam ${MXK[ed.k]||''} – ${mxM(ed.m)?.name||''}`,st=>{const x=st.msvc.find(s=>s.id===ed.id);if(!x)return;mxApplyUse(st,{id:x.id,used:[]},x.used);st.msvc=st.msvc.filter(s=>s.id!==x.id);for(const pid of x.plans||[])mxRevert(st,x,pid);if(x.f){const f=st.mfault.find(y=>y.id===x.f);if(f&&f.sv===x.id){f.st='open';delete f.sv;delete f.fixD;delete f.fixBy;delete f.fixText;delete f.fixAt}}});toast('Záznam smazán')};
+    q('#mxVF').onsubmit=e=>{e.preventDefault();const id=fixedM?fixedM.id:q('#mxVM').value,m=mxM(id);if(!m){q('#mxVM2').textContent='Vyberte stroj.';return}
+      const d=q('#mxVD').value,h=mxNum(q('#mxVH').value),text=q('#mxVT').value.trim(),k=q('#mxVK').value,by=q('#mxVB').value||me||'',parts=q('#mxVPa').value.trim();
+      if(!okDate(d)){q('#mxVM2').textContent='Zkontrolujte datum.';return}if(Number.isNaN(h)){q('#mxVM2').textContent='Motohodiny zadejte jako číslo.';return}if(!text)return;
+      const plans=[...ov.querySelectorAll('[data-svp]:checked')].map(i=>i.dataset.svp),pn=plans.map(pid=>S.mplan.find(p=>p.id===pid)?.name||''),used=mxUseRead(ov),ck=ckState(),miss=ck.filter(c=>!c.ok).length;
+      if(miss&&!sure){sure=true;q('#mxVM2').innerHTML=`${ic('alert','s')} Neodškrtnuto ${miss} ${plural(miss,'kontrolní bod','kontrolní body','kontrolních bodů')}. Pokud je to tak správně, klikněte na Uložit ještě jednou.`;return}
+      if(ed){const was=ed.plans||[],fn=st=>{const x=st.msvc.find(s=>s.id===ed.id);if(!x)return;const old=clone(x.used||[]);for(const pid of was)if(!plans.includes(pid))mxRevert(st,x,pid);Object.assign(x,{d,h,k,by,text,parts,plans,pn,used,ck});mxApplyPlans(st,x);mxApplyUse(st,x,old)};
+        const notes=mxTrans(fn,[id]);closeDlg();change(`Upraven záznam ${MXK[k]} – ${m.name}`,fn,notes);toast('Záznam upraven');return}
+      const res=q('[data-res][aria-pressed=true]')?.dataset.res||'ok',ft=res==='zavada'?(q('#mxVZT')?.value.trim()||''):'',fp=+(q('[data-prio][aria-pressed=true]')?.dataset.prio||1);
+      if(res==='zavada'&&!ft){q('#mxVM2').textContent='Popište závadu, nebo přepněte na „Bez závad“.';return}
+      const sid=rid(),fid=rid(),at=new Date().toISOString(),rec=Object.assign({id:sid,m:id,d,h,k,by,text,parts,plans,pn,used,ck,res:ft?'zavada':'ok',at},fx?{f:fx.id}:{});
+      const fn=st=>{const x=clone(rec);st.msvc.push(x);mxApplyPlans(st,x);mxApplyUse(st,x,null);if(fx){const f=st.mfault.find(y=>y.id===fx.id);if(f){f.st='done';f.fixD=d;f.fixBy=by;f.fixText=text;f.sv=sid;f.fixAt=at}}if(ft)st.mfault.push({id:fid,m:id,d,by,text:ft,prio:fp,st:'open',at,src:sid})};
+      const notes=mxTrans(fn,[id]);if(ft)notes.push({to:S.people.map(p=>p.id),kind:'stroje',title:(fp===3?'Kritická závada: ':'Nová závada: ')+m.name,body:`${ft}${m.site?' · '+m.site:''} (našel ${mxWho(by)})`,url:'#stroje/zavady',tag:'mf'+fid});
+      if(fx&&fx.by&&P(fx.by))notes.push({to:[fx.by],kind:'stroje',title:'Závada opravena: '+m.name,body:`${fx.text} → ${text} (${mxWho(by)})`,url:'#stroje/m-'+m.id,tag:'mf'+fx.id});
+      closeDlg();change(fx?`Opravena závada – ${m.name}`:`${MXK[k]} – ${m.name}${plans.length?' ('+pn.filter(Boolean).join(', ')+')':''}`,fn,notes);toast(fx?'Závada je opravená':plans.length?`Zapsáno · ${plans.length===1?'plán posunut':'plány posunuty'} na další termín`:'Zapsáno do historie')}})}
+
+function mxPlanDlg(mid,pid){const p=pid?S.mplan.find(x=>x.id===pid):null,m=mxM(p?p.m:mid);if(!m)return;const c=mxCur(m.id);
+  const PP=[['Týdně','t',1,'w'],['Měsíčně','t',1,'m'],['Čtvrtletně','t',3,'m'],['Půlročně','t',6,'m'],['Ročně','t',1,'y'],['Co 2 roky','t',2,'y'],['500 MTH','h',500],['1 000 MTH','h',1000],['2 000 MTH','h',2000],['4 000 MTH','h',4000],['8 000 MTH','h',8000]];
+  const names=[...new Set(S.mplan.map(x=>x.name).filter(Boolean))].slice(0,60);
+  openDlg(`<div class="hd"><h3>${p?'Upravit plán servisu':'Nový plán servisu'}</h3><p class="mut" style="margin:4px 0 0">${esc(m.name)}${mxPlace(m)?' · '+esc(mxPlace(m)):''}</p></div>
+  <div class="bd"><form id="mxPF" autocomplete="off">
+   <div class="f"><label for="mxPN">Co se dělá *</label><input id="mxPN" required maxlength="80" value="${esc(p?.name||'')}" list="mxPNL" placeholder="např. Výměna oleje a filtrů, Revize, Kontrola řemenů"><datalist id="mxPNL">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div>
+   <div class="f"><label>Rychlá volba intervalu</label><div class="mx-chips">${PP.map(([l,t,n,u])=>`<button type="button" class="mx-chip" data-pp="${t}|${n}|${u||''}">${l}</button>`).join('')}</div></div>
+   <div class="row2"><div class="f"><label for="mxPEn">Podle času – každých</label><div class="mx-per"><input id="mxPEn" type="text" inputmode="numeric" value="${p&&+p.en>0?p.en:''}" placeholder="—"><select id="mxPEu" aria-label="Jednotka času">${[['d','dní'],['w','týdnů'],['m','měsíců'],['y','let']].map(([k,l])=>`<option value="${k}" ${(p?.eu||'m')===k?'selected':''}>${l}</option>`).join('')}</select></div></div>
+   <div class="f"><label for="mxPEh">Podle motohodin – každých</label><div class="mx-per"><input id="mxPEh" type="text" inputmode="decimal" value="${p&&+p.eh>0?p.eh:''}" placeholder="—"><span class="mx-u">MTH</span></div></div></div>
+   <p class="mut mx-small" style="margin:-6px 0 14px">Vyplňte jedno nebo obojí – servis vyjde podle toho, co nastane dřív.</p>
+   <div class="row2"><div class="f"><label for="mxPLd">Naposledy provedeno</label><input type="date" id="mxPLd" value="${p?p.ld||'':today()}" max="${today()}"></div><div class="f"><label for="mxPLh">Při motohodinách</label><input type="text" inputmode="decimal" id="mxPLh" value="${p?(mxHas(p.lh)?p.lh:''):(c?c.h:'')}" placeholder="${c?esc(mxN(c.h)):'MTH'}"></div></div>
+   <div class="row2"><div class="f"><label for="mxPWd">Upozornit předem – dní</label><input type="text" inputmode="numeric" id="mxPWd" value="${p&&mxHas(p.wd)?p.wd:''}"></div><div class="f"><label for="mxPWh">Upozornit předem – MTH</label><input type="text" inputmode="decimal" id="mxPWh" value="${p&&mxHas(p.wh)?p.wh:''}"></div></div>
+   <div class="f"><label for="mxPD">Popis činnosti</label><textarea id="mxPD" maxlength="1000" placeholder="např. vyměnit olej (20 l), olejový a vzduchový filtr">${esc(p?.desc||'')}</textarea></div>
+   <div class="f"><label for="mxPCk">Kontrolní body <span class="mut" style="font-weight:400">– každý na nový řádek, při servisu se odškrtají</span></label><textarea id="mxPCk" rows="4" maxlength="2500" placeholder="Vypustit starý olej&#10;Vyměnit olejový filtr&#10;Zkontrolovat napnutí řemenů&#10;Zkušební chod a kontrola úniků">${esc((p?.ck||[]).join('\n'))}</textarea></div>
+   <div class="f"><label>Díly na servis <span class="mut" style="font-weight:400">– při zápisu servisu se nabídnou a odečtou ze skladu</span></label>${mxUseBox(p?.parts)}</div>
+   <div class="f"><label for="mxPR">Komu posílat upozornění</label><select id="mxPR">${mxPeople(p?.resp||'',m.resp&&mxRespTxt(m.resp)?'Zodpovědnému za stroj ('+esc(mxRespTxt(m.resp))+')':'Celému týmu',true)}</select></div>
+   ${p?`<label class="chk"><input type="checkbox" id="mxPOff" ${p.off?'checked':''}>Pozastavit – nehlídat a neupozorňovat</label>`:''}
+   <p class="mx-prev" id="mxPPrev" role="status"></p>
+   <div class="act">${p?`<button type="button" class="btn dang" id="mxPDel" style="margin-right:auto">${ic('x','s')}Smazat</button>`:''}<button type="button" class="btn" data-close>Zrušit</button><button class="btn pri">${ic('check','s')}Uložit</button></div></form></div>`,ov=>{
+    const q=s=>ov.querySelector(s),nn=v=>{const x=mxNum(v);return x==null||Number.isNaN(x)?null:x};mxUseBind(ov);
+    const read=()=>({id:p?.id||'tmp',m:m.id,name:q('#mxPN').value.trim(),en:Math.round(nn(q('#mxPEn').value)||0),eu:q('#mxPEu').value,eh:nn(q('#mxPEh').value)||0,ld:q('#mxPLd').value,lh:nn(q('#mxPLh').value),wd:nn(q('#mxPWd').value),wh:nn(q('#mxPWh').value),desc:q('#mxPD').value.trim(),resp:q('#mxPR').value});
+    const upd=()=>{const x=read();q('#mxPWd').placeholder=x.en>0?`${mxWd(Object.assign({},x,{wd:null}))} (výchozí)`:'—';q('#mxPWh').placeholder=x.eh>0?`${mxWh(Object.assign({},x,{wh:null}))} (výchozí)`:'—';q('#mxPWd').disabled=!(x.en>0);q('#mxPWh').disabled=!(x.eh>0);
+      for(const b of ov.querySelectorAll('[data-pp]')){const[t,n,u]=b.dataset.pp.split('|');b.setAttribute('aria-pressed',t==='t'?x.en===+n&&x.eu===u:x.eh===+n)}
+      const r=x.en>0||x.eh>0?mxStat(Object.assign({off:false},x)):null;q('#mxPPrev').innerHTML=!r?'':r.st==='na'?`${ic('clock','s')} Doplňte, kdy${x.eh>0?' a při kolika motohodinách':''} se to dělalo naposledy.`:`${ic('clock','s')} Příště: ${mxDue(r).map(esc).join(' · ')}`};
+    ov.addEventListener('input',upd);ov.addEventListener('change',upd);
+    ov.addEventListener('click',e=>{const b=e.target.closest('[data-pp]');if(!b)return;const[t,n,u]=b.dataset.pp.split('|');if(t==='t'){q('#mxPEn').value=n;q('#mxPEu').value=u}else q('#mxPEh').value=n;upd()});
+    upd();
+    if(q('#mxPDel'))q('#mxPDel').onclick=()=>{const b=q('#mxPDel');if(!b.dataset.sure){b.dataset.sure=1;b.innerHTML=`${ic('x','s')}Opravdu smazat plán?`;return}closeDlg();change(`Smazán plán ${p.name} – ${m.name}`,st=>{st.mplan=st.mplan.filter(z=>z.id!==p.id)});toast('Plán smazán')};
+    q('#mxPF').onsubmit=e=>{e.preventDefault();const x=read();if(!x.name)return;if(!(x.en>0)&&!(x.eh>0)){q('#mxPPrev').innerHTML=`${ic('alert','s')} Zadejte interval – podle času, podle motohodin, nebo obojí.`;return}
+      const ck=q('#mxPCk').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).slice(0,30).map(s=>s.slice(0,140)),parts=mxUseRead(ov);
+      const o={name:x.name,desc:x.desc,en:x.en>0?x.en:0,eu:x.eu,eh:x.eh>0?x.eh:0,ld:okDate(x.ld)?x.ld:'',lh:x.lh,wd:x.wd!=null?Math.round(x.wd):null,wh:x.wh,resp:x.resp,ck,parts};closeDlg();
+      if(p){o.off=q('#mxPOff').checked;change(`Upraven plán ${o.name} – ${m.name}`,st=>{const y=st.mplan.find(z=>z.id===p.id);if(y)Object.assign(y,o)});toast('Plán uložen');return}
+      const nid=rid(),at=new Date().toISOString();mxTab='servis';change(`Nový plán servisu ${o.name} – ${m.name}`,st=>{st.mplan.push(Object.assign({id:nid,m:m.id,at,off:false},o))});toast('Plán servisu uložen')}})}
+
+/* ---- upozornění ---- */
+function mxTrans(fn,ids){const before={},bq={},bi={};for(const p of S.mplan)if(ids.includes(p.m)){const r=mxStat(p);if(r)before[p.id]=r.st}for(const p of S.mparts)bq[p.id]=mxLow(p);for(const id of ids)bi[id]=!!mxIdle(id);
+  const sim=clone(S);fn(sim);
+  return mxWith(sim,()=>{const out=[];
+    for(const p of S.mplan){if(!ids.includes(p.m))continue;const r=mxStat(p),b=before[p.id];if(!r||!(r.st==='over'||r.st==='soon')||r.st===b||b==='over')continue;
+      out.push({to:mxTo(r.m,p),kind:'stroje',title:(r.st==='over'?'Propadlý servis: ':'Blíží se servis: ')+r.m.name,body:`${p.name} – ${mxDue(r).join(', ')}${r.m.site?' · '+r.m.site:''}`,url:'#stroje/m-'+r.m.id,tag:'mx'+p.id})}
+    for(const p of S.mparts)if(mxLow(p)&&bq[p.id]===false)out.push({to:S.people.map(x=>x.id),kind:'stroje',title:(+p.qty<=0?'Došlo ve skladu: ':'Dochází ve skladu: ')+p.name,body:`Skladem ${mxQty(p.qty,p)}${mxHas(p.min)?` (minimum ${mxN(p.min)})`:''}. Je potřeba objednat.`,url:'#stroje/sklad',tag:'mp'+p.id});
+    for(const id of ids){const i=mxIdle(id),m=mxM(id);if(i&&m&&!bi[id])out.push({to:mxTo(m,null),kind:'stroje',title:'Stojí stroj? '+m.name,body:`Motohodiny se od ${fmt(i.since)} nepohnuly (${mxN(i.h)} MTH). Je stroj v pořádku?${m.site?' · '+m.site:''}`,url:'#stroje/m-'+m.id,tag:'mi'+m.id})}
+    return out})}
+function mxPlanItems(t,end){const items=[],key=s=>s.replace(/-/g,''),ok=p=>prefOk(p,'stroje');
+  for(const p of S.mplan){const r=mxStat(p);if(!r||r.st==='off')continue;const m=r.m,url='#stroje/m-'+m.id,pl=m.site?` · ${m.site}`:'',add=(id,w,title,body)=>{const to=mxTo(m,p,w).filter(ok);if(to.length)items.push({id,to,at:+dt(w,7),title,body,url})};
+    if(r.nd){const wd=mxWd(p),w=addDays(r.nd,-wd);
+      if(wd>0&&w>=t&&w<=end)add(`mw_${p.id}_${key(r.nd)}`,w,`Blíží se servis: ${m.name}`,`${p.name} – termín ${fmt(r.nd)}, za ${wd} ${plural(wd,'den','dny','dní')}${pl}`);
+      if(r.nd>=t&&r.nd<=end)add(`md_${p.id}_${key(r.nd)}`,r.nd,`Dnes je termín servisu: ${m.name}`,`${p.name}${pl}. Po provedení ho zapište v aplikaci.`);
+      for(const k of[1,7,14]){const o=addDays(r.nd,k);if(o>=t&&o<=end)add(`mo${k}_${p.id}_${key(r.nd)}`,o,`Propadlý servis: ${m.name}`,`${p.name} – termín byl ${fmt(r.nd)}${pl}.`)}}
+    if(r.nh!=null&&r.remH!=null&&r.remH>0){const rt=mxRate(p.m),c=mxCur(p.m),wh=mxWh(p);if(rt&&c&&r.remH>wh){const w=addDays(c.d,Math.ceil((r.remH-wh)/rt)),dd=Math.max(1,Math.round(wh/rt));if(w>=t&&w<=end)add(`mh_${p.id}_${Math.round(r.nh)}`,w,`Blíží se servis: ${m.name}`,`${p.name} – odhadem za ${dd} ${plural(dd,'den','dny','dní')} dosáhne ${mxN(r.nh)} MTH${pl}. Zapište aktuální motohodiny.`)}}}
+  const grp=new Map();for(const m of S.mach){if(m.off||!(+m.remind>0))continue;const c=mxCur(m.id),b0=c?c.d:String(m.at||'').slice(0,10);if(!okDate(b0))continue;let due=addDays(b0,+m.remind),g=0;while(due<t&&g++<500)due=addDays(due,+m.remind);if(due>end)continue;
+    const to=mxTo(m,null,due).filter(ok);if(!to.length)continue;const k=due+'|'+to.join(',');if(!grp.has(k))grp.set(k,{due,to,ms:[]});grp.get(k).ms.push(m)}
+  for(const g of grp.values()){const ms=g.ms;items.push({id:`mr_${key(g.due)}_${ms.map(m=>m.id).sort().join('').slice(0,48)}`,to:g.to,at:+dt(g.due,7),title:'Zapište motohodiny',body:ms.length===1?`${ms[0].name}${ms[0].site?' · '+ms[0].site:''} – od posledního odečtu uplynulo ${ms[0].remind} dní.`:`${ms.length} strojů: ${ms.slice(0,4).map(m=>m.name).join(', ')}${ms.length>4?' a další':''}.`,url:'#stroje/stroje'})}
+  try{for(const h of handovers(8)){if(h.s>end)break;if(!P(h.to)||!ok(h.to))continue;const st=stint(h.s);if(!st)continue;const L=mxForStint(h.s,st.end);if(!L.length)continue;
+    items.push({id:`mwk_${key(h.s)}_${h.to}`,to:[h.to],at:+dt(h.s,hoAt(h.s)),title:`Ve službě máte ${L.length} ${plural(L.length,'servis','servisy','servisů')}`,body:L.slice(0,4).map(r=>`${r.m.name} – ${r.p.name}${r.st==='over'?' (propadlý)':r.nd?' ('+fmtS(r.nd)+')':''}`).join('; ')+(L.length>4?' a další.':'.'),url:'#stroje/prehled'})}}catch(e){console.warn(e)}
+  return items}
+
+function placeOpts(){const s=new Map();for(const x of placeList())s.set(fold(x).trim(),x);for(const m of S.mach)if(!m.off){const k=fold(m.name).trim();if(k&&!s.has(k))s.set(k,m.name)}return[...s.values()].sort((a,b)=>a.localeCompare(b,'cs'))}
 /* ================= vykreslení ================= */
 function render(){renderCore();fxAfter()}
 function renderCore(){
@@ -1113,18 +1906,18 @@ function renderCore(){
   for(const b of document.querySelectorAll('[data-badge]')){b.hidden=!n;b.textContent=n}
   const vw=isViewer();document.body.classList.toggle('viewer',vw);if(vw&&!['prehled','rok'].includes(view))view='prehled';
   for(const b of document.querySelectorAll('#tabs button,#bnav button')){b.setAttribute('aria-current',b.dataset.v===view);b.hidden=vw&&!['prehled','rok'].includes(b.dataset.v)}
-  $('#bnav').style.setProperty('--n',vw?2:6);
+  $('#bnav').style.setProperty('--n',vw?2:7);mxBadgeUpd();
   const m=meId();$('#who').innerHTML=m?`${av(m,'s')}<span>${esc(short(m))}</span>`:(user?`<span>${esc(user.email)}</span>`:'');
   $('#hero').innerHTML=view==='prehled'&&S.people.length?vHero():'';
   const v=$('#view');
   if(!S.people.length&&view!=='nastaveni'){v.innerHTML=`<section class="band"><div class="card empty" style="padding:48px 20px">${ic('cal')}<h2 style="margin:8px 0 6px;color:var(--ink)">Rozpis je zatím prázdný</h2><p class="mut" style="max-width:52ch;margin:0 auto 18px">Načtěte rozpis podle vašeho excelu (4 pracovníci, rotace od 29. 9. 2026), nebo si vše nastavte od nuly.</p><div class="inl" style="justify-content:center"><button class="btn pri" id="preset">${ic('down','s')}Načíst náš rozpis</button><button class="btn" data-go="nastaveni">Začít od nuly</button></div></div></section>`;return}
-  v.innerHTML=view==='rok'?vYear():view==='zadosti'?vReq():view==='zapisy'?vZapisy():view==='vykazy'?vVykazy():view==='nastaveni'?vSet():vMonth();
+  v.innerHTML=view==='rok'?vYear():view==='zadosti'?vReq():view==='zapisy'?vZapisy():view==='stroje'?vStroje():view==='vykazy'?vVykazy():view==='nastaveni'?vSet():vMonth();
 }
 /* ================= efekty ================= */
 let navAnim=true,fxT=null;const subPos={};
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function fxAfter(){fxInd();if(navAnim){navAnim=false;fxEnter()}}
-function fxEnter(){if(RM())return;const all=[...document.querySelectorAll('#hero .nowc,#hero .mec,#hero .hoc,#view .pagehead,#view .subnav,#view .mnav,#view .kpi,#view .card,#view .banner,#view .alert,#view .cal,#view .rows,#view .wk,#view .mini')];
+function fxEnter(){if(RM())return;const all=[...document.querySelectorAll('#hero .nowc,#hero .mec,#hero .hoc,#view .pagehead,#view .subnav,#view .mnav,#view .kpi,#view .card,#view .banner,#view .alert,#view .cal,#view .rows,#view .wk,#view .mini,#view .mx-site,#view .mx-m')];
   const set=new Set(all),list=all.filter(el=>{let p=el.parentElement;while(p&&p.id!=='view'&&p.id!=='hero'){if(set.has(p))return false;p=p.parentElement}return true});
   list.forEach((el,i)=>{el.style.animationDelay=Math.min(i*38,520)+'ms';el.classList.add('fx-in')});
   document.body.classList.add('fx-enter');clearTimeout(fxT);fxT=setTimeout(()=>document.body.classList.remove('fx-enter'),1400);countUp()}
@@ -1159,7 +1952,7 @@ function vHero(){
     mec=`<div class="card mec"><div class="mec-h">${av(m)}<div><small>Přihlášen</small><b>${esc(short(m))}</b></div></div>
      <div class="mec-row">${ic('cal')}<div><b>${x?(x.cur?'Teď máte službu':'Vaše další služba'):'Žádná služba v plánu'}</b><span>${x?(x.cur?`předáváte ${whenT(x.end)} · ${relDay(x.end)}`:`${whenT(x.a)} → ${whenT(x.end)} · ${relDay(x.a)}`):'v příštím roce'}</span></div></div>
      ${myTasks().length?`<div class="mec-row task"><svg class="i"><use href="#i-check"/></svg><div><b>Úkoly pro vás: ${myTasks().length}</b><span>${esc(myTasks()[0].title)}${myTasks().length>1?' a další':''}</span></div></div>`:''}
-     ${hb?`<div class="mec-row hol">${ic('sun')}<div><b>Svátky ve službě: ${esc(hb.name)}</b><span>${fmtR(hb.a,hb.b)} · ${relDay(hb.a)}</span></div></div>`:''}
+     ${mxHeroRow(x)}${hb?`<div class="mec-row hol">${ic('sun')}<div><b>Svátky ve službě: ${esc(hb.name)}</b><span>${fmtR(hb.a,hb.b)} · ${relDay(hb.a)}</span></div></div>`:''}
      <div class="qa"><button data-newreq>${ic('swap')}<span>Požádat o změnu</span></button><button data-sick>${ic('med')}<span>Jsem nemocný</span></button>${x&&x.cur?`<button data-note="${x.end}">${ic('note')}<span>Předávka</span></button>`:`<button data-go="zadosti">${ic('sun')}<span>Dovolená</span></button>`}<button data-call>${ic('bolt')}<span>Výjezd</span></button><button data-myics>${ic('bell')}<span>Kalendář</span></button></div></div>`}
   else if(isViewer())mec=`<div class="card mec"><div class="mec-h">${ic('phone')}<div><small>Jen pro čtení</small><b>Kontakty týmu</b></div></div>${S.people.map(p=>`<div class="mec-row">${av(p.id,'s')}<div><b>${esc(short(p.id))}${n&&n.p===p.id?' <span class="tag ok">teď ve službě</span>':''}</b><span>${p.phone?telA(p.phone):'telefon nevyplněn'}</span></div></div>`).join('')}${L.name?`<div class="mec-row">${ic('shield')}<div><b>${esc(L.name)} · vedoucí</b><span>${L.phone?telA(L.phone):''}</span></div></div>`:''}</div>`;
   else mec=`<div class="card mec"><div class="mec-h">${ic('user')}<div><small>Ještě nevíme, kdo jste</small><b>Vyberte se</b></div></div><p class="mut" style="margin:0">Pak uvidíte svoje služby, svátky a žádosti.</p><select id="meSel" aria-label="Vyberte sebe"><option value="">Vyberte…</option>${S.people.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select><button class="btn pri" style="width:100%" data-setme>To jsem já</button></div>`;
@@ -1271,7 +2064,7 @@ function vCalls(){
    <div class="card"><h3>${ic('bolt')}Zapsat výjezd nebo poruchu</h3><form id="callF">
     <div class="row2"><div class="f"><label for="cP">Kdo</label><select id="cP">${opts}</select></div><div class="f"><label for="cD">Datum</label><input type="date" id="cD" value="${today()}" required></div></div>
     <div class="row2"><div class="f"><label for="cA">Od</label><input type="time" id="cA" required value="${pad(new Date().getHours())}:00"></div><div class="f"><label for="cB">Do</label><input type="time" id="cB" required value="${pad((new Date().getHours()+1)%24)}:00"></div></div>
-    <div class="f"><label for="cPl">Místo / zařízení</label><input id="cPl" list="plL" maxlength="60" placeholder="např. kompresor 2, hala B" autocomplete="off"><datalist id="plL">${placeList().map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div>
+    <div class="f"><label for="cPl">Místo / zařízení</label><input id="cPl" list="plL" maxlength="60" placeholder="např. kompresor 2, hala B" autocomplete="off"><datalist id="plL">${placeOpts().map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div>
     <div class="f"><label for="cT">Co se stalo</label><textarea id="cT" maxlength="400" placeholder="např. kompresor nenaběhl, hlásí chybu E12"></textarea></div>
     <div id="simBox"></div>
     <div class="f"><label for="cFx">Jak se to vyřešilo <span class="mut" style="font-weight:400">– nepovinné, příště se to hodí</span></label><textarea id="cFx" maxlength="400" placeholder="např. reset jističe Q3, vyměněn snímač tlaku"></textarea></div>
@@ -1335,7 +2128,7 @@ function sickDlg(){const me=meId();if(!me)return toast('Nejdřív v Přehledu vy
       change(`Nemoc: ${pname(me)} ${fmtR(a,b)}${r?' + žádost o zástup':''}`,st=>{st.absences.push({id:uid(),p:me,from:a,to:b,type:'nemoc',note:n});if(r)st.requests.push(clone(r))},r?reqNotes(r):[]);
       toast(r?'Zapsáno – žádost o zástup odeslána':'Nemoc zapsána. Brzy se uzdravte!')}})}
 function fixDlg(id){const c=S.calls.find(x=>x.id===id);if(!c)return;
-  openDlg(`<div class="hd"><h3>Doplnit řešení</h3><p class="mut" style="margin:4px 0 0">${esc(short(c.p))} · ${fmt(c.d)} · ${esc(c.text||'')}</p></div><div class="bd"><form id="fxF"><div class="f"><label for="fxP">Místo / zařízení</label><input id="fxP" list="plL2" value="${esc(c.place||'')}" maxlength="60"><datalist id="plL2">${placeList().map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div><div class="f"><label for="fxT">Jak se to vyřešilo</label><textarea id="fxT" maxlength="400" required></textarea></div><div class="act"><button type="button" class="btn" data-close>Zrušit</button><button class="btn pri">Uložit</button></div></form></div>`,ov=>{
+  openDlg(`<div class="hd"><h3>Doplnit řešení</h3><p class="mut" style="margin:4px 0 0">${esc(short(c.p))} · ${fmt(c.d)} · ${esc(c.text||'')}</p></div><div class="bd"><form id="fxF"><div class="f"><label for="fxP">Místo / zařízení</label><input id="fxP" list="plL2" value="${esc(c.place||'')}" maxlength="60"><datalist id="plL2">${placeOpts().map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div><div class="f"><label for="fxT">Jak se to vyřešilo</label><textarea id="fxT" maxlength="400" required></textarea></div><div class="act"><button type="button" class="btn" data-close>Zrušit</button><button class="btn pri">Uložit</button></div></form></div>`,ov=>{
     ov.querySelector('#fxF').onsubmit=e=>{e.preventDefault();const fx=ov.querySelector('#fxT').value.trim(),pl=ov.querySelector('#fxP').value.trim();if(!fx)return;closeDlg();change(`Doplněno řešení výjezdu ${fmt(c.d)}`,st=>{const y=st.calls.find(x=>x.id===id);if(y){y.fix=fx;y.place=pl}});toast('Řešení uloženo')}})}
 /* odpočinek po zásahu */
 const callEnd=c=>{const a=dt(c.d,hm(c.from));let e=dt(c.d,hm(c.to));if(e<=a)e=new Date(e.getTime()+864e5);return e};
@@ -1555,11 +2348,11 @@ function vSet(){
     body=`<div class="cols"><div>
      <div class="card"><h3>${ic('bell')}Upozornění do telefonu</h3><p class="mut" style="margin-top:-4px">Přijdou jako běžná upozornění v telefonu nebo počítači: nová žádost, odpověď na vaši žádost, změna ve vašich službách, předávací protokol, připomínka den předem a ráno v den předávky, zapsání výjezdů po službě, krátký odpočinek a svátky týden předem.</p>
       <div class="pushbox" id="pushBox"><span class="mut">Zjišťuji stav…</span></div>
-      ${me&&P(me)?`<div class="npref"><b>Co posílat – ${esc(short(me))}</b>${[['req','Žádosti, úkoly a předávací protokoly'],['board','Nástěnka'],['chg','Změny v mých službách'],['rem','Připomínky služby, výjezdů, úkolů a odpočinku'],['hol','Svátky ve službě (týden předem)']].map(([k,l])=>`<label class="chk"><input type="checkbox" data-np="${k}" ${prefOf(me)[k]!==false?'checked':''}>${l}</label>`).join('')}</div>`:''}
+      ${me&&P(me)?`<div class="npref"><b>Co posílat – ${esc(short(me))}</b>${[['req','Žádosti, úkoly a předávací protokoly'],['board','Nástěnka'],['chg','Změny v mých službách'],['rem','Připomínky služby, výjezdů, úkolů a odpočinku'],['hol','Svátky ve službě (týden předem)'],['stroje','Stroje – blížící se servisy, závady a odečty']].map(([k,l])=>`<label class="chk"><input type="checkbox" data-np="${k}" ${prefOf(me)[k]!==false?'checked':''}>${l}</label>`).join('')}</div>`:''}
       <p class="mut" id="pushInfo" style="font-size:13px;margin:12px 0 0"></p></div>
      <div class="card"><h3>${ic('moon')}Vzhled na tomto zařízení</h3><div class="seg" id="themeSeg">${[['dark','Tmavý'],['light','Světlý'],['auto','Podle zařízení']].map(([k,l])=>`<button type="button" data-theme-set="${k}" aria-pressed="${curTheme()===k}">${l}</button>`).join('')}</div></div>
     </div><div>
-     <div class="card"><h3>${ic('down')}Zálohy</h3><p class="mut" style="margin-top:-4px">Aplikace si každý den sama uloží zálohu a drží posledních 30 dní. Rozpis můžete také stáhnout do souboru.${lock?' Obnovit zálohu může jen správce.':''}</p><div class="inl"><button class="btn" data-backups>${ic('hist','s')}Automatické zálohy</button><button class="btn" id="exp">${ic('down','s')}Stáhnout zálohu</button>${lock?'':`<label class="btn" style="cursor:pointer">Obnovit ze souboru<input type="file" id="imp" accept=".json" hidden></label>`}</div></div>
+     <div class="card"><h3>${ic('down')}Zálohy</h3><p class="mut" style="margin-top:-4px">Aplikace si každý den sama uloží zálohu a drží posledních 30 dní. Rozpis můžete také stáhnout do souboru.${lock?' Obnovit zálohu může jen správce.':''}</p><div class="inl"><button class="btn" data-backups>${ic('hist','s')}Automatické zálohy</button><button class="btn" id="exp">${ic('down','s')}Stáhnout zálohu</button>${lock?'':`<label class="btn" style="cursor:pointer">Obnovit ze souboru<input type="file" id="imp" accept=".json" hidden></label>`}</div>${dataSizeHtml()}</div>
      <div class="card"><h3>${ic('phone')}Offline</h3><p class="mut" style="margin:0">Aplikace se otevře i bez signálu s posledním načteným rozpisem. Změny udělané bez připojení se uloží, jakmile se signál vrátí – nechte aplikaci do té doby otevřenou.</p></div>
     </div></div>`;
   }else{
