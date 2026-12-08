@@ -1,5 +1,5 @@
 // Pohotovost – service worker: upozornění + fungování bez signálu.
-const CACHE = 'pohotovost-v3';
+const CACHE = 'pohotovost-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-48.png'];
 const CDN = /^https:\/\/(www\.gstatic\.com\/firebasejs\/|cdnjs\.cloudflare\.com\/|fonts\.googleapis\.com\/|fonts\.gstatic\.com\/)/;
 
@@ -18,7 +18,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(r.url);
   // stránka aplikace: nejdřív internet (ať je vždy nejnovější verze), bez signálu uložená kopie
   if (r.mode === 'navigate' && url.origin === location.origin) {
-    e.respondWith(timeout(fetch(r), 6000).then(res => {
+    // no-cache: vždy se zeptat serveru, jestli není nová verze (jinak ji prohlížeč drží až 10 minut)
+    e.respondWith(timeout(fetch(new Request(r.url, { cache: 'no-cache', credentials: 'same-origin' })).catch(() => fetch(r)), 6000).then(res => {
       if (res && res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', cp)); }
       return res;
     }).catch(() => caches.match('./index.html').then(m => m || caches.match('./'))));
