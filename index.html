@@ -633,6 +633,8 @@ body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none
 .mx .kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
 .mx-qa{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
 .mx-small{font-size:12.5px;line-height:1.45}
+.mx-hpd{display:inline-flex;align-items:center;gap:5px;justify-self:end;font-size:13px;margin-top:6px}@media (max-width:700px){.mx-hpd{justify-self:start}}
+.mx-padd{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}.mx-pair .mx-pp{font-weight:600}
 .st-ok{--st:var(--ok)}.st-soon{--st:var(--amber)}.st-over{--st:var(--warn)}.st-cov{--st:var(--co2)}.st-na,.st-none,.st-off{--st:var(--mut)}
 /* ekovary */
 .mx-sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-bottom:18px}
@@ -1481,11 +1483,53 @@ function vMxDetail(m){const st=mxMStat(m.id),a=mxPts(m.id),c=a[a.length-1],rt=mx
   const tabs=[['servis','Servis',st.ps.length],['mth','Motohodiny',''],['zavady','Závady',fo.length],['historie','Historie',''],['udaje','Údaje','']];
   const head=`<div class="card mx-dh st-${st.st}"><div class="mx-dtop"><button class="btn sm" data-mx="back">← Všechny stroje</button><span class="mut mx-bc">${esc(mxPlace(m))}</span></div>
    <div class="mx-dmain"><div class="mx-dn"><h2>${esc(m.name)}</h2><div class="mx-tags"><span class="tag ${cl}">${l}</span>${m.tag?`<span class="tag">${esc(m.tag)}</span>`:''}${m.type?`<span class="tag">${esc(m.type)}</span>`:''}${mxRespTxt(m.resp)?`<span class="tag z">${ic('user','s')}${esc(mxRespTxt(m.resp))}</span>`:''}${fo.length?`<span class="tag c">${ic('alert','s')}${fo.length} ${plural(fo.length,'závada','závady','závad')}</span>`:''}</div></div>
-   ${mxUsesH(m.id,c)?(e=>`<div class="mx-big"><small>Motohodiny${e&&e.est?' – odhad':''}</small><b ${e?`data-count="${e.est?Math.round(e.h):e.h}"`:''}>${e?(e.est?'≈ '+mxN(Math.round(e.h)):mxN(e.h)):'0'}</b><span>${e&&e.est?`${c&&c.d===e.d?`odečteno ${mxN(c.h)} ${relDay(c.d)}`:`při servisu ${mxN(e.base)} (${mxD(e.d)})`} · ${mxN(e.rate)} MTH/den ${e.src==='nastaveni'?'(nastavený běh)':'(průměr z odečtů)'}`:c?`odečet ${relDay(c.d)}${e&&e.proj?` · ≈ ${mxN(e.rate)} MTH/den`:''}`:e?`při servisu ${mxD(e.d)}`:'zatím bez odečtu'}</span></div>`)(mxEstM(m.id)):`<div class="mx-big mx-noh"><small>Servis</small><span>${ic('clock','s')} podle kalendáře</span></div>`}</div>
+   ${mxUsesH(m.id,c)?(e=>`<div class="mx-big"><small>Motohodiny${e&&e.est?' – odhad':''}</small><b ${e?`data-count="${e.est?Math.round(e.h):e.h}"`:''}>${e?(e.est?'≈ '+mxN(Math.round(e.h)):mxN(e.h)):'0'}</b><span>${e&&e.est?`${c&&c.d===e.d?`odečteno ${mxN(c.h)} ${relDay(c.d)}`:`při servisu ${mxN(e.base)} (${mxD(e.d)})`} · ${mxN(e.rate)} MTH/den ${e.src==='nastaveni'?'(nastavený běh)':'(průměr z odečtů)'}`:c?`odečet ${relDay(c.d)}${e&&e.proj?` · ≈ ${mxN(e.rate)} MTH/den`:''}`:e?`při servisu ${mxD(e.d)}`:'zatím bez odečtu'}</span>${e&&!e.proj&&!m.off&&!mxIdle(m.id)&&!mxIdleAck(m.id,mxPts(m.id))?`<button type="button" class="lnk mx-hpd" data-mx="edit" data-a="${m.id}">${ic('gauge','s')} Zapnout odhad motohodin</button>`:''}</div>`)(mxEstM(m.id)):`<div class="mx-big mx-noh"><small>Servis</small><span>${ic('clock','s')} podle kalendáře</span></div>`}</div>
    ${mxCtChips(m)}${mxIdleBox(m)}<div class="mx-acts"><button class="btn pri" data-mx="read1" data-a="${m.id}">${ic('gauge','s')}Motohodiny</button><button class="btn" data-mx="svc" data-a="${m.id}">${ic('wrench','s')}Zapsat práci</button><button class="btn" data-mx="flt" data-a="${m.id}">${ic('alert','s')}Závada</button><button class="btn" data-mx="edit" data-a="${m.id}">${ic('set','s')}Upravit</button><button class="btn" data-mx="pdf" data-a="${m.id}">${ic('doc','s')}PDF karta</button></div></div>`;
   const tb=`<div class="seg mx-tabs" role="tablist" aria-label="Části karty stroje">${tabs.map(([k,t,n])=>`<button type="button" role="tab" data-mx="tab" data-a="${k}" aria-pressed="${mxTab===k}" aria-selected="${mxTab===k}">${t}${n?`<span class="mx-n">${n}</span>`:''}</button>`).join('')}</div>`;
   const body=mxTab==='mth'?mxTabMth(m,a):mxTab==='zavady'?mxTabFlt(m):mxTab==='historie'?mxTabHist(m):mxTab==='udaje'?mxTabInfo(m,c,rt):mxTabSvc(m,st);
   return head+tb+body}
+/* malý + velký servis jako jedna karta */
+function mxPlanCards(ps){const done=new Set();let h='';for(const r of ps){if(done.has(r.p.id))continue;const g=r.p.grp;
+    if(g){const B=ps.find(x=>x.p.id===g),Ss=ps.filter(x=>x.p.grp===g&&x.p.id!==g);if(B&&Ss.length===1){done.add(B.p.id);done.add(Ss[0].p.id);h+=mxPairCard(Ss[0],B);continue}}
+    done.add(r.p.id);h+=mxPlanCard(r)}return h}
+function mxPairCard(rS,rB){const s=rS.p,b=rB.p,sAct=rS.st!=='cov'&&rS.st!=='off',nx=sAct&&(rB.st==='off'||mxByUrg(rS,rB)<=0)?rS:rB,later=nx===rS&&rB.st!=='off'?rB:null,st=nx.st;
+  const same=s.ld===b.ld&&mxHas(s.lh)&&mxHas(b.lh)&&+s.lh===+b.lh,lt=p=>`${p.ld?mxD(p.ld):'—'}${mxHas(p.lh)?' · '+mxN(p.lh)+' MTH':''}`;
+  const det=[[s,'Malý'],[b,'Velký']].map(([p,l])=>{const x=[];if(p.ck&&p.ck.length)x.push(`${p.ck.length} ${plural(p.ck.length,'kontrolní bod','kontrolní body','kontrolních bodů')}`);if(p.parts&&p.parts.length)x.push(mxPartsTxt(p.parts));return x.length?`<span>${ic('check','s')}<b>${l}:</b>&nbsp;${esc(x.join(' · '))}</span>`:''}).join('');
+  return `<div class="mx-plan mx-pair st-${st}"><div class="mx-ph"><b>Malý a velký servis</b><span class="tag ${MXST[st]?.[1]||''}">${MXSS[st]}</span></div>
+   <div class="mut mx-pp">malý ${esc(mxPerTxt(s))} · velký ${esc(mxPerTxt(b))}${mxRespTxt(b.resp)?' · upozorní '+esc(mxRespTxt(b.resp)):''}</div>
+   ${det?`<div class="mx-px">${det}</div>`:''}
+   ${st==='na'||st==='off'?'':`<div class="mx-prog" role="img" aria-label="Uplynulo ${Math.round(nx.pct*100)} % intervalu"><i style="width:${Math.round(nx.pct*100)}%"></i></div>`}
+   <div class="mx-pd"><span><small>Naposledy</small>${same?`velký ${lt(b)}`:`velký ${lt(b)}<br>malý ${lt(s)}`}</span><span><small>Příště</small><b>${esc(nx.p.name)}</b> – ${mxDue(nx).map(esc).join('<br>')}${later?`<br><span class="mut">potom ${esc(later.p.name)} – ${esc(mxDue(later)[0]||'')}</span>`:''}</span></div>
+   <div class="mx-pa"><button class="btn sm okb" data-mx="svc" data-a="${s.m}" data-b="${s.id}">${ic('check','s')}Malý hotovo</button><button class="btn sm okb" data-mx="svc" data-a="${b.m}" data-b="${b.id}">${ic('check','s')}Velký hotovo</button><button class="btn sm" data-mx="plan" data-a="${s.m}" data-b="${s.id}">Upravit malý</button><button class="btn sm" data-mx="plan" data-a="${b.m}" data-b="${b.id}">Upravit velký</button></div></div>`}
+function mxPairDlg(mid){const m=mxM(mid);if(!m)return;const c=mxEstM(m.id),ch=c?Math.round(c.h):'',cands=S.mplan.filter(p=>p.m===m.id&&!p.grp),pre=cands.find(p=>fold(p.name).includes('velk'))||null;
+  openDlg(`<div class="hd"><h3>Malý a velký servis</h3><p class="mut" style="margin:4px 0 0">${esc(m.name)} · oba najednou. Velký servis v sobě zahrnuje malý.</p></div>
+  <div class="bd"><form id="mxWF" autocomplete="off">
+   <div class="row2"><div class="f"><label for="mxWs">Malý servis – každých</label><div class="mx-per"><input id="mxWs" type="text" inputmode="decimal" value="4000"><span class="mx-u">MTH</span></div></div>
+   <div class="f"><label for="mxWb">Velký servis – každých</label><div class="mx-per"><input id="mxWb" type="text" inputmode="decimal" value="${pre&&+pre.eh>0?pre.eh:8000}"><span class="mx-u">MTH</span></div></div></div>
+   <div class="row2"><div class="f"><label for="mxWbd">Velký servis naposledy</label><input type="date" id="mxWbd" value="${pre&&okDate(pre.ld)?pre.ld:today()}" max="${today()}"></div><div class="f"><label for="mxWbh">Při motohodinách</label><input id="mxWbh" type="text" inputmode="decimal" value="${pre&&mxHas(pre.lh)?pre.lh:ch}" placeholder="MTH"></div></div>
+   <label class="chk"><input type="checkbox" id="mxWsame" checked>Malý servis byl naposledy zároveň s velkým</label>
+   <div class="row2" id="mxWsr" hidden><div class="f"><label for="mxWsd">Malý servis naposledy</label><input type="date" id="mxWsd" value="${today()}" max="${today()}"></div><div class="f"><label for="mxWsh">Při motohodinách</label><input id="mxWsh" type="text" inputmode="decimal" value="${ch}" placeholder="MTH"></div></div>
+   ${cands.length?`<div class="f"><label for="mxWc">Velký servis převzít ze stávajícího plánu</label><select id="mxWc"><option value="">— vytvořit nový —</option>${cands.map(p=>`<option value="${p.id}" ${pre&&pre.id===p.id?'selected':''}>${esc(p.name)} – ${esc(mxPerTxt(p))}</option>`).join('')}</select><p class="mut mx-small" style="margin:6px 0 0">Popis, kontrolní body a díly zůstanou, plán se jen upraví na velký servis.</p></div>`:''}
+   <div class="f"><label for="mxWr">Komu posílat upozornění</label><select id="mxWr">${mxPeople(pre?.resp||'',m.resp&&mxRespTxt(m.resp)?'Zodpovědnému za stroj ('+esc(mxRespTxt(m.resp))+')':'Celému týmu',true)}</select></div>
+   <p class="mx-prev" id="mxWp" role="status"></p>
+   <p class="mut mx-small" style="margin:8px 0 0">Popis, kontrolní body a díly pro malý i velký servis doplníte potom tlačítky „Upravit malý“ a „Upravit velký“.</p>
+   <div class="act"><button type="button" class="btn" data-close>Zrušit</button><button class="btn pri">${ic('check','s')}Uložit</button></div></form></div>`,ov=>{
+    const q=s=>ov.querySelector(s),nn=v=>{const x=mxNum(v);return x==null||Number.isNaN(x)?null:x};
+    const read=()=>{const s=nn(q('#mxWs').value),b=nn(q('#mxWb').value),bd=q('#mxWbd').value,bh=nn(q('#mxWbh').value),same=q('#mxWsame').checked;let sd=same?bd:q('#mxWsd').value,sh=same?bh:nn(q('#mxWsh').value);
+      if(bh!=null&&(sh==null||sh<bh)){sh=bh;sd=bd}return{s,b,bd,bh,sd,sh}};
+    const upd=()=>{q('#mxWsr').hidden=q('#mxWsame').checked;const x=read(),P=q('#mxWp');
+      if(!(x.s>0)||!(x.b>0)||x.bh==null){P.innerHTML=`${ic('clock','s')} Vyplňte intervaly a při kolika motohodinách byl naposledy velký servis.`;return}
+      if(x.b<=x.s){P.innerHTML=`${ic('alert','s')} Velký servis má mít delší interval než malý.`;return}
+      const ns=x.sh+x.s,nb=x.bh+x.b,cov=nb<=ns+Math.max(5,Math.round(x.s*.1)),z=n=>c?` – zbývá ${mxN(Math.round(n-c.h))}`:'';
+      P.innerHTML=cov?`${ic('clock','s')} Příště: <b>velký servis při ${mxN(nb)} MTH</b>${z(nb)} (malý proběhne s ním).`:`${ic('clock','s')} Příště: <b>malý servis při ${mxN(ns)} MTH</b>${z(ns)}, potom velký při ${mxN(nb)} MTH.`};
+    ov.addEventListener('input',upd);ov.addEventListener('change',upd);upd();
+    q('#mxWF').onsubmit=e=>{e.preventDefault();const x=read();if(!(x.s>0)||!(x.b>0)||x.bh==null||x.b<=x.s||!okDate(x.bd)){upd();return}
+      const cid=q('#mxWc')?q('#mxWc').value:'',resp=q('#mxWr').value,sid=rid(),bid=cid||rid(),at=new Date().toISOString();closeDlg();mxTab='servis';
+      change(`Malý a velký servis – ${m.name}`,st=>{st.mplan.push({id:sid,m:m.id,name:'Malý servis',desc:'',en:0,eu:'m',eh:x.s,ld:okDate(x.sd)?x.sd:x.bd,lh:x.sh,wd:null,wh:null,resp,off:false,ck:[],parts:[],inc:[],grp:bid,at});
+        const B=cid?st.mplan.find(p=>p.id===cid):null;
+        if(B)Object.assign(B,{name:fold(B.name).includes('velk')?B.name:'Velký servis',eh:x.b,ld:x.bd,lh:x.bh,resp,off:false,grp:bid,inc:[...new Set([...(B.inc||[]),sid])]});
+        else st.mplan.push({id:bid,m:m.id,name:'Velký servis',desc:'',en:0,eu:'m',eh:x.b,ld:x.bd,lh:x.bh,wd:null,wh:null,resp,off:false,ck:[],parts:[],inc:[sid],grp:bid,at})});
+      toast('Malý a velký servis nastaven')}})}
 function mxPlanCard(r){const p=r.p;
   return `<div class="mx-plan st-${r.st}"><div class="mx-ph"><b>${esc(p.name)}</b><span class="tag ${MXST[r.st]?.[1]||''}">${MXSS[r.st]}</span></div>
    <div class="mut mx-pp">${esc(mxPerTxt(p))}${(p.inc||[]).length?' · zahrnuje: '+esc(p.inc.map(i=>S.mplan.find(x=>x.id===i)?.name).filter(Boolean).join(', ')):''}${mxRespTxt(p.resp)?' · upozorní '+esc(mxRespTxt(p.resp)):''}</div>${p.desc?`<div class="mx-pdsc">${esc(p.desc)}</div>`:''}${(p.ck&&p.ck.length)||(p.parts&&p.parts.length)?`<div class="mx-px">${p.ck&&p.ck.length?`<span>${ic('check','s')}${p.ck.length} ${plural(p.ck.length,'kontrolní bod','kontrolní body','kontrolních bodů')}</span>`:''}${(p.parts||[]).map(x=>{const q=mxPart(x.p);return q?`<span class="${+q.qty<+x.q?'miss':''}">${ic('box','s')}${esc(q.name)} ${esc(mxQty(x.q,q))}${+q.qty<+x.q?' – skladem jen '+mxN(q.qty):''}</span>`:''}).join('')}</div>`:''}
@@ -1493,7 +1537,7 @@ function mxPlanCard(r){const p=r.p;
    <div class="mx-pd"><span><small>Naposledy</small>${p.ld?mxD(p.ld):'—'}${mxHas(p.lh)?` · ${mxN(p.lh)} MTH`:''}</span><span><small>Příště</small>${mxDue(r).map(esc).join('<br>')||'—'}</span></div>
    <div class="mx-pa"><button class="btn sm okb" data-mx="svc" data-a="${p.m}" data-b="${p.id}">${ic('check','s')}Provedeno</button><button class="btn sm" data-mx="plan" data-a="${p.m}" data-b="${p.id}">Upravit plán</button></div></div>`}
 function mxTabSvc(m,st){const sv=S.msvc.filter(s=>s.m===m.id).sort((a,b)=>b.d.localeCompare(a.d)||String(b.at).localeCompare(String(a.at))).slice(0,6);
-  return `<div class="cols"><div class="card"><div class="cardh"><h3>${ic('wrench')}Plány servisu</h3></div>${st.ps.map(mxPlanCard).join('')||`<div class="empty">${ic('wrench')}<br>Zatím žádný plán. Nastavte, co se dělá a jak často – podle času, podle motohodin, nebo obojí.</div>`}<p style="margin:14px 0 0"><button class="btn" data-mx="plan" data-a="${m.id}">${ic('plus','s')}Plán servisu</button></p></div>
+  return `<div class="cols"><div class="card"><div class="cardh"><h3>${ic('wrench')}Plány servisu</h3></div>${mxPlanCards(st.ps)||`<div class="empty">${ic('wrench')}<br>Zatím žádný plán. Kompresor má obvykle malý a velký servis – nastavíte je oba najednou. Jiné činnosti přidáte jako samostatný plán podle času nebo motohodin.</div>`}<p class="mx-padd"><button class="btn" data-mx="pair" data-a="${m.id}">${ic('plus','s')}Malý a velký servis</button><button class="btn" data-mx="plan" data-a="${m.id}">${ic('plus','s')}Jiný plán servisu</button></p></div>
    <div class="card"><div class="cardh"><h3>${ic('hist')}Poslední práce</h3></div><div class="mx-evs">${sv.map(s=>mxEvRow({t:'svc',d:s.d,m,s},false)).join('')||'<div class="empty">Zatím nic zapsáno.</div>'}</div><p style="margin:14px 0 0"><button class="btn" data-mx="svc" data-a="${m.id}">${ic('plus','s')}Zapsat práci</button></p></div></div>`}
 function mxTabMth(m,a){const mon=mxMonthly(a),mx=Math.max(1,...mon.map(x=>x.v)),sum=mon.reduce((t,x)=>t+x.v,0),rows=a.slice().reverse().slice(0,60);
   const ch=`<div class="card"><div class="cardh"><h3>${ic('chart')}Motohodiny po měsících</h3><span class="tag">${mxN(Math.round(sum))} MTH za 12 měsíců</span></div>${sum?`<div class="mx-ch" role="img" aria-label="Motohodiny po měsících za posledních 12 měsíců">${mon.map((x,i)=>`<div class="mx-cb ${i===11?'cur':''}" title="${esc(x.l)}: ${mxN(Math.round(x.v))} MTH"><span class="mx-cv">${x.v?mxN(Math.round(x.v)):''}</span><span class="mx-cbw"><i style="height:${Math.max(x.v?3:0,x.v/mx*100)}%"></i></span><small>${x.s}</small></div>`).join('')}</div><p class="mut" style="margin:10px 0 0">Mezi odečty se hodiny rozpočítají rovnoměrně po dnech. Najetím nebo klepnutím na sloupec uvidíte hodnotu.</p>`:`<div class="empty">${ic('chart')}<br>Graf se ukáže po dvou a více odečtech.</div>`}</div>`;
@@ -1691,6 +1735,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-mx]');if(!
     case'read':mxReadDlg(null,sub.stroje==='stroje'?mxF.site:undefined);break;case'read1':mxReadDlg(A);break;
     case'svc':mxSvcDlg({m:A,p:B});break;case'esvc':mxSvcDlg({id:A});break;case'fix':mxSvcDlg({fix:A});break;
     case'plan':mxPlanDlg(A,B);break;
+    case'pair':mxPairDlg(A);break;
     case'flt':mxFaultDlg({m:A,text:t.dataset.t==='idle'?'Stroj stojí – motohodiny se nehýbou. ':''});break;
     case'sst':mxSF.st=A;render();break;
     case'part':mxPartDlg(A);break;
@@ -1704,7 +1749,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-mx]');if(!
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='mxSQ'){mxSF.q=t.value;const l=$('#mxStL');if(l)l.innerHTML=mxStockHtml();return}if(t.id==='mxQ'){mxF.q=t.value;const l=$('#mxL');if(l)l.innerHTML=mxListHtml()}else if(t.id==='mxLQ'){mxLF.q=t.value;const l=$('#mxLL');if(l)l.innerHTML=mxLogHtml()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='mxSite'){mxF.site=t.value;mxKeep();render()}else if(t.id==='mxFS'){mxFF.site=t.value;render()}else if(t.id==='mxLS'){mxLF.site=t.value;mxKeep();const l=$('#mxLL');if(l)l.innerHTML=mxLogHtml()}else if(t.id==='mxLK'){mxLF.k=t.value;const l=$('#mxLL');if(l)l.innerHTML=mxLogHtml()}});
 
-const APP_VER='8. 12. 2026 b';
+const APP_VER='9. 12. 2026';
 function dataSizeHtml(){let n=0;try{n=new Blob([JSON.stringify(S)]).size}catch(e){}const kb=Math.round(n/1024),pct=Math.min(100,Math.round(n/1048576*100)),cl=pct>=80?'c':pct>=60?'hl':'ok';return `<p class="mut mx-size">Verze aplikace: <b>${APP_VER}</b><br>Velikost dat: <b>${kb} kB</b> z 1 024 kB <span class="tag ${cl}">${pct} %</span><span class="mx-sbar" style="margin-top:8px"><i class="${pct>=80?'over':pct>=60?'soon':'ok'}" style="flex:0 0 ${Math.max(1,pct)}%"></i></span>${pct>=60?'Data se blíží limitu databáze – ozvěte se, upravíme ukládání.':''}</p>`}
 /* ---- doplňky: služba, sklad, kontrolní body, kontakty, stojící stroje ---- */
 const MXUN=['ks','l','kg','m','bal'];
@@ -1885,7 +1930,7 @@ function mxPlanDlg(mid,pid){const p=pid?S.mplan.find(x=>x.id===pid):null,m=mxM(p
     ov.addEventListener('input',upd);ov.addEventListener('change',upd);
     ov.addEventListener('click',e=>{const b=e.target.closest('[data-pp]');if(!b)return;const[t,n,u]=b.dataset.pp.split('|');if(t==='t'){q('#mxPEn').value=n;q('#mxPEu').value=u}else q('#mxPEh').value=n;upd()});
     upd();
-    if(q('#mxPDel'))q('#mxPDel').onclick=()=>{const b=q('#mxPDel');if(!b.dataset.sure){b.dataset.sure=1;b.innerHTML=`${ic('x','s')}Opravdu smazat plán?`;return}closeDlg();change(`Smazán plán ${p.name} – ${m.name}`,st=>{st.mplan=st.mplan.filter(z=>z.id!==p.id);for(const y of st.mplan)if(y.inc)y.inc=y.inc.filter(i=>i!==p.id)});toast('Plán smazán')};
+    if(q('#mxPDel'))q('#mxPDel').onclick=()=>{const b=q('#mxPDel');if(!b.dataset.sure){b.dataset.sure=1;b.innerHTML=`${ic('x','s')}Opravdu smazat plán?`;return}closeDlg();change(`Smazán plán ${p.name} – ${m.name}`,st=>{st.mplan=st.mplan.filter(z=>z.id!==p.id);for(const y of st.mplan){if(y.inc)y.inc=y.inc.filter(i=>i!==p.id);if(p.grp&&y.grp===p.grp)delete y.grp}});toast('Plán smazán')};
     q('#mxPF').onsubmit=e=>{e.preventDefault();const x=read();if(!x.name)return;if(!(x.en>0)&&!(x.eh>0)){q('#mxPPrev').innerHTML=`${ic('alert','s')} Zadejte interval – podle času, podle motohodin, nebo obojí.`;return}
       const ck=q('#mxPCk').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).slice(0,30).map(s=>s.slice(0,140)),parts=mxUseRead(ov);
       const o={name:x.name,desc:x.desc,en:x.en>0?x.en:0,eu:x.eu,eh:x.eh>0?x.eh:0,ld:okDate(x.ld)?x.ld:'',lh:x.lh,wd:x.wd!=null?Math.round(x.wd):null,wh:x.wh,resp:x.resp,ck,parts,inc:[...ov.querySelectorAll('[data-inc]:checked')].map(i=>i.dataset.inc)};closeDlg();
