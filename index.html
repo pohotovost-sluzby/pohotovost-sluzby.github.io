@@ -103,11 +103,17 @@ a{color:var(--co2)}
 :root{--aw:#6d4aff;--awbg:#efeaff}:root[data-theme=dark]{--aw:#b3a1ff;--awbg:#221b45}
 .tag.aw{background:var(--awbg);color:var(--aw);border-color:transparent}.tag.awc{background:var(--okbg);color:var(--ok);border-color:transparent}
 .dot.a{background:var(--aw)}
-.banner.awstrip{width:100%;text-align:left;font:inherit;cursor:pointer;background:linear-gradient(100deg,var(--awbg),var(--surface));color:var(--ink);border:1px solid color-mix(in srgb,var(--aw) 35%,transparent);align-items:flex-start;padding:12px 16px}
-.banner.awstrip .i{background:var(--aw);flex:none;width:38px;height:38px;padding:8px}
-.banner.awstrip>span{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px 18px;align-items:center;min-width:0}.banner.awstrip>span>b{grid-column:1/-1;font-size:15px}
-.awi{display:flex;gap:10px;align-items:center;min-width:0}.awi>span{min-width:0;line-height:1.35}.awi b{font-size:14px}.awi small{display:block;font-size:13px;color:var(--mut);overflow-wrap:anywhere}
-.awi .aws{color:var(--aw);font-weight:600}.awi.awc-can .aws{color:var(--ok)}.banner.awstrip em{font-style:normal;font-size:12px;font-weight:700;color:var(--ok);margin-left:4px}
+.awh{padding:18px 22px}.awh-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.awh-h h3{margin:0;font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}.awh-h h3 .i{color:var(--aw)}.awh-h h3 small{font:500 13px Inter,system-ui,sans-serif;color:var(--mut)}
+.awg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.awt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border-radius:16px;background:var(--zone);border:1px solid var(--line);min-width:0}
+.awt.now{border-color:color-mix(in srgb,var(--aw) 55%,transparent);background:linear-gradient(160deg,var(--awbg),var(--zone) 70%)}
+.awt-h{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%}.awt-h b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.awp{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--awbg);color:var(--aw)}
+.awt-can .awp{background:var(--okbg);color:var(--ok)}.awt-can.now{border-color:color-mix(in srgb,var(--ok) 50%,transparent);background:linear-gradient(160deg,var(--okbg),var(--zone) 70%)}
+.awt-d{font:600 16px "Space Grotesk",sans-serif;margin-top:2px}.awt-r{font-size:13px;color:var(--mut)}.awt-r b{color:var(--aw)}.awt-can .awt-r b{color:var(--ok)}
+.awt-n{font-size:13.5px;color:var(--ink2);border-top:1px solid var(--line);padding-top:6px;width:100%;overflow-wrap:anywhere}
+@media (max-width:640px){.awh{padding:16px}.awg{gap:10px}.awt{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:12px 14px}.awt>.awt-d,.awt>.awt-r,.awt>.awt-n{flex:0 0 100%}.awp{margin-left:auto}.awt-d{margin-top:4px}.awt-n{border:0;padding:0}}
 .awd{display:flex;gap:10px;align-items:flex-start;background:var(--awbg);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px}.awd>.i{color:var(--aw);flex:none;margin-top:2px}.awd>span{display:flex;flex-direction:column;gap:2px;min-width:0}
 .tag.ok{background:var(--okbg);color:var(--ok);border-color:transparent}
 .tag.me{background:var(--co);color:#fff;border-color:transparent}
@@ -124,6 +130,7 @@ a{color:var(--co2)}
 /* ---------- hlavní karta: kdo drží službu ---------- */
 .status{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:"now me" "ho ho";gap:18px;align-items:stretch}
 .status>.nowc{grid-area:now}.status .mec{grid-area:me}.status .hoc{grid-area:ho}.status>.side{display:contents}
+.status.has-aw{grid-template-areas:"now me" "ho ho" "aw aw"}.status .card.awh{grid-area:aw;margin-top:0}
 .nowc{position:relative;overflow:hidden;border-radius:28px;padding:26px;color:#fff;display:flex;flex-direction:column;gap:16px;
  background:radial-gradient(600px 300px at 100% 0,rgba(255,255,255,.22),transparent 60%),linear-gradient(135deg,var(--pc),#0a1330);
  background:radial-gradient(600px 300px at 100% 0,rgba(255,255,255,.22),transparent 60%),linear-gradient(135deg,var(--pc),color-mix(in srgb,var(--pc) 45%,#060b1f));
@@ -420,7 +427,7 @@ table.rep td{vertical-align:top}table.rep tr.k-we td{background:color-mix(in srg
 .fs{border:0;padding:0;margin:0;min-width:0}.fs:disabled{opacity:.78}.fs:disabled .btn.dang,.fs:disabled #addP,.fs:disabled form .btn,.fs:disabled [data-plan],.fs:disabled select[data-radd]{display:none}
 code{font-size:.92em;padding:1px 5px;border-radius:6px;background:var(--zone2)}
 .alert.info{background:var(--cobg);color:var(--co2)}
-body.viewer [data-newreq],body.viewer [data-note],body.viewer .card.reqs,body.viewer [data-sub],body.viewer #undo,body.viewer [data-plan],body.viewer [data-xmas],body.viewer [data-ack],body.viewer #awF,body.viewer [data-delaw]{display:none!important}
+body.viewer [data-newreq],body.viewer [data-note],body.viewer .card.reqs,body.viewer [data-sub],body.viewer #undo,body.viewer [data-plan],body.viewer [data-xmas],body.viewer [data-ack],body.viewer #awF,body.viewer [data-delaw],body.viewer [data-awgo]{display:none!important}
 .pushbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-radius:14px;background:var(--zone);min-height:56px}
 .prev div{display:flex;gap:10px;align-items:center;font-size:14px}
 .prev div span:first-child{width:120px;color:var(--mut);flex:none}
@@ -449,7 +456,7 @@ body.viewer [data-newreq],body.viewer [data-note],body.viewer .card.reqs,body.vi
 
 /* ---------- spodní menu (telefon) ---------- */
 .bnav{display:none}
-@media (max-width:1100px){.status{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"now now" "me ho"}}
+@media (max-width:1100px){.status{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"now now" "me ho"}.status.has-aw{grid-template-areas:"now now" "me ho" "aw aw"}}
 @media (max-width:1000px){
  .appbar{position:sticky;top:0;bottom:auto;width:auto;flex-direction:row;align-items:center;padding:10px clamp(12px,3vw,24px);padding-top:calc(10px + env(safe-area-inset-top));gap:12px;box-shadow:0 10px 30px -18px rgba(0,0,0,.6)}
  .brand{padding:0}.brand h1{font-size:20px}.brand svg{width:34px;height:34px}
@@ -487,7 +494,7 @@ body.viewer [data-newreq],body.viewer [data-note],body.viewer .card.reqs,body.vi
  .bnav button[aria-current=true]{color:#fff;background:linear-gradient(180deg,#3b5bff,#2346ff)}
  .bnav .badge{position:absolute;top:2px;left:calc(50% + 4px);min-width:18px;height:18px;font-size:11px;line-height:18px}
  main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
- .status{grid-template-columns:minmax(0,1fr);grid-template-areas:"now" "me" "ho"}
+ .status{grid-template-columns:minmax(0,1fr);grid-template-areas:"now" "me" "ho"}.status.has-aw{grid-template-areas:"now" "me" "ho" "aw"}
  .nowc{padding:20px;border-radius:24px}
  .wkst{grid-template-columns:repeat(7,minmax(0,1fr))}
  .nc-top{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"av ring" "id id";gap:14px}.nc-top>.av{grid-area:av}.nc-id{grid-area:id}.ring{grid-area:ring;justify-self:end;width:106px;height:106px}.ring em{font-size:9.5px}.ring>span{font-size:24px}.nc-nm{font-size:30px}
@@ -1999,7 +2006,7 @@ function renderCore(){
 let navAnim=true,fxT=null;const subPos={};
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function fxAfter(){fxInd();if(navAnim){navAnim=false;fxEnter()}}
-function fxEnter(){if(RM())return;const all=[...document.querySelectorAll('#hero .nowc,#hero .mec,#hero .hoc,#view .pagehead,#view .subnav,#view .mnav,#view .kpi,#view .card,#view .banner,#view .alert,#view .cal,#view .rows,#view .wk,#view .mini,#view .mx-site,#view .mx-m')];
+function fxEnter(){if(RM())return;const all=[...document.querySelectorAll('#hero .nowc,#hero .mec,#hero .hoc,#hero .awh,#view .pagehead,#view .subnav,#view .mnav,#view .kpi,#view .card,#view .banner,#view .alert,#view .cal,#view .rows,#view .wk,#view .mini,#view .mx-site,#view .mx-m')];
   const set=new Set(all),list=all.filter(el=>{let p=el.parentElement;while(p&&p.id!=='view'&&p.id!=='hero'){if(set.has(p))return false;p=p.parentElement}return true});
   list.forEach((el,i)=>{el.style.animationDelay=Math.min(i*38,520)+'ms';el.classList.add('fx-in')});
   document.body.classList.add('fx-enter');clearTimeout(fxT);fxT=setTimeout(()=>document.body.classList.remove('fx-enter'),1400);countUp()}
@@ -2039,7 +2046,7 @@ function vHero(){
   else if(isViewer())mec=`<div class="card mec"><div class="mec-h">${ic('phone')}<div><small>Jen pro čtení</small><b>Kontakty týmu</b></div></div>${S.people.map(p=>`<div class="mec-row">${av(p.id,'s')}<div><b>${esc(short(p.id))}${n&&n.p===p.id?' <span class="tag ok">teď ve službě</span>':''}</b><span>${p.phone?telA(p.phone):'telefon nevyplněn'}</span></div></div>`).join('')}${L.name?`<div class="mec-row">${ic('shield')}<div><b>${esc(L.name)} · vedoucí</b><span>${L.phone?telA(L.phone):''}</span></div></div>`:''}</div>`;
   else mec=`<div class="card mec"><div class="mec-h">${ic('user')}<div><small>Ještě nevíme, kdo jste</small><b>Vyberte se</b></div></div><p class="mut" style="margin:0">Pak uvidíte svoje služby, svátky a žádosti.</p><select id="meSel" aria-label="Vyberte sebe"><option value="">Vyberte…</option>${S.people.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select><button class="btn pri" style="width:100%" data-setme>To jsem já</button></div>`;
   const hoc=`<div class="card hoc"><h3>${ic('swap','s')}Další předávky</h3><ol class="tl">${hs.map(x=>`<li><button data-day="${x.s}">${av(x.to,'s')}<span class="tl-n">${esc(short(x.to))}${x.o?' <span class="tag z">zástup</span>':''}${x.to===m?' <span class="tag me">vy</span>':''}</span><span class="tl-d">${WD[wday(x.s)]} ${fmtS(x.s)} · ${tm(hoAt(x.s))}</span><span class="tl-r">${relDay(x.s)}</span></button></li>`).join('')||'<li class="mut">Žádné naplánované předávky.</li>'}</ol></div>`;
-  return `<div class="status">${nowc}<div class="side">${mec}${hoc}</div></div>`;
+  const awh=awayHome();return `<div class="status ${awh?'has-aw':''}">${nowc}<div class="side">${mec}${hoc}${awh}</div></div>`;
 }
 function reqCard(r,mode){
   const m=meId();
@@ -2104,7 +2111,6 @@ function vMonth(){
   const viewSw=`<span class="seg"><button data-lay="weeks" aria-pressed="${layout==='weeks'}">Týdny</button><button data-lay="cal" aria-pressed="${layout==='cal'}">Kalendář</button><button data-lay="list" aria-pressed="${layout==='list'}">Po dnech</button></span>`;
   return `<section class="band">
   ${hb&&diffDays(t,hb.a)<=45?`<div class="banner hol">${ic('sun')}<span><b>Blíží se vám služba o svátcích</b><span>${esc(hb.name)} ${fmtR(hb.a,hb.b)} · ${relDay(hb.a)}${hb.n>1?` · ${hb.cnt[me]} z ${hb.n} dnů volna`:''}</span></span></div>`:''}
-  ${awayStrip()}
   ${open.length?`<div class="card reqs"><h3>${ic('swap')}Žádosti o změnu ke schválení <span class="badge" style="background:var(--amber)">${open.length}</span></h3>${open.map(r=>reqCard(r,fm.includes(r)?'forme':(r.from===me?'mine':'other'))).join('')}</div>`:''}
   <div class="mnav"><button class="btn icon" data-mv="-1" aria-label="Předchozí měsíc">←</button><h2>${MONTHS[m-1][0].toUpperCase()+MONTHS[m-1].slice(1)} ${y}</h2><button class="btn icon" data-mv="1" aria-label="Další měsíc">→</button>
    <div class="sp"><button class="btn" data-mv="0">Dnes</button>${viewSw}<button class="btn pri" data-newreq>${ic('swap','s')}Požádat o změnu</button></div></div>
@@ -2370,8 +2376,16 @@ function vBoard(){const me=meId(),L=S.posts.slice().sort((a,b)=>(b.pin?1:0)-(a.p
 function absClashes(a,b){const out=[];for(const s of range(a,b)){const ps=[...new Set(S.absences.filter(x=>x.from<=s&&s<=x.to&&P(x.p)).map(x=>x.p))].sort();if(ps.length<2)continue;const l=out[out.length-1];if(l&&l.ps.join()===ps.join()&&addDays(l.b,1)===s)l.b=s;else out.push({a:s,b:s,ps})}
   for(const g of out){g.free=S.people.map(p=>p.id).filter(id=>!g.ps.includes(id));g.dutyOut=range(g.a,g.b).some(s=>g.ps.includes(duty(s)))}return out}
 function absOverlap(p,a,b){return S.absences.filter(x=>x.p!==p&&P(x.p)&&x.from<=b&&a<=x.to)}
-function awayStrip(){const t=today(),e=addDays(t,30),l=awList().filter(a=>a.to>=t&&a.from<=e).sort((x,y)=>x.from.localeCompare(y.from)).slice(0,8);if(!l.length)return'';
-  return `<button class="banner awstrip" data-subv="zadosti|zadosti" data-gov="zadosti">${ic('pin')}<span><b>Kdo kdy kde</b>${l.map(a=>`<span class="awi awc-${a.av}">${av(a.p,'s')}<span><b>${esc(short(a.p))}</b>${a.from<=t?' <em>teď</em>':''}<small><span class="aws">${esc(AWS[a.av]||'pryč')}</span> ${esc(awR(a))}${a.note?' · '+esc(a.note):''}</small></span></span>`).join('')}</span></button>`}
+function awayHome(){const t=today(),e=addDays(t,60),me=meId();
+  const l=awList().filter(a=>a.to>=t&&a.from<=e).sort((x,y)=>((y.from<=t)-(x.from<=t))||x.from.localeCompare(y.from)||x.p.localeCompare(y.p));if(!l.length)return'';
+  const AWL={off:'Pryč – nedostupný',tel:'Pryč – na telefonu',can:'Může zaskočit'},AWI={off:'pin',tel:'phone',can:'check'};
+  const tl=l.slice(0,8).map(a=>{const now=a.from<=t,n=diffDays(a.from,a.to)+1;
+    return `<div class="awt awt-${a.av} ${now?'now':''}"><div class="awt-h">${av(a.p,'s')}<b>${esc(short(a.p))}</b>${a.p===me?'<span class="tag me">vy</span>':''}</div>
+     <span class="awp">${ic(AWI[a.av]||'pin','s')}${AWL[a.av]||'Pryč'}</span>
+     <div class="awt-d">${a.from===a.to?`${WD[wday(a.from)]} ${fmtS(a.from)}`:`${WD[wday(a.from)]} ${fmtS(a.from)} – ${WD[wday(a.to)]} ${fmtS(a.to)}`}</div>
+     <div class="awt-r">${now?`<b>teď</b> · do ${fmtS(a.to)}`:esc(relDay(a.from))} · ${n} ${plural(n,'den','dny','dní')}</div>
+     ${a.note?`<div class="awt-n">${esc(a.note)}</div>`:''}</div>`}).join('');
+  return `<div class="card awh"><div class="awh-h"><h3>${ic('pin','s')}Kdo kdy kde<small>jen pro info, rozpis to nemění</small></h3><button class="btn sm" data-awgo>${ic('plus','s')}Zapsat</button></div><div class="awg">${tl}</div>${l.length>8?`<p class="mut" style="margin:10px 0 0">a další ${l.length-8} v Týmu</p>`:''}</div>`}
 function awayCard(opts){const t=today(),me=meId();
   const l=awList().filter(a=>a.to>=t).sort((x,y)=>x.from.localeCompare(y.from)||x.p.localeCompare(y.p));
   return `<div class="card awcard"><h3>${ic('pin')}Kdo kdy kde – jen pro info</h3><p class="mut" style="margin:-4px 0 14px">Kdy jste pryč i mimo svou službu (třeba lyže), nebo kdy můžete zaskočit. Rozpis ani dovolenou to nemění.</p>
@@ -2803,6 +2817,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-tdone],[da
   if(d.ppin){const x0=S.posts.find(y=>y.id===d.ppin);if(!x0)return;return change(x0.pin?'Zpráva odepnuta':'Zpráva připnuta',st=>{const x=st.posts.find(y=>y.id===d.ppin);if(x)x.pin=!x.pin})}
   if(d.pdel){return change('Smazána zpráva z nástěnky',st=>{st.posts=st.posts.filter(y=>y.id!==d.pdel)})}
 });
+document.addEventListener('click',e=>{if(!e.target.closest('[data-awgo]'))return;sub.zadosti='zadosti';go('zadosti');setTimeout(()=>{const c=document.querySelector('.awcard');if(c)c.scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'})},120)});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-ack],[data-fixcall]');if(!t)return;if(t.dataset.ack)ackNote(t.dataset.ack);else fixDlg(t.dataset.fixcall)});
 document.addEventListener('submit',e=>{
   const f=e.target;
