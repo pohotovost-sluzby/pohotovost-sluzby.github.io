@@ -452,6 +452,8 @@ body.viewer [data-newreq],body.viewer [data-note],body.viewer .card.reqs,body.vi
 .lart svg{width:100%;height:auto}
 .lform{padding:32px}
 .lform h3{font-size:24px;margin-bottom:4px}
+.pwf{position:relative}.pwf input{padding-right:52px}.pwt{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;border-radius:10px;color:var(--mut);display:grid;place-items:center;cursor:pointer}
+.pwt:hover,.pwt[aria-pressed=true]{color:var(--co2)}.lrem{margin:2px 0 16px;font-size:14.5px;color:var(--ink2)}
 .lnk{border:0;background:none;padding:6px 0;color:var(--co2);font-size:14px;min-height:36px;font-weight:600}
 
 /* ---------- spodní menu (telefon) ---------- */
@@ -896,7 +898,7 @@ button.mec-row.mx-hr:hover b{color:var(--co2)}
  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1M12 18h1M7 18h1"/></symbol>
- <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
  <symbol id="i-box" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
 </svg>
 
@@ -966,8 +968,9 @@ button.mec-row.mx-hr:hover b{color:var(--co2)}
   </div>
   <form class="lform" id="loginF">
    <h3>Přihlášení</h3><p class="mut" style="margin:0 0 18px">Přihlaste se e-mailem a heslem, které vám založil správce.</p>
-   <div class="f"><label for="lE">E-mail</label><input id="lE" type="email" autocomplete="username" required></div>
-   <div class="f"><label for="lP">Heslo</label><input id="lP" type="password" autocomplete="current-password" required></div>
+   <div class="f"><label for="lE">E-mail</label><input id="lE" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required></div>
+   <div class="f"><label for="lP">Heslo</label><div class="pwf"><input id="lP" name="password" type="password" autocomplete="current-password" required><button type="button" id="lEye" class="pwt" aria-label="Zobrazit heslo" aria-pressed="false"><svg class="i"><use href="#i-eye"/></svg></button></div></div>
+   <label class="chk lrem"><input type="checkbox" id="lRem" checked> Zapamatovat si mě na tomto zařízení</label>
    <button class="btn pri" style="width:100%">Přihlásit</button>
    <p class="mut" id="lMsg" role="status" style="min-height:1.5em;margin:10px 0 0"></p>
    <button type="button" class="lnk" id="lForgot">Zapomenuté heslo</button>
@@ -1773,7 +1776,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-mx]');if(!
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='mxSQ'){mxSF.q=t.value;const l=$('#mxStL');if(l)l.innerHTML=mxStockHtml();return}if(t.id==='mxQ'){mxF.q=t.value;const l=$('#mxL');if(l)l.innerHTML=mxListHtml()}else if(t.id==='mxLQ'){mxLF.q=t.value;const l=$('#mxLL');if(l)l.innerHTML=mxLogHtml()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='mxSite'){mxF.site=t.value;mxKeep();render()}else if(t.id==='mxFS'){mxFF.site=t.value;render()}else if(t.id==='mxLS'){mxLF.site=t.value;mxKeep();const l=$('#mxLL');if(l)l.innerHTML=mxLogHtml()}else if(t.id==='mxLK'){mxLF.k=t.value;const l=$('#mxLL');if(l)l.innerHTML=mxLogHtml()}});
 
-const APP_VER='15. 12. 2026';
+const APP_VER='16. 12. 2026';
 function dataSizeHtml(){let n=0;try{n=new Blob([JSON.stringify(S)]).size}catch(e){}const kb=Math.round(n/1024),pct=Math.min(100,Math.round(n/1048576*100)),cl=pct>=80?'c':pct>=60?'hl':'ok';return `<p class="mut mx-size">Verze aplikace: <b>${APP_VER}</b><br>Velikost dat: <b>${kb} kB</b> z 1 024 kB <span class="tag ${cl}">${pct} %</span><span class="mx-sbar" style="margin-top:8px"><i class="${pct>=80?'over':pct>=60?'soon':'ok'}" style="flex:0 0 ${Math.max(1,pct)}%"></i></span>${pct>=60?'Data se blíží limitu databáze – ozvěte se, upravíme ukládání.':''}</p>`}
 /* ---- doplňky: služba, sklad, kontrolní body, kontakty, stojící stroje ---- */
 const MXUN=['ks','l','kg','m','bal'];
@@ -2849,10 +2852,22 @@ async function saveJson(){try{await saveFile(`pohotovost-zaloha-${today()}.json`
 
 /* ================= start a přihlášení ================= */
 const authMsg=e=>({'auth/invalid-credential':'Špatný e-mail nebo heslo.','auth/wrong-password':'Špatný e-mail nebo heslo.','auth/user-not-found':'Takový uživatel neexistuje.','auth/invalid-email':'Neplatný e-mail.','auth/too-many-requests':'Příliš mnoho pokusů, zkuste to za chvíli.','auth/network-request-failed':'Chybí připojení k internetu.','auth/user-disabled':'Účet je zablokovaný.'}[e&&e.code]||'Přihlášení se nepovedlo.');
-function showLogin(){$('#login').hidden=false;$('#logout').hidden=true;setTimeout(()=>$('#lE').focus(),50)}
-$('#loginF').onsubmit=async e=>{e.preventDefault();if(!FB)return;$('#lMsg').textContent='Přihlašuji…';try{await FB.signIn($('#lE').value.trim(),$('#lP').value);$('#lMsg').textContent='';$('#lP').value=''}catch(err){$('#lMsg').textContent=authMsg(err)}};
+const LEM='pohotovost-email';let justOut=false,credTried=false;
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+function showLogin(){$('#login').hidden=false;$('#logout').hidden=true;const em=lsGet(LEM);
+  if(em&&!$('#lE').value)$('#lE').value=em;if(lsGet(LEM+'-off'))$('#lRem').checked=false;
+  setTimeout(()=>($('#lE').value?$('#lP'):$('#lE')).focus(),50);
+  /* uložené heslo z prohlížeče (Chrome/Edge) – nabídne účet a přihlásí jedním klepnutím */
+  if(!justOut&&!credTried&&window.PasswordCredential&&navigator.credentials&&$('#lRem').checked){credTried=true;
+    navigator.credentials.get({password:true,mediation:'optional'}).then(c=>{if(c&&c.password&&!$('#login').hidden){$('#lE').value=c.id;$('#lP').value=c.password;$('#loginF').requestSubmit?$('#loginF').requestSubmit():$('#loginF').dispatchEvent(new Event('submit',{cancelable:true}))}}).catch(()=>{})}}
+$('#lEye').onclick=()=>{const i=$('#lP'),on=i.type==='password';i.type=on?'text':'password';$('#lEye').setAttribute('aria-pressed',on);$('#lEye').setAttribute('aria-label',on?'Skrýt heslo':'Zobrazit heslo');i.focus()};
+$('#loginF').onsubmit=async e=>{e.preventDefault();if(!FB)return;const em=$('#lE').value.trim(),pw=$('#lP').value,rem=$('#lRem').checked;$('#lMsg').textContent='Přihlašuji…';try{await FB.signIn(em,pw,rem);$('#lMsg').textContent='';$('#lP').type='password';$('#lEye').setAttribute('aria-pressed','false');justOut=false;
+  lsSet(LEM,rem?em:null);lsSet(LEM+'-off',rem?null:'1');
+  if(rem&&window.PasswordCredential&&navigator.credentials)try{await navigator.credentials.store(new PasswordCredential({id:em,password:pw,name:em}))}catch(_){}
+  $('#lP').value=''}catch(err){$('#lMsg').textContent=authMsg(err)}};
 $('#lForgot').onclick=async()=>{if(!FB)return;const em=$('#lE').value.trim();if(!em){$('#lMsg').textContent='Napište nejdřív svůj e-mail.';return}try{await FB.reset(em);$('#lMsg').textContent='Poslali jsme vám e-mail s odkazem na nové heslo (zkontrolujte i spam).'}catch(err){$('#lMsg').textContent=authMsg(err)}};
-$('#logout').onclick=()=>{try{localStorage.removeItem(LS)}catch(e){}S=norm(null);holCache={};undoStack=[];pend=[];$('#undo').disabled=true;if(FB)FB.signOut()};
+$('#logout').onclick=()=>{justOut=true;try{navigator.credentials&&navigator.credentials.preventSilentAccess&&navigator.credentials.preventSilentAccess().catch(()=>{})}catch(e){}try{localStorage.removeItem(LS)}catch(e){}S=norm(null);holCache={};undoStack=[];pend=[];$('#undo').disabled=true;if(FB)FB.signOut()};
 try{const l=localStorage.getItem(LS);if(l)S=norm(JSON.parse(l))}catch(e){}
 render();
 const CFG=window.FIREBASE_CONFIG,MOCK=window.__FBMOCK;
@@ -2865,7 +2880,7 @@ else(async()=>{
       const B='https://www.gstatic.com/firebasejs/10.14.1/';
       const[app,auth,fs]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
       const fa=app.initializeApp(CFG),au=auth.getAuth(fa);let db;try{db=fs.initializeFirestore(fa,{localCache:fs.persistentLocalCache({tabManager:fs.persistentMultipleTabManager()})})}catch(_){db=fs.getFirestore(fa)}const ref=fs.doc(db,'app','state'),D=p=>fs.doc(db,...p.split('/'));
-      FB={signIn:(e,p)=>auth.signInWithEmailAndPassword(au,e,p),reset:e=>auth.sendPasswordResetEmail(au,e),signOut:()=>auth.signOut(au),onAuth:cb=>auth.onAuthStateChanged(au,cb),
+      FB={signIn:async(e,p,rem)=>{try{await auth.setPersistence(au,rem===false?auth.browserSessionPersistence:auth.browserLocalPersistence)}catch(_){}return auth.signInWithEmailAndPassword(au,e,p)},reset:e=>auth.sendPasswordResetEmail(au,e),signOut:()=>auth.signOut(au),onAuth:cb=>auth.onAuthStateChanged(au,cb),
         watch:(cb,err)=>fs.onSnapshot(ref,x=>{if(!x.metadata.hasPendingWrites)cb(x.exists()?x.data():null,x.exists())},err),
         tx:f=>fs.runTransaction(db,async t=>{const x=await t.get(ref);return f(x.exists()?x.data():null,d=>t.set(ref,d))}),
         get:async p=>{const x=await fs.getDoc(D(p));return x.exists()?x.data():null},
