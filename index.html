@@ -2137,7 +2137,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-mx]');if(!
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='mxSQ'){mxSF.q=t.value;const l=$('#mxStL');if(l)l.innerHTML=mxStockHtml();return}if(t.id==='mxQ'){mxF.q=t.value;const l=$('#mxL');if(l)l.innerHTML=mxListHtml()}else if(t.id==='mxLQ'){mxLF.q=t.value;const l=$('#mxLL');if(l)l.innerHTML=mxLogHtml()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='mxSite'){mxF.site=t.value;mxKeep();render()}else if(t.id==='mxFS'){mxFF.site=t.value;render()}else if(t.id==='mxLS'){mxLF.site=t.value;mxKeep();const l=$('#mxLL');if(l)l.innerHTML=mxLogHtml()}else if(t.id==='mxLK'){mxLF.k=t.value;const l=$('#mxLL');if(l)l.innerHTML=mxLogHtml()}});
 
-const APP_VER='17. 12. 2026 b';
+const APP_VER='17. 12. 2026 c';
 function dataSizeHtml(){let n=0;try{n=new Blob([JSON.stringify(S)]).size}catch(e){}const kb=Math.round(n/1024),pct=Math.min(100,Math.round(n/1048576*100)),cl=pct>=80?'c':pct>=60?'hl':'ok';return `<p class="mut mx-size">Verze aplikace: <b>${APP_VER}</b><br>Velikost dat: <b>${kb} kB</b> z 1 024 kB <span class="tag ${cl}">${pct} %</span><span class="mx-sbar" style="margin-top:8px"><i class="${pct>=80?'over':pct>=60?'soon':'ok'}" style="flex:0 0 ${Math.max(1,pct)}%"></i></span>${pct>=60?'Data se blíží limitu databáze – ozvěte se, upravíme ukládání.':''}</p>`}
 /* ---- doplňky: služba, sklad, kontrolní body, kontakty, stojící stroje ---- */
 const MXUN=['ks','l','kg','m','bal'];
